@@ -1071,3 +1071,10 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Local preview required production Host and forwarded-protocol conditions: localhost requests underwent a second middleware pass and reset the language. A read-only loopback proxy verified the same Worker bundle with production request headers. This required no source or middleware change. Actual public locale routes pass independently after deployment.
 - Deployment: Worker `e0f58691-4c58-42a5-aa17-0adb11b2c5dd` is active at 100%, replacing `7e5dce8e-1d02-4215-8550-f5f03a2907fa`. Historical comparison reference remains `9ed5e0a8-10ea-4b93-9587-6c5f2e028b8a`; its version lookup returns 404, so no historical bundle was retrieved or rolled back. The bounded update follows the user-provided screenshot and preserves the current repository release.
 - Logs, deployment snapshots, hashes, native browser screenshots and local/live verification JSON: `ceshistitch/outputs/home-flexible-machine-tending`. No unresolved work remains for this request.
+
+
+## 2026-11-30 - Remove homepage robot image panel
+
+- Removed the gray background and outer box shadow from the flexible-machine-tending image container in `components/structured-static-pages.js`. The product now sits directly against the section background. Preserved the product asset, full-machine framing, copy, caption, localized product link and translations.
+- Source commit `88df45f` was pushed to main before the committed-source OpenNext build and deployment. Worker `bd61bcba-edf9-4611-9a0f-98c3611c4428` is deployed.
+- The OpenNext build and 12 public locale/viewport checks pass. Computed image-container background is transparent, box shadow is none and border is 0px in every checked view. The whole machine remains visible; text stays inside the section; there is no horizontal overflow or page error. Product-link journeys remain valid. Actual public screenshots were inspected. Evidence: `ceshistitch/outputs/home-flexible-machine-tending/panel-*`.

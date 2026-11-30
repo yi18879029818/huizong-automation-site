@@ -337,3 +337,8 @@ Published four cleaned images as contextual inline figures and selected the rout
 
 - Replaced the screenshot-matched warehouse/Live Analytics module with the dual-station mobile manipulator, tray supply and collection, flexible loading/unloading and multi-machine access. Added the product-detail link, retained full-machine framing and moved the caption below the image. French/German/Spanish copy and page keys are synchronized.
 - Source commit `0c426bf` reached main before production Worker `e0f58691-4c58-42a5-aa17-0adb11b2c5dd` deployed. 23 tests, OpenNext build, 12 local checks and 12 live checks pass; the public image matches the committed asset.
+
+
+### 2026-11-30 - Remove homepage robot image panel
+
+- Removed the image container gray background and outer shadow so the product blends into the homepage section. Source `88df45f` preceded deployment `bd61bcba-edf9-4611-9a0f-98c3611c4428`. OpenNext build and 12 live computed-style/layout/locale checks pass; content, image framing and links are preserved.

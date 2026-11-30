@@ -1,5 +1,15 @@
 # HANDOFF
 
+## 2026-11-30 - Homepage robot without image panel
+
+- Status: deployed and publicly verified; the robot image container has no gray background or outer shadow.
+- Changed files: `components/structured-static-pages.js`, WORK_LOG, HANDOFF and project-progress. The product asset and all text/translations remain unchanged.
+- Verified: OpenNext build and 12 live locale/viewport checks pass; computed background is transparent, shadow none and border 0px. Complete machine framing, product links, no overflow and no page errors are confirmed. Evidence: `ceshistitch/outputs/home-flexible-machine-tending/panel-*`.
+- Release: source `88df45f` pushed before Worker `bd61bcba-edf9-4611-9a0f-98c3611c4428` deployed.
+- Unresolved: none.
+- Next: retain the transparent, shadow-free container in later layout edits.
+- Risk: preserve the existing transparent product asset and whole-machine framing; avoid reintroducing image-card backgrounds/shadows.
+
 ## 2026-11-30 - Homepage flexible machine tending
 
 - Status: deployed and publicly verified. The former Live Analytics/warehouse module now shows the dual-station mobile manipulator and flexible loading/unloading content.
