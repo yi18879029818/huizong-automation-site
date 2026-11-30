@@ -1098,3 +1098,9 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Used the final supplied warehouse photograph of a forklift AGV carrying a palletized wooden crate. Added a 1400 × 920 WebP with centered framing and localized alt text. The case copy, links and neighboring images were preserved.
 - Confirmed source `efcbc72` on remote main before the OpenNext build and Cloudflare Worker deployment `a39b3ce3-4153-41cc-9168-260599c88859`.
 - All 23 tests and five public browser checks passed. The entire forklift AGV and pallet are visible at the checked widths. The case link returned 200 and the public image hash matched the build asset. Evidence is in `ceshistitch/outputs/home-warehousing-agv-image`.
+
+## 2026-11-30 - Dual Roller Lift Robot product card
+
+- Increased the robot's display size on `/products` using a card-specific frame and padding. Compared with the immediately preceding public page, linear image scale increased by 17% at 390px and 30% at 768px and 1536px. All three views retained the full robot, existing panel dimensions and original image file.
+- Source `4c044dc` reached main before the OpenNext build and Worker deployment `3a5747e5-7561-4900-8411-1d0a10037e1b`. All 23 existing tests passed. The public product page and detail link returned 200.
+- The historical Worker reference lookup returned Cloudflare code 100146. Before and after screenshots, dimensions and logs are in `ceshistitch/outputs/dual-roller-lift-robot-card`.

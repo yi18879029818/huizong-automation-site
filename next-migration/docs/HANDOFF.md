@@ -1,5 +1,15 @@
 # HANDOFF
 
+## 2026-11-30 - Dual Roller Lift Robot product card
+
+- Status: the product overview card now shows a larger robot image.
+- Changed files: `components/structured-catalog-pages.js` and release documentation.
+- Verified: the existing 23 tests and OpenNext build passed. Public checks measured a 17% increase at 390px and a 30% increase at 768px and 1536px. The full robot fits, the image panel retains its dimensions, and the detail link returns 200.
+- Release: source `4c044dc` reached main before Worker `3a5747e5-7561-4900-8411-1d0a10037e1b`.
+- Unresolved: none for the card. Evidence is in `ceshistitch/outputs/dual-roller-lift-robot-card`.
+- Next: retain the full-robot framing when adjusting the card.
+- Risk: the homepage and product detail use the same image asset, so keep overview-specific sizing in the card configuration.
+
 ## 2026-11-30 - Homepage Smart Warehousing AGV photo
 
 - Status: the final supplied photograph of a forklift AGV carrying a wooden crate on a pallet is live.

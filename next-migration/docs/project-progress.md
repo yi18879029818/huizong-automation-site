@@ -355,3 +355,7 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-11-30 - Homepage Smart Warehousing AGV photo
 
 - Published the final forklift AGV and palletized wooden-crate photo with centered framing and localized alt text. Source `efcbc72` preceded Worker `a39b3ce3-4153-41cc-9168-260599c88859`. OpenNext build, 23 tests, five public browser checks and image hash verification passed.
+
+### 2026-11-30 - Dual Roller Lift Robot product card
+
+- Enlarged the product overview card image by 17% on the checked phone and 30% on the checked tablet and desktop. The complete robot fits at all checked widths. Source `4c044dc` preceded Worker `3a5747e5-7561-4900-8411-1d0a10037e1b`. OpenNext build, 23 tests and the public card/detail checks passed.
