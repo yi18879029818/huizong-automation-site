@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-11-30 - Bullwhip effect article images
+
+- Status: four supplied images published in `/blog/bullwhip-effect` at the overview, amplification example, inventory impact and data-sharing sections.
+- Changed files: `scripts/add-bullwhip-effect-images.py`, WORK_LOG, HANDOFF and project-progress; four Sanity assets and the post body. Evidence: `ceshistitch/outputs/bullwhip-effect-images`.
+- Verified: authenticated target read and asset/document dry runs; source commit `5928bc7` pushed before writes. All 112 original blocks, table, formula, text, links, title, date, SEO and cover are preserved; final body has 116 blocks/four figures. Article/index/sitemap and asset URLs return 200. CDN binaries/pixels match supplied files. Desktop/mobile images load without overflow or page errors; original files and visible attribution remain unchanged.
+- Unresolved: none for this request. No cover was selected and no frontend deployment was needed.
+- Next: retain all four inline figures when editing the article.
+- Risk: re-importing the initial text-only source can remove images. Preserve attribution in the supplied explanatory illustration.
+
 ## 2026-11-30 - Bullwhip effect article
 
 - Status: published in Sanity and publicly verified at `/blog/bullwhip-effect`, document `post-bullwhip-effect`.
