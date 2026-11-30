@@ -524,12 +524,12 @@ const HOME_PORTFOLIO_SHOWCASE = [
     ],
   },
   {
-    alt: "Technical assembly automation with coordinated robotics and line-side material support",
+    alt: "Mobile manipulator handling parts beside an electronics production workstation",
     title: "High-Tech Assembly Robotics",
     label: "Electronics Manufacturing",
     summary:
       "Production support architecture that combines robotics, workstation supply, and control-layer scheduling for high-mix technical assembly environments.",
-    image: "/assets/images/line-side-logistics-automation-1.png",
+    image: "/assets/images/home-electronics-robot-workstation.webp",
     href: "/case-studies/projects/automated-warehouse-upgrade",
     imagePosition: "58% center",
     details: [

@@ -4662,5 +4662,6 @@
   "One Robot, Multiple Machines": "Un robot pour plusieurs machines",
   "Coordinate with each machine's cycle and move between compatible workstations for flexible production.": "Coordonnez les opérations avec le cycle de chaque machine et desservez plusieurs postes compatibles pour une production flexible.",
   "Explore the Robot": "Découvrir le robot",
-  "ASRS aisle with blue storage bins and a central stacker crane": "Allée AS/RS avec bacs de stockage bleus et transstockeur central"
+  "ASRS aisle with blue storage bins and a central stacker crane": "Allée AS/RS avec bacs de stockage bleus et transstockeur central",
+  "Mobile manipulator handling parts beside an electronics production workstation": "Manipulateur mobile manipulant des pièces à côté d’un poste de production électronique"
 }
