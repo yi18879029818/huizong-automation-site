@@ -1034,3 +1034,9 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Selected the third supplied photograph (warehouse racks, conveyor lines and fulfillment workstations) as Sanity heroImage and SEO ogImage, reusing existing asset `image-d04f61db2be51202c999b18cec244217377e7547-1024x1024-jpg`.
 - `scripts/set-order-fulfillment-cover.py` passed authenticated target/asset reads and document create/update dry runs. Source commit `06686d8` reached main before the revision-guarded patch. Readback confirms all 150 body blocks, five inline images, publication date and other content fields are preserved.
 - Native Chrome verified article cover and sharing metadata at 1440px and 390px; all five inline images remain, without overflow or page errors. The actual blog-index card displays the selected asset. Article/index/sitemap return 200 and sitemap contains the article. Evidence: `ceshistitch/outputs/order-fulfillment-images/cover-verification.json` and cover screenshots. No frontend deployment was required.
+
+
+## 2026-11-30 - Bullwhip effect article prepared
+
+- Prepared `content/blog/bullwhip-effect.md` from the supplied Word document. All 112 non-empty source paragraphs, six H2 sections, 17 H3 subsections, three list items, the bullwhip-ratio formula, all ten cells of the five-row comparison table and five original hyperlinks are preserved. The document has no embedded images.
+- Prepared Sanity `post-bullwhip-effect` using the existing article flow. Authenticated target read found no duplicate; document create/update dry runs passed. Evidence and publisher are in `ceshistitch/outputs/bullwhip-effect`. Source commit on main precedes CMS publication and public checks. No frontend change or deployment is required.

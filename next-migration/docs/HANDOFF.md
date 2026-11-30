@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-11-30 - Bullwhip effect article
+
+- Status: source prepared; CMS publication and public verification follow the source commit.
+- Changed files: `content/blog/bullwhip-effect.md`, WORK_LOG, HANDOFF and project-progress. Evidence/publisher: `ceshistitch/outputs/bullwhip-effect`.
+- Verified: 112 source paragraphs, six H2 headings, 17 H3 headings, three bullets, ratio formula, five-row/two-column comparison table and five links preserved. Authenticated target read and document create/update dry runs passed.
+- Unresolved: CMS publication and public article/index/sitemap checks remain.
+- Next: create Sanity `post-bullwhip-effect` and verify text, table, metadata and desktop/mobile rendering.
+- Risk: no image was supplied; add a cover only when provided. Preserve future inline image blocks when re-importing text.
+
 ## 2026-11-27 - Order fulfillment cover
 
 - Status: third supplied image (warehouse fulfillment workstations) is the article and share cover.
