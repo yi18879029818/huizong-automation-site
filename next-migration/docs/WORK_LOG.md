@@ -1040,3 +1040,9 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 
 - Prepared `content/blog/bullwhip-effect.md` from the supplied Word document. All 112 non-empty source paragraphs, six H2 sections, 17 H3 subsections, three list items, the bullwhip-ratio formula, all ten cells of the five-row comparison table and five original hyperlinks are preserved. The document has no embedded images.
 - Prepared Sanity `post-bullwhip-effect` using the existing article flow. Authenticated target read found no duplicate; document create/update dry runs passed. Evidence and publisher are in `ceshistitch/outputs/bullwhip-effect`. Source commit on main precedes CMS publication and public checks. No frontend change or deployment is required.
+
+### Bullwhip effect article published and verified
+
+- Source commit `6094c4b` was pushed to main before creating Sanity `post-bullwhip-effect`. Readback exactly matches title, slug, excerpt, publication date, SEO and complete body. The body has 111 text/heading blocks and one comparison-table block; all 112 original paragraphs including the title, ten table cells, three bullet items, formula and five hyperlinks are preserved.
+- Article `https://www.coolyne.com/blog/bullwhip-effect`, blog index and sitemap return HTTP 200; index and sitemap contain the new route. Verified every original paragraph and table cell, all links, H1/H2/H3 hierarchy, canonical URL, indexable robots and BlogPosting metadata.
+- Native Chrome desktop 1440px and mobile 390px show six H2 headings, 17 H3 headings, three bullets and five table rows, without horizontal overflow or page errors. Screenshots were inspected; evidence is in `ceshistitch/outputs/bullwhip-effect`. No cover was assigned because the Word document has no embedded images. No frontend deployment was required.

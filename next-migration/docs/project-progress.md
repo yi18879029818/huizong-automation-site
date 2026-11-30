@@ -320,4 +320,4 @@ Published four cleaned images as contextual inline figures and selected the rout
 
 ### 2026-11-30 - Bullwhip effect article
 
-- Prepared the new Word article for Sanity-first publication as `bullwhip-effect`, preserving all text, headings, formula, table cells, bullets and five original links. Authenticated create/update checks passed; publication follows the source commit.
+- Published Sanity `post-bullwhip-effect` after source commit `6094c4b` reached main. All 112 source paragraphs, formula, ten table cells, three bullet items and five links are preserved. Article/index/sitemap return 200; complete text/table rendering, metadata and desktop/mobile checks pass. No embedded images were supplied and no frontend deployment was needed.

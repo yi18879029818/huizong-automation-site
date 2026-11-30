@@ -2,12 +2,13 @@
 
 ## 2026-11-30 - Bullwhip effect article
 
-- Status: source prepared; CMS publication and public verification follow the source commit.
+- Status: published in Sanity and publicly verified at `/blog/bullwhip-effect`, document `post-bullwhip-effect`.
 - Changed files: `content/blog/bullwhip-effect.md`, WORK_LOG, HANDOFF and project-progress. Evidence/publisher: `ceshistitch/outputs/bullwhip-effect`.
-- Verified: 112 source paragraphs, six H2 headings, 17 H3 headings, three bullets, ratio formula, five-row/two-column comparison table and five links preserved. Authenticated target read and document create/update dry runs passed.
-- Unresolved: CMS publication and public article/index/sitemap checks remain.
-- Next: create Sanity `post-bullwhip-effect` and verify text, table, metadata and desktop/mobile rendering.
-- Risk: no image was supplied; add a cover only when provided. Preserve future inline image blocks when re-importing text.
+- Verified: all 112 source paragraphs (title plus 111 body text/heading blocks), six H2 headings, 17 H3 headings, three bullets, ratio formula, five-row/two-column table and five original links are preserved. Final body has 112 blocks including the table. Authenticated target read and create/update dry runs passed; Sanity readback matches the prepared document. Article/index/sitemap return 200 and include the article; all source text, ten table cells, canonical, indexable robots and BlogPosting metadata pass. Native Chrome at 1440px and 390px reports no overflow or page errors.
+- Release: source commit `6094c4b` reached main before CMS publication. No frontend deployment was necessary.
+- Unresolved: none for publication. No embedded image was supplied, so no cover was assigned.
+- Next: patch cover and inline figures when images are supplied.
+- Risk: preserve future image blocks during text edits. Credentials were used only in the publisher process environment and not retained in source, evidence or logs.
 
 ## 2026-11-27 - Order fulfillment cover
 
