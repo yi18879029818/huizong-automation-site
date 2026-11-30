@@ -937,7 +937,7 @@ async function HomeBody({ page }) {
               {" "}
               <div className="w-full lg:w-1/2 relative">
                 {" "}
-                <div className="aspect-[4/5] bg-[#f3f4f5] overflow-hidden shadow-2xl">
+                <div className="aspect-[4/5] overflow-hidden">
                   {" "}
                   <img
                     alt="Dual-station mobile manipulator with two tray stations and a robotic arm"
