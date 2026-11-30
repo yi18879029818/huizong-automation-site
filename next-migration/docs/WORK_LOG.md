@@ -1092,3 +1092,9 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Replaced the homepage case image with the supplied yellow-robot workstation photograph, optimized as a 1400 × 920 WebP. Updated localized alt text and retained the existing crop, case text, and link.
 - Confirmed source `f1c6986` on remote main, completed the OpenNext build, and deployed Worker `76c15a6c-b5b0-40d5-a9bf-77d288e219d4` at 100%.
 - Verified the public image hash, case link, English desktop and mobile views, and French, German, and Spanish homepage variants. Evidence is in `ceshistitch/outputs/home-electronics-image`.
+
+## 2026-11-30 - Homepage Smart Warehousing AGV photo
+
+- Used the final supplied warehouse photograph of a forklift AGV carrying a palletized wooden crate. Added a 1400 × 920 WebP with centered framing and localized alt text. The case copy, links and neighboring images were preserved.
+- Confirmed source `efcbc72` on remote main before the OpenNext build and Cloudflare Worker deployment `a39b3ce3-4153-41cc-9168-260599c88859`.
+- All 23 tests and five public browser checks passed. The entire forklift AGV and pallet are visible at the checked widths. The case link returned 200 and the public image hash matched the build asset. Evidence is in `ceshistitch/outputs/home-warehousing-agv-image`.

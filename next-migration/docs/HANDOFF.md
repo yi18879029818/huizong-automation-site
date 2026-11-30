@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-11-30 - Homepage Smart Warehousing AGV photo
+
+- Status: the final supplied photograph of a forklift AGV carrying a wooden crate on a pallet is live.
+- Changed files: `public/assets/images/home-warehousing-agv-pallet-transport.webp`, `components/structured-static-pages.js`, the French, German and Spanish dictionaries, and homepage translation keys.
+- Verified: 23 tests, OpenNext build, five public browser checks, both English viewport screenshots, the case link and the image SHA-256. Source `efcbc72` preceded Worker `a39b3ce3-4153-41cc-9168-260599c88859`.
+- Unresolved: none. Evidence is in `ceshistitch/outputs/home-warehousing-agv-image`.
+- Next: retain the final photograph and centered framing in this module.
+- Risk: the homepage module and linked case page use separate content.
+
 ## 2026-11-30 - Homepage High-Tech Assembly Robotics photo
 
 - Status: the supplied yellow-robot workstation photo is live in the homepage case module.

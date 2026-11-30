@@ -351,3 +351,7 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-11-30 - Homepage High-Tech Assembly Robotics photo
 
 - Published the supplied yellow-robot workstation photo with localized alt text. Source `f1c6986` preceded Worker `76c15a6c-b5b0-40d5-a9bf-77d288e219d4`. OpenNext build, five public browser checks, and image hash verification passed.
+
+### 2026-11-30 - Homepage Smart Warehousing AGV photo
+
+- Published the final forklift AGV and palletized wooden-crate photo with centered framing and localized alt text. Source `efcbc72` preceded Worker `a39b3ce3-4153-41cc-9168-260599c88859`. OpenNext build, 23 tests, five public browser checks and image hash verification passed.
