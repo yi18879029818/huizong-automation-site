@@ -466,12 +466,12 @@ const HOME_POPULAR_POSTS = [
 
 const HOME_PORTFOLIO_SHOWCASE = [
   {
-    alt: "ASRS warehouse with storage aisles, conveyors, and autonomous pallet handling",
+    alt: "ASRS aisle with blue storage bins and a central stacker crane",
     title: "ASRS Global Logistics Hub",
     label: "Logistics Sector",
     summary:
       "High-density storage and controlled outbound coordination for facilities that need reliable warehouse execution across multi-shift operations.",
-    image: "/assets/images/asrs-guide-integrated-material-flow.webp",
+    image: "/assets/images/home-asrs-bin-storage.webp",
     href: "/case-studies/asrs",
     imagePosition: "center center",
     details: [
