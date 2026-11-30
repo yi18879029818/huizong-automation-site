@@ -495,14 +495,14 @@ const HOME_PORTFOLIO_SHOWCASE = [
     ],
   },
   {
-    alt: "Warehouse AGV project with automated pallet transport inside an operational facility",
+    alt: "Forklift AGV carrying a palletized wooden crate in a warehouse aisle",
     title: "Smart Warehousing AGV",
     label: "Warehouse Operations",
     summary:
       "Autonomous pallet transport linking receiving, buffer storage, and replenishment lanes with less manual forklift dependency inside the warehouse.",
-    image: "/assets/images/ground-handling-pallet-transport.png",
+    image: "/assets/images/home-warehousing-agv-pallet-transport.webp",
     href: "/case-studies/material-handling",
-    imagePosition: "62% center",
+    imagePosition: "center",
     details: [
       {
         title: "Project Scope",
