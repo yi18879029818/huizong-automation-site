@@ -1,5 +1,15 @@
 # HANDOFF
 
+## 2026-11-30 - Homepage flexible machine tending
+
+- Status: deployed and publicly verified. The former Live Analytics/warehouse module now shows the dual-station mobile manipulator and flexible loading/unloading content.
+- Changed files: `components/structured-static-pages.js`, `lib/i18n/{fr,de,es}.json`, `lib/i18n/page-keys.json`, WORK_LOG, HANDOFF and project-progress. Reuses `/products/dual-roller-lift-robot.webp`; source/evidence: `ceshistitch/outputs/home-flexible-machine-tending`.
+- Verified: 23 tests and OpenNext build pass; 12 local and 12 live locale/viewport checks show the whole machine, translated content, valid product links, no clipping/overflow or page errors. Public image hash matches source. English desktop and French mobile navigation pass.
+- Release: source `0c426bf` pushed to main before Worker `e0f58691-4c58-42a5-aa17-0adb11b2c5dd` deployed at 100%.
+- Unresolved: none. Historical reference Worker `9ed5e0a8-10ea-4b93-9587-6c5f2e028b8a` lookup returns 404; the prior active Worker was `7e5dce8e-1d02-4215-8550-f5f03a2907fa`.
+- Next: keep full-machine framing and synchronize all three locale dictionaries/page keys when changing copy.
+- Risk: localhost preview can reset the locale during rewrite; use the documented read-only production-Host preview proxy or verify the public locale routes. Preserve the existing video range wrapper and source asset directory conventions.
+
 ## 2026-11-30 - Bullwhip effect cover
 
 - Status: first supplied image, the upstream amplification curve, is the article and sharing cover.
