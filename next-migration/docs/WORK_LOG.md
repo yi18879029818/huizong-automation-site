@@ -1086,3 +1086,9 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Source commit `d44b5de` was pushed to main before the successful OpenNext build and Worker deployment `1dfa6b62-71bc-447c-afee-940744cca1fb`.
 - Eight live locale/viewport checks (English/French/German/Spanish at 390px and 1440px) pass. The image loads with correct localized alt text, the central crane remains in frame, and the case link is correct; there is no horizontal overflow or page error. The preceding robot module remains transparent and shadow-free. Actual case screenshots were inspected. Public image returns 200 and SHA-256 matches the committed asset.
 - Evidence: `ceshistitch/outputs/home-asrs-image` contains source/asset manifests, build/deploy logs, screenshots and live checks. No unresolved work remains.
+
+## 2026-11-30 - Homepage High-Tech Assembly Robotics photo
+
+- Replaced the homepage case image with the supplied yellow-robot workstation photograph, optimized as a 1400 × 920 WebP. Updated localized alt text and retained the existing crop, case text, and link.
+- Confirmed source `f1c6986` on remote main, completed the OpenNext build, and deployed Worker `76c15a6c-b5b0-40d5-a9bf-77d288e219d4` at 100%.
+- Verified the public image hash, case link, English desktop and mobile views, and French, German, and Spanish homepage variants. Evidence is in `ceshistitch/outputs/home-electronics-image`.

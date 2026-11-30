@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-11-30 - Homepage High-Tech Assembly Robotics photo
+
+- Status: the supplied yellow-robot workstation photo is live in the homepage case module.
+- Changed files: `public/assets/images/home-electronics-robot-workstation.webp`, `components/structured-static-pages.js`, three locale dictionaries and homepage translation keys.
+- Verified: OpenNext build, five desktop/mobile locale checks, both English screenshots, the case link, and the public image hash. Source `f1c6986` reached main before Worker `76c15a6c-b5b0-40d5-a9bf-77d288e219d4` deployed at 100%.
+- Unresolved: none. Evidence is in `ceshistitch/outputs/home-electronics-image`.
+- Next: retain the photo and its framing in the homepage module.
+- Risk: the portfolio module and its linked project page use separate content.
+
 ## 2026-11-30 - Homepage ASRS case photograph
 
 - Status: supplied blue-bin ASRS photo is live in the homepage ASRS case module.

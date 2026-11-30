@@ -347,3 +347,7 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-11-30 - Homepage ASRS case image
 
 - Replaced the ASRS case image with the supplied blue-bin storage photograph, optimized as WebP with accurate localized alt text. Source `d44b5de` preceded Worker `1dfa6b62-71bc-447c-afee-940744cca1fb`. OpenNext build, eight live desktop/mobile locale checks and public asset hash verification pass; previous robot-panel removal remains intact.
+
+### 2026-11-30 - Homepage High-Tech Assembly Robotics photo
+
+- Published the supplied yellow-robot workstation photo with localized alt text. Source `f1c6986` preceded Worker `76c15a6c-b5b0-40d5-a9bf-77d288e219d4`. OpenNext build, five public browser checks, and image hash verification passed.
