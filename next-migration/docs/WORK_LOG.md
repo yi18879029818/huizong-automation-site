@@ -1078,3 +1078,11 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Removed the gray background and outer box shadow from the flexible-machine-tending image container in `components/structured-static-pages.js`. The product now sits directly against the section background. Preserved the product asset, full-machine framing, copy, caption, localized product link and translations.
 - Source commit `88df45f` was pushed to main before the committed-source OpenNext build and deployment. Worker `bd61bcba-edf9-4611-9a0f-98c3611c4428` is deployed.
 - The OpenNext build and 12 public locale/viewport checks pass. Computed image-container background is transparent, box shadow is none and border is 0px in every checked view. The whole machine remains visible; text stays inside the section; there is no horizontal overflow or page error. Product-link journeys remain valid. Actual public screenshots were inspected. Evidence: `ceshistitch/outputs/home-flexible-machine-tending/panel-*`.
+
+
+## 2026-11-30 - Homepage ASRS case image replaced
+
+- Replaced the homepage ASRS Global Logistics Hub image with the supplied photograph of blue storage bins and the central stacker crane. Added `public/assets/images/home-asrs-bin-storage.webp` (1024x673, 153,604 bytes) using WebP format optimization without changing framing; the supplied source is retained in workspace evidence. Updated accurate alt text and French/German/Spanish translations/homepage keys. Case copy, destination link and other portfolio images remain unchanged.
+- Source commit `d44b5de` was pushed to main before the successful OpenNext build and Worker deployment `1dfa6b62-71bc-447c-afee-940744cca1fb`.
+- Eight live locale/viewport checks (English/French/German/Spanish at 390px and 1440px) pass. The image loads with correct localized alt text, the central crane remains in frame, and the case link is correct; there is no horizontal overflow or page error. The preceding robot module remains transparent and shadow-free. Actual case screenshots were inspected. Public image returns 200 and SHA-256 matches the committed asset.
+- Evidence: `ceshistitch/outputs/home-asrs-image` contains source/asset manifests, build/deploy logs, screenshots and live checks. No unresolved work remains.

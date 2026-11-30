@@ -1,5 +1,15 @@
 # HANDOFF
 
+## 2026-11-30 - Homepage ASRS case photograph
+
+- Status: supplied blue-bin ASRS photo is live in the homepage ASRS case module.
+- Changed files: `public/assets/images/home-asrs-bin-storage.webp`, `components/structured-static-pages.js`, locale dictionaries/page keys, WORK_LOG, HANDOFF and project-progress.
+- Verified: OpenNext build and eight live locale/viewport checks pass; image loads with localized alt text and the central crane in frame. Case links remain valid; no overflow or page errors. Public asset hash matches committed file. Previous robot background/shadow removal is preserved.
+- Release: `d44b5de` pushed before Worker `1dfa6b62-71bc-447c-afee-940744cca1fb` deployed.
+- Unresolved: none. Evidence/source copy: `ceshistitch/outputs/home-asrs-image`.
+- Next: retain the new asset and centered crop in this homepage module.
+- Risk: this request changes the homepage illustration only; preserve other case images and existing detail-page content unless requested.
+
 ## 2026-11-30 - Homepage robot without image panel
 
 - Status: deployed and publicly verified; the robot image container has no gray background or outer shadow.

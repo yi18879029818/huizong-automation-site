@@ -342,3 +342,8 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-11-30 - Remove homepage robot image panel
 
 - Removed the image container gray background and outer shadow so the product blends into the homepage section. Source `88df45f` preceded deployment `bd61bcba-edf9-4611-9a0f-98c3611c4428`. OpenNext build and 12 live computed-style/layout/locale checks pass; content, image framing and links are preserved.
+
+
+### 2026-11-30 - Homepage ASRS case image
+
+- Replaced the ASRS case image with the supplied blue-bin storage photograph, optimized as WebP with accurate localized alt text. Source `d44b5de` preceded Worker `1dfa6b62-71bc-447c-afee-940744cca1fb`. OpenNext build, eight live desktop/mobile locale checks and public asset hash verification pass; previous robot-panel removal remains intact.
