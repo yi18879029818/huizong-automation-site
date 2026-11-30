@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-11-30 - Bullwhip effect cover
+
+- Status: first supplied image, the upstream amplification curve, is the article and sharing cover.
+- Changed files: `scripts/set-bullwhip-effect-cover.py`, WORK_LOG, HANDOFF and project-progress; Sanity heroImage and seo.ogImage for `post-bullwhip-effect`.
+- Verified: authenticated reads and create/update dry runs; source commit `7031b88` pushed before writes. All 116 body blocks, four inline images, title and publication date are preserved. After cache propagation, desktop/mobile hero, OG metadata and the actual blog-index card match the chosen asset, without overflow or page errors. Article/index/sitemap return 200.
+- Unresolved: none. No frontend deployment was required.
+- Next: retain cover/share references and all four inline figures in future edits.
+- Risk: source re-imports can replace image-enriched content; retain the supplied illustration attribution. Evidence: `ceshistitch/outputs/bullwhip-effect-images`.
+
 ## 2026-11-30 - Bullwhip effect article images
 
 - Status: four supplied images published in `/blog/bullwhip-effect` at the overview, amplification example, inventory impact and data-sharing sections.

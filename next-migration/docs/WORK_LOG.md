@@ -1054,3 +1054,10 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Source script `scripts/add-bullwhip-effect-images.py` was committed and pushed as `5928bc7` before CMS writes. Authenticated target read, document create/update and asset-create dry runs passed. Uploads deduplicate by SHA-1 and the body patch uses a revision guard.
 - All 112 original blocks, formula, ten comparison-table cells, three bullets, headings, links, title, publication date, SEO and cover fields are preserved. Final body has 116 blocks and four inline figures; no cover was requested or changed.
 - Article/index/sitemap and all four CDN assets return 200. CDN binaries and decoded pixels match supplied files; all source originals are unchanged. Chrome desktop 1440px and mobile 390px load all figures without overflow or page errors. Figure screenshots were inspected. Evidence: `ceshistitch/outputs/bullwhip-effect-images`. No frontend deployment was necessary.
+
+
+## 2026-11-30 - Bullwhip effect cover selected
+
+- Selected the first supplied image, the customer-to-supplier amplification curve, for heroImage and SEO ogImage of `post-bullwhip-effect`. Its landscape composition keeps the concept readable in the existing cover layout; the more text-heavy fourth illustration remains intact in the body. Reused asset `image-164efde04f5563761147ce7a66ebaff61b7f610c-635x408-jpg`.
+- `scripts/set-bullwhip-effect-cover.py` passed authenticated target/asset reads and document create/update dry runs. Source commit `7031b88` reached main before the revision-guarded CMS patch. Readback confirms all 116 body blocks, four inline images, title, publication date and unrelated fields are unchanged.
+- An initial browser read saw the pre-update cached article. After propagation, fresh API/CDN and public HTML confirmed the selected hero and OG asset. Native Chrome desktop 1440px and mobile 390px show the correct cover with no overflow or page errors. Actual blog-index card matches the chosen asset, and article/index/sitemap return 200. Screenshots and `cover-verification.json` are in `ceshistitch/outputs/bullwhip-effect-images`. No frontend deployment was necessary.

@@ -326,3 +326,8 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-11-30 - Bullwhip effect images
 
 - Published four unchanged illustrations in the overview, amplification example, inventory impact and data-sharing sections after source commit `5928bc7`. Original 112 blocks, formula, table, links and metadata are preserved; final body has 116 blocks. Article/index/sitemap and all CDN files return 200; desktop/mobile rendering and source/CDN hash checks pass. No cover change or frontend deployment was required.
+
+
+### 2026-11-30 - Bullwhip effect cover
+
+- Selected the first supplied upstream-amplification diagram as article/share cover after source commit `7031b88`. Public article, blog-index card, sharing metadata and sitemap are verified after cache propagation. Desktop/mobile layouts pass; all four inline figures and original content remain intact. Sanity-only release.
