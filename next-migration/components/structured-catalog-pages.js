@@ -89,6 +89,12 @@ const PRODUCT_CARD_IMAGES = {
     "/downloads/product-overview/composite-mobile-robot.webp",
 };
 const PRODUCT_CARD_IMAGE_PRESENTATION = {
+  "dual-roller-lift-robot": {
+    frameClass:
+      "flex h-[400px] w-[600px] max-h-full max-w-full items-center justify-center overflow-hidden",
+    imageClass:
+      "h-full w-full object-contain object-center md:p-4 drop-shadow-[0_22px_40px_rgba(0,23,54,0.12)]",
+  },
   "agv-forklift": {
     frameClass:
       "flex h-[400px] w-[500px] max-h-full max-w-full items-center justify-center overflow-hidden",
