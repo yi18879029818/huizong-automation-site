@@ -929,7 +929,7 @@ async function HomeBody({ page }) {
             </div>{" "}
           </div>{" "}
         </section>{" "}
-        <section className="py-32 px-8 max-w-screen-2xl mx-auto bg-surface overflow-hidden">
+        <section className="py-32 px-8 max-w-screen-2xl mx-auto bg-surface overflow-hidden" data-home-machine-tending>
           {" "}
           <div>
             {" "}
@@ -937,28 +937,30 @@ async function HomeBody({ page }) {
               {" "}
               <div className="w-full lg:w-1/2 relative">
                 {" "}
-                <div className="aspect-[4/5] bg-secondary overflow-hidden shadow-2xl">
+                <div className="aspect-[4/5] bg-[#f3f4f5] overflow-hidden shadow-2xl">
                   {" "}
                   <img
-                    alt="Modern logistics robot"
+                    alt="Dual-station mobile manipulator with two tray stations and a robotic arm"
                     className="w-full h-full object-cover"
                     loading="lazy"
-                    src="/assets/images/home-kinetic-vertical-home.jpg"
+                    src="/products/dual-roller-lift-robot.webp"
+                    width="2400"
+                    height="1350"
                   />{" "}
                 </div>{" "}
-                <div className="absolute -bottom-10 -right-6 lg:-right-10 glass-effect p-8 shadow-2xl max-w-xs border border-outline-variant">
+                <div className="mt-6 border-l-2 border-primary pl-6">
                   {" "}
                   <div className="flex items-center gap-4 mb-4">
                     {" "}
-                    <InlineIcon className="h-9 w-9 text-primary" name="monitoring" />{" "}
+                    <InlineIcon className="h-9 w-9 shrink-0 text-primary" name="precision_manufacturing" />{" "}
                     <span className="font-black text-sm tracking-widest text-secondary">
                       {" "}
-                      Live Analytics{" "}
+                      Dual Tray Stations{" "}
                     </span>{" "}
                   </div>{" "}
                   <p className="text-[13px] text-on-surface-variant leading-relaxed font-medium">
                     {" "}
-                    Track throughput and robot status across connected equipment.{" "}
+                    Separate incoming parts from completed work on one mobile platform.{" "}
                   </p>{" "}
                 </div>{" "}
               </div>{" "}
@@ -966,29 +968,31 @@ async function HomeBody({ page }) {
                 {" "}
                 <span className="text-primary font-bold tracking-[0.3em] text-[11px] mb-6 block">
                   {" "}
-                  The Unified Architecture{" "}
+                  Dual-Station Mobile Manipulator{" "}
                 </span>{" "}
                 <h2 className="text-4xl md:text-6xl font-black mb-10 tracking-tight leading-none ">
                   {" "}
-                  Connected Warehouse Automation{" "}
+                  Flexible Loading &amp; Unloading{" "}
                 </h2>{" "}
                 <p className="text-lg text-on-surface-variant mb-12 leading-relaxed font-medium">
                   {" "}
-                  We connect AGVs, storage systems, conveyors, and warehouse
-                  software to improve material flow in existing facilities.{" "}
+                  A mobile base, two tray stations and a robotic arm bring part
+                  supply and machine handling together. The robot loads and
+                  unloads compatible equipment, then moves to the next workstation
+                  as production needs change.{" "}
                 </p>{" "}
                 <div className="space-y-12">
                   {" "}
                   {[
                     [
                       "01",
-                      "Space Utilization",
-                      "Use vertical storage to increase capacity within existing floor area.",
+                      "Tray Supply & Collection",
+                      "Lift trays to the arm's pickup height, transfer parts to the machine and collect completed work.",
                     ],
                     [
                       "02",
-                      "Accuracy & Speed",
-                      "Coordinate picking and material transport to reduce manual handoffs.",
+                      "One Robot, Multiple Machines",
+                      "Coordinate with each machine's cycle and move between compatible workstations for flexible production.",
                     ],
                   ].map(([num, title, copy]) => (
                     <div className="flex gap-10 group" key={num}>
@@ -1010,6 +1014,13 @@ async function HomeBody({ page }) {
                     </div>
                   ))}{" "}
                 </div>{" "}
+                <a
+                  className="hero-button mt-10 inline-flex items-center gap-3"
+                  href="/products/dual-roller-lift-robot"
+                >
+                  Explore the Robot
+                  <InlineIcon className="h-5 w-5" name="arrow_forward" />
+                </a>{" "}
               </div>{" "}
             </div>{" "}
           </div>{" "}

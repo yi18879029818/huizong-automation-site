@@ -4650,5 +4650,16 @@
   "Nameplate laser marking workflow demonstration": "Demostración del flujo de trabajo de marcado láser de placas de identificación",
   "Roller and lift": "Rodillos y elevación",
   "Mobile-base reference": "Configuración de referencia de la base móvil",
-  "Roller and lift specifications are matched to the workstation. The mobile-base values shown are a reference configuration; final values depend on the selected hardware and operating conditions.": "Las especificaciones de los rodillos y del elevador se adaptan a la estación de trabajo. Los valores de la base móvil corresponden a una configuración de referencia; los valores definitivos dependen del hardware seleccionado y de las condiciones de funcionamiento."
+  "Roller and lift specifications are matched to the workstation. The mobile-base values shown are a reference configuration; final values depend on the selected hardware and operating conditions.": "Las especificaciones de los rodillos y del elevador se adaptan a la estación de trabajo. Los valores de la base móvil corresponden a una configuración de referencia; los valores definitivos dependen del hardware seleccionado y de las condiciones de funcionamiento.",
+  "Dual-station mobile manipulator with two tray stations and a robotic arm": "Manipulador móvil de doble estación con dos estaciones de bandejas y un brazo robótico",
+  "Dual Tray Stations": "Dos estaciones de bandejas",
+  "Separate incoming parts from completed work on one mobile platform.": "Separe las piezas entrantes del trabajo terminado en una sola plataforma móvil.",
+  "Dual-Station Mobile Manipulator": "Manipulador móvil de doble estación",
+  "Flexible Loading & Unloading": "Carga y descarga flexibles",
+  "A mobile base, two tray stations and a robotic arm bring part supply and machine handling together. The robot loads and unloads compatible equipment, then moves to the next workstation as production needs change.": "Una base móvil, dos estaciones de bandejas y un brazo robótico reúnen el suministro de piezas y la manipulación en máquina. El robot carga y descarga equipos compatibles y se desplaza a la siguiente estación según las necesidades de producción.",
+  "Tray Supply & Collection": "Suministro y recogida de bandejas",
+  "Lift trays to the arm's pickup height, transfer parts to the machine and collect completed work.": "Eleve las bandejas a la altura de recogida del brazo, transfiera las piezas a la máquina y recoja las piezas terminadas.",
+  "One Robot, Multiple Machines": "Un robot para varias máquinas",
+  "Coordinate with each machine's cycle and move between compatible workstations for flexible production.": "Coordine la carga y descarga con el ciclo de cada máquina y atienda distintas estaciones compatibles para una producción flexible.",
+  "Explore the Robot": "Ver el robot"
 }

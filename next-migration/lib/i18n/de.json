@@ -4650,5 +4650,16 @@
   "Nameplate laser marking workflow demonstration": "Demonstration des Workflows zur Lasermarkierung von Namensschildern",
   "Roller and lift": "Rollenförderer und Hub",
   "Mobile-base reference": "Referenzkonfiguration der Basis",
-  "Roller and lift specifications are matched to the workstation. The mobile-base values shown are a reference configuration; final values depend on the selected hardware and operating conditions.": "Die technischen Daten der Rollenförderer und der Hubmechanik werden auf die Arbeitsstation abgestimmt. Die Werte der mobilen Basis dienen als Referenzkonfiguration; die endgültigen Werte hängen von der gewählten Hardware und den Einsatzbedingungen ab."
+  "Roller and lift specifications are matched to the workstation. The mobile-base values shown are a reference configuration; final values depend on the selected hardware and operating conditions.": "Die technischen Daten der Rollenförderer und der Hubmechanik werden auf die Arbeitsstation abgestimmt. Die Werte der mobilen Basis dienen als Referenzkonfiguration; die endgültigen Werte hängen von der gewählten Hardware und den Einsatzbedingungen ab.",
+  "Dual-station mobile manipulator with two tray stations and a robotic arm": "Mobiler Manipulator mit zwei Werkstückträgerstationen und einem Roboterarm",
+  "Dual Tray Stations": "Zwei Werkstückträgerstationen",
+  "Separate incoming parts from completed work on one mobile platform.": "Trennen Sie ankommende Teile und fertig bearbeitete Werkstücke auf einer mobilen Plattform.",
+  "Dual-Station Mobile Manipulator": "Mobiler Manipulator mit zwei Stationen",
+  "Flexible Loading & Unloading": "Flexibles Be- und Entladen",
+  "A mobile base, two tray stations and a robotic arm bring part supply and machine handling together. The robot loads and unloads compatible equipment, then moves to the next workstation as production needs change.": "Eine mobile Basis, zwei Werkstückträgerstationen und ein Roboterarm verbinden Teileversorgung und Maschinenhandhabung. Der Roboter be- und entlädt kompatible Anlagen und fährt je nach Produktionsbedarf zur nächsten Arbeitsstation.",
+  "Tray Supply & Collection": "Werkstückträger zuführen und abholen",
+  "Lift trays to the arm's pickup height, transfer parts to the machine and collect completed work.": "Heben Sie die Werkstückträger auf die Greifhöhe des Arms, übergeben Sie Teile an die Maschine und sammeln Sie bearbeitete Werkstücke ein.",
+  "One Robot, Multiple Machines": "Ein Roboter für mehrere Maschinen",
+  "Coordinate with each machine's cycle and move between compatible workstations for flexible production.": "Stimmen Sie das Be- und Entladen auf den Zyklus jeder Maschine ab und bedienen Sie mehrere kompatible Arbeitsstationen für eine flexible Produktion.",
+  "Explore the Robot": "Roboter ansehen"
 }
