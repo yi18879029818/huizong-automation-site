@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-02 - Homepage copy and case links
+
+- Status: the corrected homepage is live in English, French, German, and Spanish.
+- Changed files: `components/structured-static-pages.js`, three locale dictionaries, homepage page keys, and release documentation.
+- Verified: all 23 tests and the OpenNext build passed. Eight public browser checks verified the updated copy, three case destinations, loaded photos and viewport fit. Source `3519114` preceded Worker `f58d3f9a-a927-4581-b2cb-e64289f78f9c`.
+- Notes: the mini-load project and electronics logistics article link to their existing English pages. The material-handling category retains the visitor's locale where available.
+- Next: keep homepage performance claims tied to documented equipment or project results.
+- Risk: the forklift case card represents an application and links to a category. The electronics card describes a design case. Evidence is in `ceshistitch/outputs/coolyne-homepage-copy-corrections`.
+
 ## 2026-12-02 - Automatic replenishment article
 
 - Status: the supplied English article and illustrative cover are live at `/blog/automatic-replenishment` in Sanity.

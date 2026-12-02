@@ -1105,6 +1105,12 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Source `4c044dc` reached main before the OpenNext build and Worker deployment `3a5747e5-7561-4900-8411-1d0a10037e1b`. All 23 existing tests passed. The public product page and detail link returned 200.
 - The historical Worker reference lookup returned Cloudflare code 100146. Before and after screenshots, dimensions and logs are in `ceshistitch/outputs/dual-roller-lift-robot-card`.
 
+## 2026-12-02 - Homepage copy and case links
+
+- Aligned the case cards with the mini-load bin-storage project, the forklift AGV material-handling category and the multi-floor electronics logistics design case. Revised the laser-marking robot copy to follow the documented tray, fixture and separate collection box workflow. Removed unsupported throughput and compliance claims from the relevant industry cards and changed the article module to Featured Automation Guides.
+- Localized 40 revised strings in English, French, German and Spanish. Source `3519114` reached origin/main before the successful OpenNext build and Cloudflare Worker deployment `f58d3f9a-a927-4581-b2cb-e64289f78f9c`.
+- All 23 tests and eight public browser checks passed. All three case destinations returned 200 in each checked locale. Existing English project and article routes serve as locale fallbacks. Evidence is in `ceshistitch/outputs/coolyne-homepage-copy-corrections`.
+
 ## 2026-12-02 - Automatic replenishment article
 
 - Published the supplied English Word article in Sanity as `post-automatic-replenishment` at `/blog/automatic-replenishment`. The prepared Markdown source is `content/blog/automatic-replenishment.md`, already pushed to main as `f43782a` before publication.

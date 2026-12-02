@@ -364,3 +364,7 @@ Published four cleaned images as contextual inline figures and selected the rout
 
 - Published the supplied English Word article through Sanity at `/blog/automatic-replenishment`, with an illustrative replenishment cover. Source Markdown `content/blog/automatic-replenishment.md` was committed as `f43782a` before the CMS write.
 - Confirmed all 112 source paragraphs, Sanity readback, public article/index/sitemap and cover, canonical and sharing metadata, and desktop/mobile rendering. No frontend deployment was required. Evidence: `ceshistitch/outputs/automatic-replenishment`.
+
+### 2026-12-02 - Homepage copy and case links
+
+- Published corrected case descriptions and links, machine-tending copy, industry claims, and the featured guides heading across four languages. Source `3519114` preceded Worker `f58d3f9a-a927-4581-b2cb-e64289f78f9c`. OpenNext, 23 tests and eight public browser checks passed.
