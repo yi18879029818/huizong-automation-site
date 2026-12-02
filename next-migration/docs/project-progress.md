@@ -359,3 +359,8 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-11-30 - Dual Roller Lift Robot product card
 
 - Enlarged the product overview card image by 17% on the checked phone and 30% on the checked tablet and desktop. The complete robot fits at all checked widths. Source `4c044dc` preceded Worker `3a5747e5-7561-4900-8411-1d0a10037e1b`. OpenNext build, 23 tests and the public card/detail checks passed.
+
+### 2026-12-02 - Automatic replenishment article
+
+- Published the supplied English Word article through Sanity at `/blog/automatic-replenishment`, with an illustrative replenishment cover. Source Markdown `content/blog/automatic-replenishment.md` was committed as `f43782a` before the CMS write.
+- Confirmed all 112 source paragraphs, Sanity readback, public article/index/sitemap and cover, canonical and sharing metadata, and desktop/mobile rendering. No frontend deployment was required. Evidence: `ceshistitch/outputs/automatic-replenishment`.

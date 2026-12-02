@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-02 - Automatic replenishment article
+
+- Status: the supplied English article and illustrative cover are live at `/blog/automatic-replenishment` in Sanity.
+- Changed files: `content/blog/automatic-replenishment.md` was pushed earlier as `f43782a`; this release updates WORK_LOG, HANDOFF and project-progress. Cover/evidence: `ceshistitch/outputs/automatic-replenishment`.
+- Verified: 112 source paragraphs map to the H1 plus 111 body blocks. Sanity write checks and readback passed. Article, blog index, sitemap and CDN cover return 200. Canonical, indexability, sharing image, desktop and mobile rendering pass.
+- Unresolved: none for publication. No frontend deployment was required.
+- Next: retain the cover and internal links when editing this article.
+- Risk: a text-only reimport can replace later body additions; preserve the existing Sanity image and metadata fields.
+
 ## 2026-11-30 - Dual Roller Lift Robot product card
 
 - Status: the product overview card now shows a larger robot image.

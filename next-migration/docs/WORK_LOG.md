@@ -1104,3 +1104,9 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Increased the robot's display size on `/products` using a card-specific frame and padding. Compared with the immediately preceding public page, linear image scale increased by 17% at 390px and 30% at 768px and 1536px. All three views retained the full robot, existing panel dimensions and original image file.
 - Source `4c044dc` reached main before the OpenNext build and Worker deployment `3a5747e5-7561-4900-8411-1d0a10037e1b`. All 23 existing tests passed. The public product page and detail link returned 200.
 - The historical Worker reference lookup returned Cloudflare code 100146. Before and after screenshots, dimensions and logs are in `ceshistitch/outputs/dual-roller-lift-robot-card`.
+
+## 2026-12-02 - Automatic replenishment article
+
+- Published the supplied English Word article in Sanity as `post-automatic-replenishment` at `/blog/automatic-replenishment`. The prepared Markdown source is `content/blog/automatic-replenishment.md`, already pushed to main as `f43782a` before publication.
+- All 112 nonempty source paragraphs are accounted for: one H1 page title and 111 Portable Text body blocks. Added a generated illustrative warehouse replenishment cover with descriptive alt text; the source document contained no embedded images. Authenticated Sanity target read, temporary create/update checks, and final document/asset readback passed.
+- Public article, blog index, sitemap and cover asset return 200. Canonical, indexability and Open Graph cover are present. Desktop 1440px and mobile 390px render the cover without horizontal overflow. Evidence and the final cover are in `ceshistitch/outputs/automatic-replenishment`. No frontend deployment was needed.
