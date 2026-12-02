@@ -74,9 +74,9 @@ const HOME_INDUSTRIES = [
     icon: "local_shipping",
     title: "Express & Parcel Logistics",
     summary:
-      "High-speed sortation, real-time tracking, peak-ready automation for courier networks.",
+      "Parcel sorting, routing, and transfer between receiving and dispatch.",
     bullets: [
-      "Parcel sortation (3,500+ pph)",
+      "Parcel sorting and routing",
       "Cross-docking automation",
       "Last-mile delivery hubs",
     ],
@@ -85,7 +85,7 @@ const HOME_INDUSTRIES = [
     icon: "directions_car",
     title: "Automotive & Tier Suppliers",
     summary:
-      "JIT delivery, sequencing, traceability for IATF 16949 compliance.",
+      "Sequenced line-side delivery and material traceability.",
     bullets: [
       "Powertrain assembly lines",
       "Stamping & body shops",
@@ -96,7 +96,7 @@ const HOME_INDUSTRIES = [
     icon: "memory",
     title: "Electronics Manufacturing",
     summary:
-      "ESD-safe handling, clean room compatibility, high-mix production support.",
+      "Line-side supply, tray transfer, and workstation handoffs.",
     bullets: [
       "PCB assembly (SMT lines)",
       "Consumer electronics",
@@ -107,7 +107,7 @@ const HOME_INDUSTRIES = [
     icon: "medical_services",
     title: "Pharmaceutical & Medical",
     summary:
-      "GMP compliance, temperature control, lot tracking, validation support.",
+      "Material transfer and staging around production and packaging areas.",
     bullets: [
       "Pharmaceutical packaging",
       "Medical device assembly",
@@ -129,7 +129,7 @@ const HOME_INDUSTRIES = [
     icon: "restaurant",
     title: "Food & Beverage",
     summary:
-      "Hygienic design, washdown equipment, batch tracking, expiry management.",
+      "Pallet transport, storage, and outbound staging for packaged goods.",
     bullets: [
       "Food processing",
       "Beverage distribution",
@@ -467,88 +467,91 @@ const HOME_POPULAR_POSTS = [
 const HOME_PORTFOLIO_SHOWCASE = [
   {
     alt: "ASRS aisle with blue storage bins and a central stacker crane",
-    title: "ASRS Global Logistics Hub",
+    title: "Mini-Load AS/RS for Bin Storage",
     label: "Logistics Sector",
     summary:
-      "High-density storage and controlled outbound coordination for facilities that need reliable warehouse execution across multi-shift operations.",
+      "Automated storage and retrieval of small-parts bins for an electronics assembly plant.",
     image: "/assets/images/home-asrs-bin-storage.webp",
-    href: "/case-studies/asrs",
+    href: "/case-studies/projects/mini-load-asrs-bin-storage",
+    cta: "View Project Details",
     imagePosition: "center center",
     details: [
       {
         title: "Project Scope",
         detail:
-          "High-bay pallet storage, order release coordination, and automated pallet flow between storage and dispatch.",
+          "Store small components in bins and supply them to production lines as needed.",
       },
       {
         title: "Solution Used",
-        detail: "ASRS, conveyor interfaces, and storage-side automation handoff logic.",
+        detail: "Mini-load stacker with a lift and telescopic fork for bin handling.",
       },
       {
         title: "Integration",
-        detail: "WMS integration, location control, and shipping-side release signals.",
+        detail: "Interfaces for MES, WES, ERP, and automated assembly lines.",
       },
       {
         title: "Project Results",
-        detail: "Multi-shift operation, denser storage use, and more disciplined outbound sequencing.",
+        detail: "The deployed system took over part of the manual line supply and improved delivery consistency.",
       },
     ],
   },
   {
     alt: "Forklift AGV carrying a palletized wooden crate in a warehouse aisle",
-    title: "Smart Warehousing AGV",
+    title: "Pallet Transport with Forklift AGVs",
     label: "Warehouse Operations",
     summary:
-      "Autonomous pallet transport linking receiving, buffer storage, and replenishment lanes with less manual forklift dependency inside the warehouse.",
+      "Forklift AGVs move pallets along repeatable routes between receiving, buffer storage, and staging.",
     image: "/assets/images/home-warehousing-agv-pallet-transport.webp",
     href: "/case-studies/material-handling",
+    cta: "Explore Material Handling Case Studies",
     imagePosition: "center",
     details: [
       {
-        title: "Project Scope",
+        title: "Typical Applications",
         detail:
-          "Pallet transport between receiving, buffer storage, replenishment lanes, and shipping-side staging.",
+          "Connect receiving, reserve storage, replenishment lanes, and shipping staging.",
       },
       {
-        title: "Solution Used",
-        detail: "Forklift AGV routes, pickup and drop stations, and dispatch coordination.",
+        title: "Equipment and Routing",
+        detail: "Define forklift AGV routes and compatible pallet pickup and drop-off points.",
       },
       {
         title: "Integration",
-        detail: "WMS integration, barcode-driven tasks, and dock-side workflow coordination.",
+        detail: "Link transport requests to warehouse or dispatch systems where the site requires it.",
       },
       {
-        title: "Project Results",
-        detail: "Reduced repetitive forklift travel, steadier internal flow, and clearer task visibility across shifts.",
+        title: "Operational Goals",
+        detail: "Reduce repetitive forklift trips and keep pallet transfers visible to operators.",
       },
     ],
   },
   {
     alt: "Mobile manipulator handling parts beside an electronics production workstation",
-    title: "High-Tech Assembly Robotics",
+    title: "Electronics Line-Side Logistics",
     label: "Electronics Manufacturing",
     summary:
-      "Production support architecture that combines robotics, workstation supply, and control-layer scheduling for high-mix technical assembly environments.",
+      "A multi-floor electronics workshop logistics design for raw-material delivery, line-side supply, and finished-goods transfer.",
     image: "/assets/images/home-electronics-robot-workstation.webp",
-    href: "/case-studies/projects/automated-warehouse-upgrade",
+    href: "/blog/how-we-designed-agv-based-intralogistics-for-a-multi-floor-electronics-workshop",
+    cta: "Read the Case Study",
     imagePosition: "58% center",
     details: [
       {
         title: "Project Scope",
         detail:
-          "Line-side delivery, workstation supply, and coordinated movement between technical assembly cells.",
+          "Plan material flow between storage, buffers, and production areas on multiple floors.",
       },
       {
-        title: "Solution Used",
-        detail: "Composite mobile robots, workstation handoff points, and project-level dispatch control.",
+        title: "Equipment and Routing",
+        detail: "Select AGVs for each route and use mobile manipulators where flexible carrier handling is needed.",
       },
       {
         title: "Integration",
-        detail: "Production line signals, workstation readiness checks, and safety logic coordination.",
+        detail: "Plan elevator transfers and standardize conveyor and workstation handoffs.",
       },
       {
-        title: "Project Results",
-        detail: "More stable cell support, cleaner material handoffs, and less dependence on manual point-to-point supply.",
+        title: "Design Focus",
+        detail: "Size the fleet and buffers from hourly transport demand and the workshop schedule.",
       },
     ],
   },
@@ -955,12 +958,12 @@ async function HomeBody({ page }) {
                     <InlineIcon className="h-9 w-9 shrink-0 text-primary" name="precision_manufacturing" />{" "}
                     <span className="font-black text-sm tracking-widest text-secondary">
                       {" "}
-                      Dual Tray Stations{" "}
+                      Dual Roller Decks{" "}
                     </span>{" "}
                   </div>{" "}
                   <p className="text-[13px] text-on-surface-variant leading-relaxed font-medium">
                     {" "}
-                    Separate incoming parts from completed work on one mobile platform.{" "}
+                    The lift brings the loaded tray to the arm's pickup height.{" "}
                   </p>{" "}
                 </div>{" "}
               </div>{" "}
@@ -976,10 +979,7 @@ async function HomeBody({ page }) {
                 </h2>{" "}
                 <p className="text-lg text-on-surface-variant mb-12 leading-relaxed font-medium">
                   {" "}
-                  A mobile base, two tray stations and a robotic arm bring part
-                  supply and machine handling together. The robot loads and
-                  unloads compatible equipment, then moves to the next workstation
-                  as production needs change.{" "}
+                  The robot receives a loaded tray and uses its arm to load and unload the laser marking fixture. It then moves to the collection position and places the finished parts in a separate box.{" "}
                 </p>{" "}
                 <div className="space-y-12">
                   {" "}
@@ -987,12 +987,12 @@ async function HomeBody({ page }) {
                     [
                       "01",
                       "Tray Supply & Collection",
-                      "Lift trays to the arm's pickup height, transfer parts to the machine and collect completed work.",
+                      "Dock at the loading station, raise the tray, and transfer parts into the marking fixture.",
                     ],
                     [
                       "02",
-                      "One Robot, Multiple Machines",
-                      "Coordinate with each machine's cycle and move between compatible workstations for flexible production.",
+                      "Multi-Station Layouts",
+                      "For layouts with multiple machines, check docking, fixture access, and cycle time at each station.",
                     ],
                   ].map(([num, title, copy]) => (
                     <div className="flex gap-10 group" key={num}>
@@ -1043,8 +1043,7 @@ async function HomeBody({ page }) {
                 </h2>{" "}
                 <p className="mt-5 max-w-[38rem] text-[15px] font-medium leading-[1.8] text-on-surface-variant md:text-[16px]">
                   {" "}
-                  Global deployments across multiple high-demand industries
-                  requiring 24/7 operational reliability.{" "}
+                  Project examples and applications in automated storage, pallet transport, and production logistics.{" "}
                 </p>{" "}
               </div>{" "}
               <a
@@ -1062,7 +1061,7 @@ async function HomeBody({ page }) {
             <div className="space-y-12 md:space-y-14">
               {" "}
               {HOME_PORTFOLIO_SHOWCASE.map(
-                ({ alt, title, label, summary, image, href, imagePosition, details }, index) => {
+                ({ alt, title, label, summary, image, href, cta, imagePosition, details }, index) => {
                   const isReversed = index % 2 === 1;
 
                   return (
@@ -1091,7 +1090,7 @@ async function HomeBody({ page }) {
                           <span className="mb-3 block text-[12px] font-semibold tracking-[0.12em] text-secondary/82">
                             {label}
                           </span>
-                          <h3 className="max-w-none text-[2rem] font-black leading-[1.06] tracking-tight text-secondary md:text-[2.15rem] lg:whitespace-nowrap xl:text-[2.28rem]">
+                          <h3 className="max-w-none text-[2rem] font-black leading-[1.06] tracking-tight text-secondary md:text-[2.15rem] xl:text-[2.28rem]">
                             {title}
                           </h3>
                           <p className="mt-5 max-w-[42rem] text-[15px] leading-[1.85] text-on-surface-variant md:text-[16px]">
@@ -1115,10 +1114,10 @@ async function HomeBody({ page }) {
                         </div>
                         <div className="mt-auto pt-7">
                           <a
-                            className="inline-flex min-h-[46px] min-w-[248px] items-center justify-between gap-8 rounded-full bg-secondary px-8 py-2.5 text-[13px] font-black tracking-[0.05em] text-white whitespace-nowrap transition-all hover:bg-primary hover:translate-y-[-1px]"
+                            className="inline-flex min-h-[46px] min-w-[248px] max-w-full items-center justify-between gap-4 rounded-full bg-secondary px-8 py-2.5 text-[13px] font-black tracking-[0.05em] text-white transition-all hover:bg-primary hover:translate-y-[-1px]"
                             href={href}
                           >
-                            View Project Details
+                            {cta}
                             <InlineIcon className="h-5 w-5 shrink-0" name="arrow_forward" />
                           </a>
                         </div>
@@ -1412,12 +1411,12 @@ async function HomeBody({ page }) {
         <section className="bg-surface px-6 py-24 md:px-8">
           <div className="mx-auto max-w-[1680px]">
             <div className="max-w-4xl">
-              <span className="hsa-ui-kicker">Popular Insights</span>
+              <span className="hsa-ui-kicker">Insights</span>
               <h2 className="hsa-ui-title hsa-home-section-title">
-                Most-Read Automation Guides
+                Featured Automation Guides
               </h2>
               <p className="hsa-ui-body max-w-3xl">
-                Explore the warehouse and manufacturing automation topics readers search for most.
+                Explore practical guides to warehouse and manufacturing automation.
               </p>
             </div>
             <div className="mt-10">
