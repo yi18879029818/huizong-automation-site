@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-03 - Automatic replenishment inline images
+
+- Status: four supplied figures are live in `/blog/automatic-replenishment` at the relevant system, equipment, storage and AGV transport sections.
+- Changed files: `scripts/add-automatic-replenishment-images.mjs`, WORK_LOG, HANDOFF and project-progress. Source commit `2dbee43` preceded the CMS update; evidence is in `ceshistitch/outputs/automatic-replenishment-images`.
+- Verified: Sanity preflight, four asset uploads, revision-guarded readback, 115 body blocks, unchanged original 111 blocks and cover, public article/sitemap 200, and loaded images at 1440px and 390px without overflow.
+- Unresolved: none for the requested upload. No frontend deployment was needed.
+- Next: preserve all four `imageWithAlt` blocks on later text edits.
+- Risk: the supplied blue-bin photo contains a visible equipment-maker mark and the supplied overview diagram retains its original labels; these files were published as supplied.
+
 ## 2026-12-02 - Homepage copy and case links
 
 - Status: the corrected homepage is live in English, French, German, and Spanish.

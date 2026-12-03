@@ -368,3 +368,8 @@ Published four cleaned images as contextual inline figures and selected the rout
 ### 2026-12-02 - Homepage copy and case links
 
 - Published corrected case descriptions and links, machine-tending copy, industry claims, and the featured guides heading across four languages. Source `3519114` preceded Worker `f58d3f9a-a927-4581-b2cb-e64289f78f9c`. OpenNext, 23 tests and eight public browser checks passed.
+
+### 2026-12-03 - Automatic replenishment inline images
+
+- Inserted four supplied figures at the article's system overview, equipment, reserve-storage and AGV transport passages. The original 111 body blocks and existing cover are preserved; the article now contains 115 blocks.
+- Source script `2dbee43` was pushed before the Sanity update. Public article/sitemap and desktop/mobile image checks passed. Evidence: `ceshistitch/outputs/automatic-replenishment-images`.
