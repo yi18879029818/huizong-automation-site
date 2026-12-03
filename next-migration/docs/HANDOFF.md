@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-03 - Automatic replenishment cover
+
+- Status: the fourth supplied image, the pallet-carrying AGV beside picking shelves, is live as the article and sharing cover at `/blog/automatic-replenishment`.
+- Changed files: `scripts/set-automatic-replenishment-cover.mjs`, WORK_LOG, HANDOFF and project-progress. Source commits `d492ad1` and `9f94e15` reached main before final verification. Evidence is in `ceshistitch/outputs/automatic-replenishment-images`.
+- Verified: Sanity readback preserves all 115 body blocks and the publication date; heroImage and seo.ogImage reference the selected asset. Public article and sitemap return 200. Desktop/mobile cover loads without overflow; the blog-index card shows the selected image.
+- Unresolved: none for the cover change. No frontend deployment was needed.
+- Next: retain the selected cover and four inline images on later edits.
+- Risk: the selected image is an illustration supplied by the user and remains unchanged.
+
 ## 2026-12-03 - Automatic replenishment inline images
 
 - Status: four supplied figures are live in `/blog/automatic-replenishment` at the relevant system, equipment, storage and AGV transport sections.

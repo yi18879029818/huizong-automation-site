@@ -373,3 +373,8 @@ Published four cleaned images as contextual inline figures and selected the rout
 
 - Inserted four supplied figures at the article's system overview, equipment, reserve-storage and AGV transport passages. The original 111 body blocks and existing cover are preserved; the article now contains 115 blocks.
 - Source script `2dbee43` was pushed before the Sanity update. Public article/sitemap and desktop/mobile image checks passed. Evidence: `ceshistitch/outputs/automatic-replenishment-images`.
+
+### 2026-12-03 - Automatic replenishment cover
+
+- Set the fourth supplied AGV replenishment image as the article and sharing cover. The original 115 body blocks and publication date remain intact. Source `d492ad1` preceded the CMS write; verification fix `9f94e15` confirmed the persisted fields.
+- Public article, blog-index card and sitemap show the selected image; desktop/mobile image checks passed. Evidence: `ceshistitch/outputs/automatic-replenishment-images`.
