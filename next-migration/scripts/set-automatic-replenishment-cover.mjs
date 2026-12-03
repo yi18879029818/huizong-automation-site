@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { createClient } from "@sanity/client";
 
 const token = process.env.SANITY_WRITE_TOKEN;
@@ -30,17 +31,21 @@ const probeId = `automatic-replenishment-cover-probe-${randomUUID()}`;
 await client.create({ _id: probeId, _type: "tokenCapabilityCheck", state: "created" }, { dryRun: true });
 await client.patch(postId).ifRevisionId(post._rev).set({ heroImage: cover, seo }).commit({ dryRun: true });
 
-if (!process.argv.includes("--publish")) {
+const verifyOnly = process.argv.includes("--verify");
+if (!process.argv.includes("--publish") && !verifyOnly) {
   console.log(JSON.stringify({ status: "preflight-ok", postId, selectedAsset: asset._id, originalCover: post.heroImage?.asset?._ref }));
   process.exit(0);
 }
 
-fs.writeFileSync(path.join(output, "before-cover.json"), JSON.stringify(post, null, 2));
-await client.patch(postId).ifRevisionId(post._rev).set({ heroImage: cover, seo }).commit();
+if (!verifyOnly) {
+  fs.writeFileSync(path.join(output, "before-cover.json"), JSON.stringify(post, null, 2));
+  await client.patch(postId).ifRevisionId(post._rev).set({ heroImage: cover, seo }).commit();
+}
 const updated = await client.getDocument(postId);
-if (JSON.stringify(updated.heroImage) !== JSON.stringify(cover) || JSON.stringify(updated.seo) !== JSON.stringify(seo)) throw new Error("Cover readback mismatch");
-for (const key of Object.keys(post)) {
-  if (!["_rev", "_updatedAt", "heroImage", "seo"].includes(key) && JSON.stringify(updated[key]) !== JSON.stringify(post[key])) throw new Error(`Unexpected change to ${key}`);
+const previous = verifyOnly ? JSON.parse(fs.readFileSync(path.join(output, "before-cover.json"), "utf8")) : post;
+if (!isDeepStrictEqual(updated.heroImage, cover) || !isDeepStrictEqual(updated.seo, seo)) throw new Error("Cover readback mismatch");
+for (const key of Object.keys(previous)) {
+  if (!["_rev", "_updatedAt", "heroImage", "seo"].includes(key) && !isDeepStrictEqual(updated[key], previous[key])) throw new Error(`Unexpected change to ${key}`);
 }
 fs.writeFileSync(path.join(output, "after-cover.json"), JSON.stringify(updated, null, 2));
-console.log(JSON.stringify({ status: "published", postId, coverAsset: asset._id, bodyBlocks: updated.body.length }));
+console.log(JSON.stringify({ status: verifyOnly ? "verified" : "published", postId, coverAsset: asset._id, bodyBlocks: updated.body.length }));
