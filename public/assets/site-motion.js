@@ -2,7 +2,7 @@
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-  const motionDisabledForPage = /^\/blog(?:\/|$)/.test(window.location.pathname);
+  const motionDisabledForPage = /^\/(?:fr\/|de\/|es\/)?blog(?:\/|$)/.test(window.location.pathname);
   const root = document.documentElement;
 
   root.classList.add(
