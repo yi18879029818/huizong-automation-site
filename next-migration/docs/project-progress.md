@@ -1,5 +1,10 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-04 博文发布
+
+- 《Will Forklift Drivers Be Replaced by AI?》已通过 Sanity 发布，封面、正文表格和原文链接均已上线；博文索引及站点地图已收录。
+- 页面顶部摘要已校正并完成 Worker 部署，线上文章、博文列表和站点地图均返回 200。详见 `docs/WORK_LOG.md` 与 `docs/HANDOFF.md`。
+
 ## 1. 项目状态概览
 
 当前项目处于：

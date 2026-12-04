@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-04 - Forklift drivers and AI article
+
+- Status: the English article is live at `/blog/will-forklift-drivers-be-replaced-by-ai` with an illustrative cover.
+- Changed files: `content/blog/will-forklift-drivers-be-replaced-by-ai.md`, `lib/blog-detail-editorial-copy.mjs`, WORK_LOG, HANDOFF and project-progress. Evidence is in `ceshistitch/outputs/forklift-ai-blog`.
+- Verified: CMS readback, source links and employment table, public article/index/sitemap 200, index and sitemap inclusion, loaded cover, and corrected introduction. Source commits `7a32981` and `19549a6` preceded Worker `fd26e55f-d2eb-4534-ae36-5967c0a49fcc`.
+- Unresolved: none for this publication. Next: preserve the Sanity cover and table on later article edits.
+- Risk: the cover is illustrative rather than a photograph of a Coolyne installation. A text-only reimport could replace the article body; retain the existing Sanity fields.
+
 ## 2026-12-03 - Automatic replenishment cover
 
 - Status: the fourth supplied image, the pallet-carrying AGV beside picking shelves, is live as the article and sharing cover at `/blog/automatic-replenishment`.

@@ -1,5 +1,12 @@
 # Work Log
 
+## 2026-12-04 - Forklift drivers and AI article
+
+- Published the supplied English Word article in Sanity at `/blog/will-forklift-drivers-be-replaced-by-ai`. The source was committed as `7a32981` before CMS publication.
+- Preserved the article's five links and BLS employment table in 64 Portable Text body blocks. The Word file contained no image, so an illustrative warehouse cover was created and uploaded as the hero and sharing image.
+- Corrected the page's editorial introduction to reflect the article's main conclusion. Source `19549a6` reached main before Worker `fd26e55f-d2eb-4534-ae36-5967c0a49fcc` was deployed.
+- Verified public article, blog index and sitemap HTTP 200; the index and sitemap list the slug, and the live article contains the corrected introduction, cover and table. Desktop and mobile screenshots are in `ceshistitch/outputs/forklift-ai-blog`.
+
 ## 2026-11-13 - Warehouse robots article images
 
 - Uploaded the two user-supplied warehouse robot images to Sanity and inserted them after the goods-to-person and bin-based AS/RS explanations in `/blog/types-of-warehouse-robots`.
