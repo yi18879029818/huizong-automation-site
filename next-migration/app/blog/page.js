@@ -1,6 +1,5 @@
 import PageLocaleBoundary from "@/components/page-locale-boundary";
-import { getLocale } from "@/lib/i18n/server";
-import { localizeMetadata } from "@/lib/i18n/server";
+import { getLocale, localizeMetadata, translateText } from "@/lib/i18n/server";
 
 import { Localized } from "@/components/localized";
 import Link from "next/link";
@@ -83,16 +82,22 @@ const DEFAULT_BLOG_REFERENCE_POSTS = [
 ];
 
 export default async function BlogIndexPage() {
-  const sourcePosts = await getPostList();
-  const posts = getLocale() === "en" ? mergeBlogPosts(sourcePosts) : sourcePosts;
+  const locale = getLocale();
+  const [sourcePosts, translatedPosts] = await Promise.all([
+    getPostList("en"),
+    locale === "en" ? [] : getPostList(locale)
+  ]);
+  const posts = mergeBlogPosts([...sourcePosts, ...translatedPosts]);
+  const readInEnglish = translateText("Read in English", locale);
   const items = posts.length
     ? posts.map((post) => ({
         ...post,
         category: post.category || "Insights",
-        href: `/blog/${post.slug}`,
+        href: `${locale !== "en" && post.locale === locale ? "/" + locale : ""}/blog/${post.slug}`,
+        englishFallback: locale !== "en" && post.locale !== locale,
         image: getBlogImageOverride(post) || getPostImage(post, 1400, 920)
       }))
-    : getLocale() === "en" ? DEFAULT_BLOG_REFERENCE_POSTS : [];
+    : locale === "en" ? DEFAULT_BLOG_REFERENCE_POSTS : [];
 
   return (
     <PageLocaleBoundary><Localized><CmsPageShell currentSection="blog">
@@ -113,6 +118,8 @@ export default async function BlogIndexPage() {
             {items.map((post, index) => {
               const isReversed = index % 2 === 1;
               const hasLink = Boolean(post.href);
+              const fallbackLang = post.englishFallback ? "en" : undefined;
+              const translateFallback = post.englishFallback ? "no" : undefined;
 
               return (
                 <article
@@ -121,9 +128,9 @@ export default async function BlogIndexPage() {
                 >
                   <div className="blog-flow-media-shell">
                     {hasLink ? (
-                      <Link className="blog-flow-media" href={post.href}>
+                      <Link className="blog-flow-media" href={post.href} hrefLang={fallbackLang} lang={fallbackLang} translate={translateFallback}>
                         {post.image ? (
-                          <img alt={post.title} src={post.image} />
+                          <img alt={post.title} src={post.image} loading={index === 0 ? undefined : "lazy"} />
                         ) : (
                           <div className="blog-image-fallback">
                             <span className="card-label">Blog</span>
@@ -134,7 +141,7 @@ export default async function BlogIndexPage() {
                     ) : (
                       <div className="blog-flow-media">
                         {post.image ? (
-                          <img alt={post.title} src={post.image} />
+                          <img alt={post.title} src={post.image} loading={index === 0 ? undefined : "lazy"} />
                         ) : (
                           <div className="blog-image-fallback">
                             <span className="card-label">Blog</span>
@@ -150,13 +157,13 @@ export default async function BlogIndexPage() {
                       <span className="blog-category-chip">{post.category}</span>
                       <span>{formatPublishedDate(post.publishedAt)}</span>
                     </div>
-                    <h2>
+                    <h2 lang={fallbackLang} translate={translateFallback}>
                       {hasLink ? <Link href={post.href}>{post.title}</Link> : post.title}
                     </h2>
-                    <p>{post.excerpt || "Structured editorial content managed in Sanity."}</p>
+                    <p lang={fallbackLang} translate={translateFallback}>{post.excerpt || "Structured editorial content managed in Sanity."}</p>
                     {hasLink ? (
-                      <Link className="blog-read-link" href={post.href}>
-                        Read article
+                      <Link className="blog-read-link" href={post.href} hrefLang={fallbackLang} translate={translateFallback}>
+                        {post.englishFallback ? readInEnglish : "Read article"}
                       </Link>
                     ) : (
                       <span className="blog-read-link is-static">Read article</span>

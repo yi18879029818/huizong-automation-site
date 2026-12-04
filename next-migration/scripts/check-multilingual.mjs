@@ -1,9 +1,41 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { load } from "cheerio";
 import manifest from "../lib/i18n/routes.json" with { type: "json" };
 
 const baseUrl = process.env.I18N_TEST_URL || "http://localhost:3101";
+async function getBlogLinks(locale) {
+  const prefix = locale === "en" ? "" : "/" + locale;
+  const response = await fetch(baseUrl + prefix + "/blog");
+  assert.equal(response.status, 200, locale + " blog index");
+  const $ = load(await response.text());
+  return $(".blog-flow-item .blog-read-link").map((_, link) => ({
+    href: $(link).attr("href"),
+    language: $(link).attr("hreflang")
+  })).get();
+}
+
+const englishBlog = await getBlogLinks("en");
+assert.ok(englishBlog.length > 0);
+for (const locale of ["fr", "de", "es"]) {
+  const prefix = "/" + locale;
+  const localizedBlog = await getBlogLinks(locale);
+  assert.deepEqual(
+    localizedBlog.map(({ href }) => href.startsWith(prefix + "/") ? href.slice(prefix.length) : href),
+    englishBlog.map(({ href }) => href),
+    locale + " blog catalog"
+  );
+  assert.ok(localizedBlog.some(({ href }) => href.startsWith(prefix + "/blog/")), locale + " translated links");
+  for (const { href, language } of localizedBlog) {
+    if (href.startsWith("/blog/")) assert.equal(language, "en", locale + " fallback language for " + href);
+  }
+}
+if (process.argv.includes("--blog-index-only")) {
+  console.log("All blog catalogs contain the same articles with localized and English fallback links.");
+  process.exit(0);
+}
+
 const browser = await chromium.launch({ headless: true, channel: "chrome" });
 const results = [];
 try {

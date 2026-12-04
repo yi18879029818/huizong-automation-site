@@ -15,8 +15,7 @@ const translatedListQuery = `*[_type=="postTranslation" && locale==$locale && st
   _updatedAt, "heroImage":source->heroImage${imageProjection}, seo${seoProjection}, locale
 }`;
 
-export async function getPostList() {
-  const locale = getLocale();
+export async function getPostList(locale = getLocale()) {
   if (locale !== "en") return (await sanityFetch({ query: translatedListQuery, params: { locale } })) || [];
   return (await sanityFetch({ query: postListQuery })) || [];
 }
