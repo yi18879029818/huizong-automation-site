@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-04 - Forklift AI article inline image
+
+- Status: the supplied autonomous-forklift warehouse image is live in `/blog/will-forklift-drivers-be-replaced-by-ai`, immediately after the opening pallet-handling paragraph.
+- Changed files: `content/blog/assets/forklift-ai-pallet-transport.webp`, `scripts/add-forklift-ai-image.mjs`, WORK_LOG, HANDOFF and project-progress. Source commit `956d100` preceded the Sanity write.
+- Verified: preflight checks, uploaded asset checksum, 65 body blocks with the original 64 intact, unchanged cover and metadata, public article/index/sitemap/CDN 200, and loaded image at 1440px and 390px without overflow.
+- Unresolved: none. Next: preserve the image block when editing or reimporting the article.
+- Risk: the local Markdown text does not include the Sanity-only inline image; a full text reimport could replace it. No frontend deployment was needed.
+
 ## 2026-12-04 - Forklift drivers and AI article
 
 - Status: the English article is live at `/blog/will-forklift-drivers-be-replaced-by-ai` with an illustrative cover.

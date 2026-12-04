@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-04 - Forklift AI article inline image
+
+- Compressed the user-supplied warehouse forklift image to a 1534 × 1025 WebP (207 KB) and placed it after the article's introductory description of autonomous pallet handling.
+- Uploaded the image through Sanity as an `imageWithAlt` block with descriptive alt text and caption. The article now has 65 body blocks; the 64 original blocks, hero image, SEO fields and publication date were preserved.
+- Sanity read/create/update dry-runs passed. Source commit `956d100` reached main before the CMS update. The public article, image CDN, blog index and sitemap return 200; desktop and mobile browser checks show the image loaded with no horizontal overflow. Evidence is in `ceshistitch/outputs/forklift-ai-blog`.
+
 ## 2026-12-04 - Forklift drivers and AI article
 
 - Published the supplied English Word article in Sanity at `/blog/will-forklift-drivers-be-replaced-by-ai`. The source was committed as `7a32981` before CMS publication.
