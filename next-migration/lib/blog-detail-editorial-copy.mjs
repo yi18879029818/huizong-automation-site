@@ -24,6 +24,7 @@ export const BLOG_DETAIL_INTROS = {
   "reverse-logistics": "Reverse logistics moves returned products and materials back through the supply chain for inspection, repair, resale, recycling, or disposal.",
   "slam-navigation": "SLAM enables a robot to build a map of its surroundings while determining its position within that map.",
   "smart-factory-iot-solutions": "Smart factory IoT connects equipment and operational data to support production, maintenance, quality, and intralogistics decisions.",
+  "will-forklift-drivers-be-replaced-by-ai": "Highly repetitive forklift tasks are increasingly being automated, but human judgment remains important for unusual loads, exceptions, and site safety.",
   "tugger-agv-types-features-navigation-applications": "A Tugger AGV pulls carts, trailers, or mobile racks to automate replenishment and routine transport between warehouses and production areas.",
   "warehouse-automation-roi": "Warehouse automation ROI depends on the full cost of equipment, integration, and ongoing operation, alongside measurable business benefits.",
   "warehouse-automation-software": "Warehouse automation software connects inventory and order requirements with equipment scheduling and material-flow control.",
