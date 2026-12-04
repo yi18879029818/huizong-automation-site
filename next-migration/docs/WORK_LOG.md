@@ -1124,6 +1124,12 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - Localized 40 revised strings in English, French, German and Spanish. Source `3519114` reached origin/main before the successful OpenNext build and Cloudflare Worker deployment `f58d3f9a-a927-4581-b2cb-e64289f78f9c`.
 - All 23 tests and eight public browser checks passed. All three case destinations returned 200 in each checked locale. Existing English project and article routes serve as locale fallbacks. Evidence is in `ceshistitch/outputs/coolyne-homepage-copy-corrections`.
 
+## 2026-12-04 - Complete localized blog indexes
+
+- The localized blog query formerly supplied only published translations, which left each non-English index with 10 articles while English listed 84. The blog index now merges the English catalog with available translations by slug and links the English fallbacks to their original URLs.
+- Source `a93b595` reached main before the OpenNext build and Worker deployment `a2128483-7980-49f6-a08f-e7afcda4fb18`. The catalog regression failed against the previous release and passed against the new release. The 23 existing tests passed.
+- Production desktop and mobile checks found 84 cards in each language. The non-English indexes show 10 translated and 74 English cards each. Checked translations, English articles, and sitemap returned 200. Evidence is in `ceshistitch/outputs/multilingual-blog-index`.
+
 ## 2026-12-02 - Automatic replenishment article
 
 - Published the supplied English Word article in Sanity as `post-automatic-replenishment` at `/blog/automatic-replenishment`. The prepared Markdown source is `content/blog/automatic-replenishment.md`, already pushed to main as `f43782a` before publication.
