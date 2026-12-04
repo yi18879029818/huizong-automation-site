@@ -1129,6 +1129,7 @@ Production verification exposed intermittent Cloudflare 1102 responses after the
 - The localized blog query formerly supplied only published translations, which left each non-English index with 10 articles while English listed 84. The blog index now merges the English catalog with available translations by slug and links the English fallbacks to their original URLs.
 - Source `a93b595` reached main before the OpenNext build and Worker deployment `a2128483-7980-49f6-a08f-e7afcda4fb18`. The catalog regression failed against the previous release and passed against the new release. The 23 existing tests passed.
 - Production desktop and mobile checks found 84 cards in each language. The non-English indexes show 10 translated and 74 English cards each. Checked translations, English articles, and sitemap returned 200. Evidence is in `ceshistitch/outputs/multilingual-blog-index`.
+- A production screenshot reproduced the empty viewport after the catalog fix. The existing blog motion exemption matched only unprefixed routes. Extended it to French, German and Spanish and updated the script URL version. Source `c518175` preceded Worker `440d9c67-cc83-4745-bd2e-af8d0c15a310` at 100%. All eight browser checks confirmed the index remains visible when the motion script initializes.
 
 ## 2026-12-02 - Automatic replenishment article
 

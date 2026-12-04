@@ -2,10 +2,10 @@
 
 ## 2026-12-04 - Complete localized blog indexes
 
-- Status: English, French, German and Spanish blog indexes now show the same article catalog. Published translations take precedence and other cards link to the English original with a localized language label.
-- Changed files: `app/blog/page.js`, `lib/sanity/content.mjs`, the French, German and Spanish dictionaries, `scripts/check-multilingual.mjs`, and documentation.
+- Status: English, French, German and Spanish blog indexes show the same article catalog on load. Published translations take precedence and other cards link to the English original with a localized language label.
+- Changed files: `app/blog/page.js`, `lib/sanity/content.mjs`, `app/layout.js`, `public/assets/site-motion.js`, the French, German and Spanish dictionaries, `scripts/check-multilingual.mjs`, and documentation.
 - Verified: 23 tests, the OpenNext build, catalog equality and ordering, and eight production browser checks. Each list contained 84 articles. Each non-English list had 10 local translations and 74 English links. The sitemap and sampled article links returned 200.
-- Release: source `a93b595` reached main before Worker `a2128483-7980-49f6-a08f-e7afcda4fb18` reached 100%. Evidence is in `ceshistitch/outputs/multilingual-blog-index`.
+- Release: catalog source `a93b595` preceded Worker `a2128483-7980-49f6-a08f-e7afcda4fb18`. The reveal-animation fix `c518175` preceded active Worker `440d9c67-cc83-4745-bd2e-af8d0c15a310` at 100%. Evidence is in `ceshistitch/outputs/multilingual-blog-index`.
 - Next: publish new `postTranslation` documents as translations become ready. The catalog selects them automatically.
 - Risk: localized article URLs and sitemap alternates still correspond to published translations.
 
