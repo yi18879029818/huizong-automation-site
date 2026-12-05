@@ -5,34 +5,45 @@ import { load } from "cheerio";
 import manifest from "../lib/i18n/routes.json" with { type: "json" };
 
 const baseUrl = process.env.I18N_TEST_URL || "http://localhost:3101";
-async function getBlogLinks(locale) {
+async function getBlogCards(locale) {
   const prefix = locale === "en" ? "" : "/" + locale;
   const response = await fetch(baseUrl + prefix + "/blog");
   assert.equal(response.status, 200, locale + " blog index");
   const $ = load(await response.text());
-  return $(".blog-flow-item .blog-read-link").map((_, link) => ({
-    href: $(link).attr("href"),
-    language: $(link).attr("hreflang")
-  })).get();
+  return $(".blog-flow-item").map((_, card) => {
+    const link = $(".blog-read-link", card);
+    return {
+      href: link.attr("href"),
+      language: link.attr("hreflang"),
+      title: $("h2", card).text().trim(),
+      titleLink: $("h2 a", card).attr("href"),
+      excerpt: $(".blog-flow-copy p", card).text().trim()
+    };
+  }).get();
 }
 
-const englishBlog = await getBlogLinks("en");
+const englishBlog = await getBlogCards("en");
 assert.ok(englishBlog.length > 0);
 for (const locale of ["fr", "de", "es"]) {
   const prefix = "/" + locale;
-  const localizedBlog = await getBlogLinks(locale);
+  const localizedBlog = await getBlogCards(locale);
   assert.deepEqual(
     localizedBlog.map(({ href }) => href.startsWith(prefix + "/") ? href.slice(prefix.length) : href),
     englishBlog.map(({ href }) => href),
     locale + " blog catalog"
   );
   assert.ok(localizedBlog.some(({ href }) => href.startsWith(prefix + "/blog/")), locale + " translated links");
-  for (const { href, language } of localizedBlog) {
-    if (href.startsWith("/blog/")) assert.equal(language, "en", locale + " fallback language for " + href);
+  for (const [index, { href, language, title, titleLink, excerpt }] of localizedBlog.entries()) {
+    assert.equal(titleLink, href, locale + " title link for " + href);
+    if (href.startsWith("/blog/")) {
+      assert.equal(language, "en", locale + " fallback language for " + href);
+      assert.ok(title && title !== englishBlog[index].title, locale + " localized title for " + href);
+      assert.ok(excerpt && excerpt !== englishBlog[index].excerpt, locale + " localized excerpt for " + href);
+    }
   }
 }
 if (process.argv.includes("--blog-index-only")) {
-  console.log("All blog catalogs contain the same articles with localized and English fallback links.");
+  console.log("All blog catalogs contain the same articles with localized card text and correctly routed links.");
   process.exit(0);
 }
 

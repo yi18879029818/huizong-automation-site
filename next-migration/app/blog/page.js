@@ -118,7 +118,11 @@ export default async function BlogIndexPage() {
             {items.map((post, index) => {
               const isReversed = index % 2 === 1;
               const hasLink = Boolean(post.href);
-              const fallbackLang = post.englishFallback ? "en" : undefined;
+              const title = post.englishFallback ? translateText(post.title, locale) : post.title;
+              const excerpt = post.englishFallback ? translateText(post.excerpt, locale) : post.excerpt;
+              const articleLang = post.englishFallback ? "en" : undefined;
+              const titleLang = articleLang && title === post.title ? "en" : undefined;
+              const excerptLang = articleLang && excerpt && excerpt === post.excerpt ? "en" : undefined;
               const translateFallback = post.englishFallback ? "no" : undefined;
 
               return (
@@ -128,13 +132,13 @@ export default async function BlogIndexPage() {
                 >
                   <div className="blog-flow-media-shell">
                     {hasLink ? (
-                      <Link className="blog-flow-media" href={post.href} hrefLang={fallbackLang} lang={fallbackLang} translate={translateFallback}>
+                      <Link className="blog-flow-media" href={post.href} hrefLang={articleLang} lang={titleLang} translate={translateFallback}>
                         {post.image ? (
-                          <img alt={post.title} src={post.image} loading={index === 0 ? undefined : "lazy"} />
+                          <img alt={title} src={post.image} loading={index === 0 ? undefined : "lazy"} />
                         ) : (
                           <div className="blog-image-fallback">
-                            <span className="card-label">Blog</span>
-                            <strong>{post.title}</strong>
+                            <span className="card-label">{translateText("Blog", locale)}</span>
+                            <strong>{title}</strong>
                           </div>
                         )}
                       </Link>
@@ -157,12 +161,12 @@ export default async function BlogIndexPage() {
                       <span className="blog-category-chip">{post.category}</span>
                       <span>{formatPublishedDate(post.publishedAt)}</span>
                     </div>
-                    <h2 lang={fallbackLang} translate={translateFallback}>
-                      {hasLink ? <Link href={post.href}>{post.title}</Link> : post.title}
+                    <h2 lang={titleLang} translate={translateFallback}>
+                      {hasLink ? <Link href={post.href} hrefLang={articleLang}>{title}</Link> : title}
                     </h2>
-                    <p lang={fallbackLang} translate={translateFallback}>{post.excerpt || "Structured editorial content managed in Sanity."}</p>
+                    {excerpt ? <p lang={excerptLang} translate={translateFallback}>{excerpt}</p> : null}
                     {hasLink ? (
-                      <Link className="blog-read-link" href={post.href} hrefLang={fallbackLang} translate={translateFallback}>
+                      <Link className="blog-read-link" href={post.href} hrefLang={articleLang} translate={translateFallback}>
                         {post.englishFallback ? readInEnglish : "Read article"}
                       </Link>
                     ) : (

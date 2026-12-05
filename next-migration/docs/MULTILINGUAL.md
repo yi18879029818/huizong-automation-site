@@ -6,7 +6,9 @@ The initial article selection uses fresh GA4 screenPageViews for www.coolyne.com
 
 Sanity postTranslation documents reference the English article and store locale, title, excerpt, body, SEO, status and the English source revision. Images are inherited from the English article. Published translations appear in localized lists, language alternates and the sitemap. Availability caches refresh within 60 seconds. Studio validation warns when the English source revision changes and rejects duplicate article/language pairs.
 
-Localized blog indexes list the complete article catalog. A published translation takes precedence for its article. Entries awaiting translation show the English title and excerpt and link to the original article with a localized “Read in English” label.
+Localized blog indexes list the complete article catalog. A published Sanity translation provides the card title and excerpt and links to the translated article. While a full translation is pending, the card takes its title and excerpt from the locale dictionary and links to the English article with a localized “Read in English” label. Missing dictionary entries fall back to their source text.
+
+When publishing or editing an English article without a full translation, add the exact English title and excerpt as keys to the French, German and Spanish dictionaries to keep its cards localized. These dictionary changes require a frontend deployment. Run `node scripts/check-multilingual.mjs --blog-index-only` to check translated cards and their destinations.
 
 To prepare known dictionary content as drafts, set SANITY_WRITE_TOKEN in the process environment and run:
 node scripts/prepare-post-translations.mjs --slug=article-slug --write
