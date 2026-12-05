@@ -1,5 +1,12 @@
 # Work Log
 
+## 2026-12-05 - Localized blog card titles and excerpts
+
+- Updated the blog index to use the site dictionaries for card text when a full article translation is pending. Reused existing translations for 68 articles and added French, German and Spanish titles and excerpts for the six recent articles with missing entries.
+- Each localized index shows 84 articles. Ten cards link to published translations and 74 cards link to the English articles with a localized reading label. Card text and image alt text follow the selected site language.
+- Source `4e153bc` reached main before Worker `6f87c9e0-8ff4-4bec-927e-01669c134c1a` went active at 100%. All 23 tests and the OpenNext build passed. Production desktop/mobile language-menu checks, catalog checks, article link samples and sitemap checks passed. Evidence is in `ceshistitch/outputs/localized-blog-card-copy`.
+- Cloudflare returned 100146 for requested comparison version `9ed5e0a8-10ea-4b93-9587-6c5f2e028b8a`. The pre-release production catalog reproduced the issue.
+
 ## 2026-12-04 - Forklift AI article inline image
 
 - Compressed the user-supplied warehouse forklift image to a 1534 × 1025 WebP (207 KB) and placed it after the article's introductory description of autonomous pallet handling.

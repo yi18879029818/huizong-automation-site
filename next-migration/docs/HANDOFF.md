@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-05 - Localized blog card titles and excerpts
+
+- Status: all 84 blog cards show titles and excerpts in French, German or Spanish when that language is selected. Cards for 74 pending articles per language identify and link to the English original.
+- Changed files: `app/blog/page.js`, the three locale dictionaries, `scripts/check-multilingual.mjs` and `docs/MULTILINGUAL.md`.
+- Verified: 23 tests, OpenNext build, eight production viewport/language combinations, sampled article links and sitemap. Source `4e153bc` preceded deployed Worker `6f87c9e0-8ff4-4bec-927e-01669c134c1a`. Evidence is in `ceshistitch/outputs/localized-blog-card-copy`.
+- Next: add dictionary entries for new or revised English article titles and excerpts until full translations are published. Publish full translations in Sanity when available.
+- Risk: the configured historic Worker comparison version is unavailable from the Cloudflare API. Verify current behavior directly in production.
+
 ## 2026-12-04 - Complete localized blog indexes
 
 - Status: English, French, German and Spanish blog indexes show the same article catalog on load. Published translations take precedence and other cards link to the English original with a localized language label.
