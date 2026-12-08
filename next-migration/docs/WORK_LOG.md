@@ -1,5 +1,12 @@
 # Work Log
 
+## 2026-12-08 - Outdoor AGV article
+
+- Published the supplied English Word article in Sanity at `/blog/outdoor-agv`. Preserved 100 non-empty paragraphs, 11 links, and the indoor/outdoor AGV comparison table as 100 body blocks including one table.
+- The Word file contained no image. Created an unbranded illustrative outdoor forklift AGV cover using the built-in image generation tool, saved a 1672 × 941 WebP, and uploaded it as both hero and sharing image.
+- Sanity read/create/update and asset dry-runs passed. Source commit `daa8f6a` reached main before CMS publication. ISO 3691-4:2023 was checked against ISO's published standard page.
+- Verified article, blog index and sitemap HTTP 200, cover and table in public HTML, and loaded cover at 1440px and 390px with no horizontal overflow. No frontend deployment was required. Screenshots are in `ceshistitch/outputs/outdoor-agv-*.png`.
+
 ## 2026-12-05 - Localized blog card titles and excerpts
 
 - Updated the blog index to use the site dictionaries for card text when a full article translation is pending. Reused existing translations for 68 articles and added French, German and Spanish titles and excerpts for the six recent articles with missing entries.

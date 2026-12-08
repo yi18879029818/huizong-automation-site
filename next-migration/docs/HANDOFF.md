@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-08 - Outdoor AGV article
+
+- Status: the English article is live at `/blog/outdoor-agv` with an illustrative cover, comparison table and 11 original links.
+- Changed files: `content/blog/outdoor-agv.md`, `content/blog/assets/outdoor-agv-cover.webp`, `scripts/set-outdoor-agv-cover.mjs`, WORK_LOG, HANDOFF and project-progress. Source `daa8f6a` was pushed before the Sanity write.
+- Verified: CMS write preflight, article/cover readback, public article/index/sitemap 200, loaded cover on desktop/mobile, table rendering, and no horizontal overflow. No frontend deployment was needed.
+- Unresolved: none. Next: preserve the Sanity cover when editing or reimporting this article.
+- Risk: the cover is an illustrative image, not a photograph of a Coolyne installation.
+
 ## 2026-12-05 - Localized blog card titles and excerpts
 
 - Status: all 84 blog cards show titles and excerpts in French, German or Spanish when that language is selected. Cards for 74 pending articles per language identify and link to the English original.
