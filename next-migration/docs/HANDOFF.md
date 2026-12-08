@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-08 - Outdoor AGV article photos
+
+- Status: two supplied photos are live in `/blog/outdoor-agv` beside the relevant forklift and industrial transport sections.
+- Changed files: `content/blog/assets/outdoor-agv-forklift.webp`, `content/blog/assets/outdoor-agv-industrial-transport.webp`, `scripts/add-outdoor-agv-images.mjs`, WORK_LOG, HANDOFF and project-progress. Source `4bc1eb8` preceded the Sanity write.
+- Verified: CMS preflight and readback, 102 body blocks with the 100 originals intact, unchanged cover and metadata, public article 200, both images decoded at 1440px and 390px, table retained, no horizontal overflow.
+- Unresolved: none. Next: preserve both Sanity image blocks on later article edits.
+- Risk: a full Markdown reimport could replace the image blocks; reinsert them if reimporting the source text.
+
 ## 2026-12-08 - Outdoor AGV article
 
 - Status: the English article is live at `/blog/outdoor-agv` with an illustrative cover, comparison table and 11 original links.

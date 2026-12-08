@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-08 - Outdoor AGV article photos
+
+- Uploaded two user-supplied images to Sanity and inserted them into `/blog/outdoor-agv`: the outdoor forklift beside the forklift AGV explanation, and the tugger with trailers beside the industrial-park example.
+- Converted the images to 1095 × 908 and 600 × 342 WebP files. Source commit `4bc1eb8` reached main before the CMS update. Sanity preflight and readback passed; 100 original body blocks, the cover and metadata were preserved, and the article now has 102 blocks.
+- Public HTML contains both images. Desktop and mobile browser checks confirmed both decode, the comparison table remains, the page returns 200 and has no horizontal overflow. No frontend deployment was required.
+
 ## 2026-12-08 - Outdoor AGV article
 
 - Published the supplied English Word article in Sanity at `/blog/outdoor-agv`. Preserved 100 non-empty paragraphs, 11 links, and the indoor/outdoor AGV comparison table as 100 body blocks including one table.
