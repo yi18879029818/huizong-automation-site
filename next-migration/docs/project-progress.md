@@ -1,5 +1,9 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-09 AGV 无线充电博文
+
+- 英文《AGV Wireless Charging: How It Works, Benefits, and System Selection》已发布；两张表格、七个原文链接和示意封面均已上线，博文列表和站点地图已收录。
+
 ## 2026-12-08 户外 AGV 博文配图
 
 - 两张用户提供的实景图已加入文章对应的户外叉车和厂区牵引运输段落；原封面、正文和对比表保留，线上电脑及手机端已核验。

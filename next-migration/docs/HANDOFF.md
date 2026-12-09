@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 2026-12-09 - AGV wireless charging article
+
+- Status: the English article is live at `/blog/agv-wireless-charging` with an illustrative cover, two tables and seven source links.
+- Changed files: `content/blog/agv-wireless-charging.md`, `content/blog/assets/agv-wireless-charging-cover.webp`, `scripts/set-agv-wireless-charging-cover.mjs`, WORK_LOG, HANDOFF and project-progress. Source commits `23b6031` and `8f441d4` preceded CMS publication.
+- Verified: Sanity preflight and cover readback, article/index/sitemap 200, cover and tables at 1440px and 390px, no horizontal overflow.
+- Unresolved: none. Next: preserve the Sanity cover on article reimports. Risk: cover is illustrative rather than a photograph of a Coolyne installation.
+
 ## 2026-12-08 - Outdoor AGV article photos
 
 - Status: two supplied photos are live in `/blog/outdoor-agv` beside the relevant forklift and industrial transport sections.

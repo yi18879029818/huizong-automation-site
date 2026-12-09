@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-09 - AGV wireless charging article
+
+- Published the supplied English Word article in Sanity at `/blog/agv-wireless-charging`. The prepared source and illustrative cover were already committed as `23b6031`; the cover upload script was pushed as `8f441d4` before the CMS write.
+- Preserved 53 body blocks, including two comparison/calculation tables and seven original links. Sanity read, create, update and asset dry-runs passed; the cover was uploaded as hero and sharing image.
+- Verified public article, blog index and sitemap HTTP 200 and slug inclusion; desktop and mobile browser checks confirmed the cover loaded, both tables rendered and no horizontal overflow. No frontend deployment was required.
+
 ## 2026-12-08 - Outdoor AGV article photos
 
 - Uploaded two user-supplied images to Sanity and inserted them into `/blog/outdoor-agv`: the outdoor forklift beside the forklift AGV explanation, and the tugger with trailers beside the industrial-park example.
