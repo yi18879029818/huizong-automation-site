@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-09 - AGV wireless charging article figures
+
+- Uploaded two user-supplied figures to Sanity and inserted them into `/blog/agv-wireless-charging`: the inductive charging diagram after the working-principle explanation and the charging-pad photograph after the dedicated-station description.
+- Converted the sources to 850 × 381 lossless and 864 × 511 WebP. Source commit `00449aa` preceded the CMS write. Sanity preflight and readback passed; the 53 original blocks, cover and metadata were preserved, and the article now has 55 blocks.
+- Public article returned 200 with both figures and two tables. Both images decoded at 1440px and 390px with no horizontal overflow. No frontend deployment was needed.
+
 ## 2026-12-09 - AGV wireless charging article
 
 - Published the supplied English Word article in Sanity at `/blog/agv-wireless-charging`. The prepared source and illustrative cover were already committed as `23b6031`; the cover upload script was pushed as `8f441d4` before the CMS write.

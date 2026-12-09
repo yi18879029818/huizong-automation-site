@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 2026-12-09 - AGV wireless charging article figures
+
+- Status: both supplied figures are live in `/blog/agv-wireless-charging` beside the working-principle and dedicated-station sections.
+- Changed files: `content/blog/assets/agv-wireless-charging-diagram.webp`, `content/blog/assets/agv-wireless-charging-station.webp`, `scripts/add-agv-wireless-charging-images.mjs`, WORK_LOG, HANDOFF and project-progress. Source `00449aa` preceded the CMS write.
+- Verified: CMS preflight and readback, 55 body blocks with the 53 originals intact, unchanged cover and metadata, public article 200, loaded figures and two tables at 1440px and 390px, no horizontal overflow.
+- Unresolved: none. Next: preserve both Sanity image blocks on later article edits. Risk: a full Markdown reimport could replace these blocks.
+
 ## 2026-12-09 - AGV wireless charging article
 
 - Status: the English article is live at `/blog/agv-wireless-charging` with an illustrative cover, two tables and seven source links.
