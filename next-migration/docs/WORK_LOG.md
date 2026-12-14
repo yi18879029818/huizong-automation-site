@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-14 - Wide input voltage article figures
+
+- Published the four supplied figures to the article in Sanity. Placed the battery enclosure, architecture diagram, drive components illustration and converter diagram beside their corresponding explanations.
+- Source commit `da76945` preceded publication. Sanity readback confirmed the original content and cover with four additions. Both desktop and mobile checks loaded the four images in order with all three tables and no horizontal overflow.
+
 ## 2026-12-14 - Wide input voltage for AGVs and AMRs
 
 - Published the supplied Word article in Sanity at `/blog/wide-input-voltage-agv-amr`. Preserved all three tables and six original links. The four product links from the comparison table appear immediately beneath it.

@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-14 - Wide input voltage article figures
+
+- Four figures are live in `/blog/wide-input-voltage-agv-amr`. Source images and publishing script are in `da76945`.
+- Checked the 55 Sanity body blocks, original cover, all four figures on desktop and mobile, three tables, and sitemap inclusion. Preserve the image blocks if reimporting the article.
+
 ## 2026-12-14 - Wide input voltage for AGVs and AMRs
 
 - The article and illustrated cover are live at `/blog/wide-input-voltage-agv-amr`. The source, cover and publish script reached main in `e04f530`.
