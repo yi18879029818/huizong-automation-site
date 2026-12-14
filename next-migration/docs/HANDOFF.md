@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 2026-12-14 - Wide input voltage for AGVs and AMRs
+
+- The article and illustrated cover are live at `/blog/wide-input-voltage-agv-amr`. The source, cover and publish script reached main in `e04f530`.
+- Checked the Sanity readback, public page and image at 1440px and 390px, blog index, sitemap, sharing metadata, three tables and all six original links.
+- Keep the four clickable product links under the vehicle comparison table when editing the post. The source document has no image. The cover illustrates an AGV open for service.
+
 ## 2026-12-09 - AGV wireless charging article figures
 
 - Status: both supplied figures are live in `/blog/agv-wireless-charging` beside the working-principle and dedicated-station sections.

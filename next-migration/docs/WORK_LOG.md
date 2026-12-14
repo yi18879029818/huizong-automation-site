@@ -1,5 +1,12 @@
 # Work Log
 
+## 2026-12-14 - Wide input voltage for AGVs and AMRs
+
+- Published the supplied Word article in Sanity at `/blog/wide-input-voltage-agv-amr`. Preserved all three tables and six original links. The four product links from the comparison table appear immediately beneath it.
+- Used the built-in image generator for the cover, showing an unbranded industrial mobile robot with its battery and power modules visible. Saved the 1672 × 941 WebP in `content/blog/assets`.
+- Source commit `e04f530` reached main before publication. The public article, blog index and sitemap returned 200. The index and sitemap list the article. Verified the sharing image, three tables, six links and cover loading at 1440px and 390px.
+- Rechecked the earlier wireless charging article. Its diagram cover appears in the blog index and sharing metadata.
+
 ## 2026-12-09 - AGV wireless charging article figures
 
 - Uploaded two user-supplied figures to Sanity and inserted them into `/blog/agv-wireless-charging`: the inductive charging diagram after the working-principle explanation and the charging-pad photograph after the dedicated-station description.
