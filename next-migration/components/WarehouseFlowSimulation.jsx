@@ -59,14 +59,26 @@ const AGV_STAGE_PATH_D =
 
 export default function WarehouseFlowSimulation() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pinnedIndex, setPinnedIndex] = useState(null);
 
   useEffect(() => {
     const stepDuration = AGV_CYCLE_DURATION_MS / WAREHOUSE_NODES.length;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % WAREHOUSE_NODES.length);
-    }, stepDuration);
-
-    return () => window.clearInterval(timer);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    function updateTimer() {
+      window.clearInterval(timer);
+      if (!reduced.matches) {
+        timer = window.setInterval(() => {
+          setActiveIndex((current) => (current + 1) % WAREHOUSE_NODES.length);
+        }, stepDuration);
+      }
+    }
+    updateTimer();
+    reduced.addEventListener("change", updateTimer);
+    return () => {
+      window.clearInterval(timer);
+      reduced.removeEventListener("change", updateTimer);
+    };
   }, []);
 
   return (
@@ -179,18 +191,25 @@ export default function WarehouseFlowSimulation() {
             </div>
           </div>
 
-          <div className="grid gap-4 self-center">
+          <div className="hsa-flow-steps grid gap-4 self-center" data-pinned={pinnedIndex !== null}>
             {WAREHOUSE_NODES.map((node, index) => (
               <div
                 key={`${node.id}-summary`}
                 className={`hsa-flow-summary ${activeIndex === index ? "is-active" : ""}`}
                 style={{ "--reveal-delay": `${80 + index * 80}ms` }}
               >
-                <div className="hsa-flow-summary-index">
+                <div className="hsa-flow-summary-index" data-selected={pinnedIndex === index}>
                   {String(index + 1).padStart(2, "0")}
                 </div>
                 <div>
-                  <h4>{node.title}</h4>
+                  <h4 id={`flow-title-${node.id}`}>{node.title}</h4>
+                  <button
+                    type="button"
+                    className="hsa-flow-select"
+                    aria-labelledby={`flow-title-${node.id}`}
+                    aria-pressed={pinnedIndex === index}
+                    onClick={() => setPinnedIndex(pinnedIndex === index ? null : index)}
+                  />
                   <p>{node.description}</p>
                 </div>
               </div>
@@ -446,6 +465,10 @@ export default function WarehouseFlowSimulation() {
           box-shadow: 0 24px 42px rgba(254, 107, 0, 0.14);
         }
 
+        .hsa-flow-select {
+          display: none;
+        }
+
         .hsa-flow-summary {
           display: grid;
           grid-template-columns: 52px minmax(0, 1fr);
@@ -537,57 +560,82 @@ export default function WarehouseFlowSimulation() {
         }
 
         @media (max-width: 1100px) {
-          .hsa-flow-stage {
-            min-height: 620px;
-          }
-
-          .hsa-flow-node {
-            width: min(150px, calc(100% - 28px));
-          }
-        }
-
-        @media (max-width: 820px) {
-          .hsa-flow-stage {
-            min-height: 700px;
-          }
-
-          .hsa-flow-node {
-            width: 136px;
-            padding: 12px 12px 10px;
-          }
-
-          .hsa-flow-node strong {
-            font-size: 0.86rem;
-          }
-
-          .hsa-flow-node-tip {
+          .hsa-flow-stage-wrap {
             display: none;
           }
-        }
 
-        @media (max-width: 640px) {
-          .hsa-flow-stage {
-            min-height: 740px;
+          .hsa-flow-shell {
+            padding: 0;
+            border: 0;
+            box-shadow: none;
           }
 
-          .hsa-flow-node {
-            width: 124px;
+          .hsa-flow-steps {
+            width: min(100%, 720px);
+            margin-inline: auto;
+            gap: 0;
+            min-width: 0;
           }
 
-          .hsa-flow-node-left {
-            transform: translate3d(0, -50%, 0);
+          .hsa-flow-summary,
+          .hsa-flow-summary.is-active {
+            position: relative;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 14px;
+            padding: 0 0 26px;
+            border: 0;
+            background: none;
+            box-shadow: none;
+            overflow-wrap: anywhere;
           }
 
-          .hsa-flow-node-center {
-            transform: translate3d(-50%, -50%, 0);
+          .hsa-flow-summary:last-child {
+            padding-bottom: 0;
           }
 
-          .hsa-flow-node-right {
-            transform: translate3d(-100%, -50%, 0);
+          .hsa-flow-summary:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            top: 44px;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: #d6dfea;
+          }
+
+          .hsa-flow-select {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            cursor: pointer;
+            scroll-margin-block: 100px;
+          }
+
+          .hsa-flow-select:focus-visible {
+            outline: 2px solid #164a85;
+            outline-offset: 4px;
+          }
+
+          .hsa-flow-steps[data-pinned="true"] .hsa-flow-summary-index {
+            background: #f2f5f8;
+            color: #001736;
+          }
+
+          .hsa-flow-steps[data-pinned="true"] .hsa-flow-summary-index[data-selected="true"] {
+            background: #001736;
+            color: #fff;
+            box-shadow: inset 0 -4px #fe6b00;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
+          .hsa-flow-agv {
+            display: none;
+          }
+
           .hsa-flow-stage-wrap,
           .hsa-flow-node,
           .hsa-flow-summary,
@@ -596,8 +644,11 @@ export default function WarehouseFlowSimulation() {
             animation: none !important;
           }
 
+          .hsa-flow-node {
+            opacity: 1 !important;
+          }
+
           .hsa-flow-stage-wrap,
-          .hsa-flow-node,
           .hsa-flow-summary {
             opacity: 1 !important;
             transform: none !important;
