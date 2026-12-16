@@ -150,6 +150,14 @@ const ICONS = {
       <path d="M12 7v10M7 12h10" />
     </>
   ),
+  support_agent: (
+    <>
+      <path d="M4 13v-2a8 8 0 0 1 16 0v5c0 3-2 4-6 4" />
+      <rect x="3" y="11" width="4" height="6" rx="1.5" />
+      <rect x="17" y="11" width="4" height="6" rx="1.5" />
+      <path d="M12 20h2" />
+    </>
+  ),
   verified: (
     <>
       <path d="M12 4.8 18 7v4.6c0 3.1-2 5.9-6 7.6-4-1.7-6-4.5-6-7.6V7Z" />

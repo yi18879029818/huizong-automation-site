@@ -793,14 +793,14 @@ async function HomeBody({ page }) {
                 "AS/RS systems increase storage density and provide controlled access to inventory."],
               ["material-handling", handlingLabel, "blog-forklift-transport-scene.webp",
                 "Conveyors and transfer equipment move materials between storage, workstations, and dispatch areas."],
-              ["picking", "Robotic Picking", "picking-case-1.png",
+              ["picking", "Robotic Picking", "picking-home.webp",
                 "Robotic and voice-directed picking support more consistent order fulfillment."],
               ["software", "Control Systems", "software-card-5.webp",
                 "Integrated software layers providing real-time oversight and adaptive logic for all hardware nodes."],
             ].map(([slug, title, image, copy]) => (
               <a key={slug} className="studio-solution" href={`/solutions/${slug}`} data-motion-static="">
                 <div className="studio-photo">
-                  <img src={`/assets/images/${image}`} alt="" loading="lazy" decoding="async" />
+                  <img src={`/assets/images/${image}`} alt="" loading="lazy" decoding="async" fetchPriority="low" />
                   <h3>{title}</h3>
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                     <path d="M5 19 19 5M6 5h13v13" />
@@ -826,6 +826,9 @@ async function HomeBody({ page }) {
                     className="w-full h-full object-cover"
                     loading="lazy"
                     src="/products/dual-roller-lift-robot.webp"
+                    srcSet="/products/dual-roller-home-1080.webp 1080w, /products/dual-roller-lift-robot.webp 2400w"
+                    sizes="(min-width: 1024px) 64vw, 145vw"
+                    fetchPriority="low"
                     width="2400"
                     height="1350"
                   />{" "}
@@ -1471,6 +1474,8 @@ async function HomeBody({ page }) {
                         {" "}
                         <img
                           alt={brand.alt || brand.name}
+                          loading="lazy"
+                          decoding="async"
                           className="max-h-[120px] w-auto max-w-[94%] object-contain transition-transform duration-300 group-hover:scale-[1.12]"
                           src={brand.src}
                         />{" "}

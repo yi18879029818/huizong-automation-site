@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { homeRobotAssets } from "@/lib/home-robot-assets";
 import { Localized, useSiteLocale } from "./localized-client";
 
 const controls = {
@@ -190,10 +191,10 @@ export default function HeroRobot({ poster, alt, name }) {
     if (viewer.loaded) show();
     if (!customElements.get("model-viewer") && !document.querySelector("script[data-model-viewer-script]")) {
       window.ModelViewerElement = window.ModelViewerElement || {};
-      window.ModelViewerElement.dracoDecoderLocation = "/assets/draco/1.5.6/";
+      window.ModelViewerElement.dracoDecoderLocation = homeRobotAssets.draco;
       const script = document.createElement("script");
       script.type = "module";
-      script.src = "/assets/vendor-model-viewer.min.js";
+      script.src = homeRobotAssets.moduleSrc;
       script.dataset.modelViewerScript = "true";
       script.onload = () => { script.dataset.loaded = "true"; };
       script.onerror = () => script.remove();
@@ -232,11 +233,11 @@ export default function HeroRobot({ poster, alt, name }) {
             min-camera-orbit="auto 50deg auto"
             max-camera-orbit="auto 89deg auto"
             interaction-prompt="none"
-            environment-image="/assets/cmr-studio-fill.hdr"
+            environment-image={homeRobotAssets.hdr}
             exposure={finalExposure}
             shadow-intensity="1.2"
             shadow-softness="0.82"
-            src="/%E6%A8%A1%E5%9E%8B2/%E5%A4%8D%E5%90%88%E6%9C%BA%E5%99%A8%E4%BA%BA8.glb?v=20261216b"
+            src={homeRobotAssets.model}
           />
         </div>
         <figcaption>
