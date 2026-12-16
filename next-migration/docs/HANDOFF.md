@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 2026-12-16 — 四语首页滚轮运镜已上线
+
+- 预览分支 preview/coolyne-scroll-tour-1216 的 501ff2a、b6d86ad 已合并，main 0d2558f 已推送并构建。Cloudflare 版本 66909dd0-019e-476a-8914-be6c879ada1a 承载 100% 流量。
+- HeroRobot.jsx、home-studio.css、structured-static-pages.js 上线四段滚轮镜头、机器人详情与四张可点击方案图，保留手机正常滑动及海报回退。lib/i18n/de.json、es.json、fr.json 更新行业用语，middleware.js 在本机开发环境二次重写时保留语言，不改变生产路由。
+- 23 项测试通过，OpenNext 完成构建，仍有一条 fetch-cache JSON 警告。正式站 /、/de、/fr、/es 和各自 7 个去重目标均可访问，32 页语言正确。sitemap.xml 返回 200，含四个首页。Chrome 四语桌面实测前后滚动、分段、跳过、方案图片和链接。手机 320/375/390px 模拟验证两列方案和正常滚动，未做真机 Safari 验证。
+- 首屏 GLB 约 22.9 MB。并发冷启动部分浏览器 60 秒超时，单独复测均通过；德语桌面、英语手机各约 10.5 秒就绪。建议后续优化模型传输与解码，并复核低速网络体验。
+
 ## 2026-12-16 — 首页滚轮运镜及方案入口，本地预览
 
 - 分支 preview/coolyne-scroll-tour-1216 基于 c1f4f1f。预览 http://127.0.0.1:4326/，没有合入 main 或部署。线上仍为手机页脚修复版。
