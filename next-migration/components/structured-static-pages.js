@@ -7,7 +7,8 @@ import localeManifest from "@/lib/i18n/routes.json";
 import { Localized } from "@/components/localized";
 import { Fragment } from "react";
 import { PublicPageChrome } from "@/components/public-shell";
-import Script from "next/script";
+import HeroRobot from "@/components/HeroRobot";
+import "./home-studio.css";
 
 import AboutMilestonesTimeline from "@/components/AboutMilestonesTimeline";
 import CountUpValue from "@/components/CountUpValue";
@@ -573,9 +574,8 @@ function getHomeViewModel(page) {
     heroPrimaryCta: data.heroPrimaryCta || { href: "/contact", label: "Speak With An Expert" },
     heroSecondaryCta: data.heroSecondaryCta || { href: "/solutions", label: "Explore Solutions" },
     heroPanelKicker: data.heroPanelKicker || "Composite Mobile Robot",
-    heroPanelChip: data.heroPanelChip || "360 View",
     heroPanelPoster:
-      data.heroPanelPosterImage?.src || "/assets/images/cmr-hero.webp",
+      data.heroPanelPosterImage?.src || "/assets/images/cmr-studio-start.webp",
     heroPanelPosterAlt:
       data.heroPanelPosterImage?.alt || "Composite mobile robot preview",
     industryTitle: data.industryTitle || "Built for Complex Industrial Operations",
@@ -756,113 +756,30 @@ async function HomeBody({ page }) {
 
   return (
     <Localized><>
-      <Script
-        src="/assets/home-hero-robot.js?v=20261121-i18n"
-        strategy="afterInteractive"
-        type="module"
-      />
-      {" "}
       <div className="page-content">
         {" "}
-        <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-secondary">
-          {" "}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            {" "}
-              <img
-                alt={vm.heroBackgroundAlt}
-                className="w-full h-full object-cover opacity-40"
-                fetchPriority="high"
-                height="846"
-                loading="eager"
-                src={vm.heroBackgroundSrc}
-                width="1504"
-              />{" "}
-            <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/80 to-transparent" />{" "}
-          </div>{" "}
-          <div className="relative z-10 container mx-auto hsa-home-hero-container">
-            {" "}
-            <div className="hsa-home-hero-shell">
-              {" "}
-              <div className="hsa-home-hero-copy">
-                <span className="hsa-ui-kicker hsa-ui-kicker--light">
-                  {vm.heroKicker}
-                </span>
-                <h1 className="hsa-ui-hero-title max-w-[9ch] whitespace-pre-line text-white">
-                  {vm.heroTitle}
-                </h1>
-                <p className="hsa-ui-hero-copy">
-                  {vm.heroSummary}
-                </p>
-                <div className="hsa-ui-actions">
-                  <a
-                    className="hsa-ui-btn-primary"
-                    href={vm.heroPrimaryCta.href}
-                  >
-                    {vm.heroPrimaryCta.label}
-                  </a>
-                  <a
-                    className="hsa-ui-btn-light"
-                    href={vm.heroSecondaryCta.href}
-                  >
-                    {vm.heroSecondaryCta.label}
-                  </a>
-                </div>
-              </div>{" "}
-              <div className="hsa-home-hero-visual" data-home-robot="">
-                {" "}
-                <div className="hsa-home-robot-panel">
-                  {" "}
-                  <div className="hsa-home-robot-meta">
-                    {" "}
-                    <span className="hsa-home-robot-kicker">
-                      {vm.heroPanelKicker}
-                    </span>{" "}
-                    <span className="hsa-home-robot-chip">{vm.heroPanelChip}</span>{" "}
-                  </div>{" "}
-                  <div
-                    className="hsa-home-robot-stage"
-                    aria-label="Interactive 3D robot model area"
-                  >
-                    <img
-                      alt={vm.heroPanelPosterAlt}
-                      className="hsa-home-robot-poster"
-                      decoding="async"
-                      fetchPriority="high"
-                      height="1207"
-                      loading="eager"
-                      src={vm.heroPanelPoster}
-                      width="735"
-                    />
-                    {" "}
-                    <model-viewer
-                      alt="Interactive composite mobile robot 3D model"
-                      auto-rotate=""
-                      camera-controls=""
-                      class="hsa-home-model-viewer"
-                      disable-tap=""
-                      environment-image="neutral"
-                      exposure="1.22"
-                      interaction-prompt="none"
-                      rotation-per-second="18deg"
-                      shadow-intensity="0.22"
-                      shadow-softness="0.85"
-                      src="/%E6%A8%A1%E5%9E%8B2/%E5%A4%8D%E5%90%88%E6%9C%BA%E5%99%A8%E4%BA%BA8.glb"
-                      touch-action="pan-y"
-                    />{" "}
-                  </div>{" "}
-                  <div className="hsa-home-robot-status">
-                    Loading 3D model...
-                  </div>{" "}
-                  <div className="hsa-home-robot-hint">
-                    {" "}
-                    <span>Drag to rotate</span>{" "}
-                    <span>Auto orbit enabled</span>{" "}
-                  </div>{" "}
-                </div>{" "}
-              </div>{" "}
-            </div>{" "}
-          </div>{" "}
-        </section>{" "}
+        <section className="home-studio" aria-labelledby="home-heading">
+          <img className="home-studio-backdrop" alt="" src={vm.heroBackgroundSrc} />
+          <div className="home-studio-inner">
+            <div className="home-studio-copy">
+              <span className="hsa-ui-kicker">{vm.heroKicker}</span>
+              <h1 id="home-heading" className="hsa-ui-hero-title">{vm.heroTitle}</h1>
+              <p className="hsa-ui-hero-copy">{vm.heroSummary}</p>
+              <div className="hsa-ui-actions">
+                <a className="hsa-ui-btn-primary" href={vm.heroPrimaryCta.href}>
+                  {vm.heroPrimaryCta.label}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M3 12h17m-7-7 7 7-7 7" />
+                  </svg>
+                </a>
+                <a className="hsa-ui-btn-light" href={vm.heroSecondaryCta.href}>
+                  {vm.heroSecondaryCta.label}
+                </a>
+              </div>
+            </div>
+            <HeroRobot poster={vm.heroPanelPoster} alt={vm.heroPanelPosterAlt} name={vm.heroPanelKicker} />
+          </div>
+        </section>
         <section className="py-32 px-8 max-w-screen-2xl mx-auto bg-white">
           {" "}
           <div>

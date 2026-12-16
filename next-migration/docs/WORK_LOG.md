@@ -1,5 +1,12 @@
 # Work Log
 
+## 2026-12-16 — Coolyne 首页独立预览
+
+- 本地分支 preview/coolyne-hero-1216，基于 9729b40。历史 Worker 9ed5e0a8 的查找此前返回 404，预览以首页实拍截图与本地代码为依据。
+- 修改 structured-static-pages.js，增加 HeroRobot.jsx、home-studio.css、cmr-studio.hdr 和 cmr-studio-start.webp。沿用现有 GLB，镜头运行 6.2 秒，起始曝光 0.94，结束曝光 1.17，增加环境补光并更新加载海报。模型保持固定姿态。
+- 本地 Next.js 首屏编译通过，Chrome 1440×900、390×844 已检查。已验证重播、暂停、拖动、减少动态效果和隐私提示布局，首页轮播的 3 项测试通过。
+- 等待视觉确认。生产构建和发布待确认后进行。原模型约 20.9 MB，慢速网络加载时先显示同角度海报。
+
 ## 2026-12-14 - Wide input voltage article figures
 
 - Published the four supplied figures to the article in Sanity. Placed the battery enclosure, architecture diagram, drive components illustration and converter diagram beside their corresponding explanations.
