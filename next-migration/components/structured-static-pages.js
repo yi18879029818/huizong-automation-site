@@ -737,7 +737,8 @@ function getToneClass(tone) {
 
 async function HomeBody({ page }) {
   let popularPosts = HOME_POPULAR_POSTS;
-  if (getLocale() !== "en") {
+  const locale = getLocale();
+  if (locale !== "en") {
     const translations = await getPostList();
     popularPosts = localeManifest.posts.map(href => {
       const post = translations.find(item => "/blog/" + item.slug === href);
@@ -753,6 +754,9 @@ async function HomeBody({ page }) {
     }).filter(Boolean);
   }
   const vm = getHomeViewModel(page);
+  const handlingLabel = { de: "Materialfluss", fr: "Manutention" }[locale] || "Material Handling";
+  const heading = locale === "de" && vm.heroTitle.replace(/\s+/g, " ") === "Warehouse Automation Systems"
+    ? "Automatisierte Lagersysteme" : vm.heroTitle;
 
   return (
     <Localized><>
@@ -764,7 +768,7 @@ async function HomeBody({ page }) {
             <div className="home-studio-inner">
               <div className="home-studio-copy">
                 <span className="hsa-ui-kicker">{vm.heroKicker}</span>
-                <h1 id="home-heading" className="hsa-ui-hero-title">{vm.heroTitle}</h1>
+                <h1 id="home-heading" className="hsa-ui-hero-title">{heading}</h1>
                 <p className="hsa-ui-hero-copy">{vm.heroSummary}</p>
                 <div className="hsa-ui-actions">
                   <a className="hsa-ui-btn-primary" href={vm.heroPrimaryCta.href}>
@@ -787,7 +791,7 @@ async function HomeBody({ page }) {
             {[
               ["asrs", "ASRS", "asrs-hero-1-1.webp",
                 "AS/RS systems increase storage density and provide controlled access to inventory."],
-              ["material-handling", "Material Handling", "blog-forklift-transport-scene.webp",
+              ["material-handling", handlingLabel, "blog-forklift-transport-scene.webp",
                 "Conveyors and transfer equipment move materials between storage, workstations, and dispatch areas."],
               ["picking", "Robotic Picking", "picking-case-1.png",
                 "Robotic and voice-directed picking support more consistent order fulfillment."],

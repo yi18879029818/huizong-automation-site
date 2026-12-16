@@ -1,4 +1,4 @@
-import { parseLocalePath, PAGE_ROUTES } from "@/lib/i18n/routing.mjs";
+import { parseLocalePath, PAGE_ROUTES, LOCALES } from "@/lib/i18n/routing.mjs";
 import { NextResponse } from "next/server";
 import { getAgentResponsePolicy } from "@/lib/agent-view";
 import { SITE_HOST, SITE_URL } from "@/lib/site-config";
@@ -185,7 +185,11 @@ export async function middleware(request) {
 
   const { locale, path } = parseLocalePath(pathname);
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-site-locale", locale);
+  const localRewrite = process.env.NODE_ENV === "development" && isLocalHost(request.nextUrl.hostname)
+    && locale === "en" && requestHeaders.get("x-site-path") === path;
+  const language = localRewrite && LOCALES.includes(requestHeaders.get("x-site-locale"))
+    ? requestHeaders.get("x-site-locale") : locale;
+  requestHeaders.set("x-site-locale", language);
   requestHeaders.set("x-site-path", path);
   let response;
   if (locale !== "en") {
@@ -198,7 +202,7 @@ export async function middleware(request) {
     response.headers.set("Content-Language", locale);
   } else {
     response = NextResponse.next({ request: { headers: requestHeaders } });
-    response.headers.set("Content-Language", "en");
+    response.headers.set("Content-Language", language);
   }
   return attachAgentHeaders(applySecurityHeaders(response, pathname), policy.profile);
 }
