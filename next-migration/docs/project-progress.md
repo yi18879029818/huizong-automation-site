@@ -1,5 +1,13 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-16 — Coolyne 首屏二次提亮及底座修复已上线
+
+- 8830334 经 preview/coolyne-hero-1216 合入 main 并推送（2a8ffe9）。Cloudflare Worker huizong-automation-site-next 版本 eb637656-a9a9-4c82-8bec-8214dcdbb004 已承载 100% 流量。
+- HeroRobot.jsx 和 structured-static-pages.js 使用新补光 cmr-studio-fill.hdr、更新的 cmr-studio-start.webp 及版本化模型。起止曝光改为 1.12 和 1.31。
+- sync-legacy-public.mjs 调用 prepare-home-robot.mjs，仅在构建副本修正底座遮蔽贴图、顶点色和反射粗糙度。原始 GLB 未改，51 个网格、69 个节点及原有几何缓冲一致。
+- 23 项测试与 OpenNext 构建通过。线上首页与 sitemap.xml 均返回 200，站点地图含首页。GLB、HDR 与加载图哈希和构建产物一致。Chrome 1440×900 和 390×844 检查通过，已验证重播、暂停、拖动及减少动态效果。正面同角度特写确认三角形暗斑已消除，护边反射平顺。
+- 放大时黑色开孔仍有少量棱角。网页 GLB 从约 20.9 MB 增至 22.9 MB，慢网先显示海报。后续替换源模型时需复核脚本中的模型哈希及底座范围。
+
 ## 2026-12-16 — Coolyne 首屏已上线
 
 - 本地分支 preview/coolyne-hero-1216，基于 9729b40。历史 Worker 9ed5e0a8 的查找此前返回 404，预览以首页实拍截图与本地代码为依据。
