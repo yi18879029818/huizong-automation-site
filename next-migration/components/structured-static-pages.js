@@ -737,7 +737,8 @@ function getToneClass(tone) {
 
 async function HomeBody({ page }) {
   let popularPosts = HOME_POPULAR_POSTS;
-  if (getLocale() !== "en") {
+  const locale = getLocale();
+  if (locale !== "en") {
     const translations = await getPostList();
     popularPosts = localeManifest.posts.map(href => {
       const post = translations.find(item => "/blog/" + item.slug === href);
@@ -753,102 +754,63 @@ async function HomeBody({ page }) {
     }).filter(Boolean);
   }
   const vm = getHomeViewModel(page);
+  const handlingLabel = { de: "Materialfluss", fr: "Manutention" }[locale] || "Material Handling";
+  const heading = locale === "de" && vm.heroTitle.replace(/\s+/g, " ") === "Warehouse Automation Systems"
+    ? "Automatisierte Lagersysteme" : vm.heroTitle;
 
   return (
     <Localized><>
       <div className="page-content">
         {" "}
-        <section className="home-studio" aria-labelledby="home-heading">
-          <img className="home-studio-backdrop" alt="" src={vm.heroBackgroundSrc} />
-          <div className="home-studio-inner">
-            <div className="home-studio-copy">
-              <span className="hsa-ui-kicker">{vm.heroKicker}</span>
-              <h1 id="home-heading" className="hsa-ui-hero-title">{vm.heroTitle}</h1>
-              <p className="hsa-ui-hero-copy">{vm.heroSummary}</p>
-              <div className="hsa-ui-actions">
-                <a className="hsa-ui-btn-primary" href={vm.heroPrimaryCta.href}>
-                  {vm.heroPrimaryCta.label}
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M3 12h17m-7-7 7 7-7 7" />
-                  </svg>
-                </a>
-                <a className="hsa-ui-btn-light" href={vm.heroSecondaryCta.href}>
-                  {vm.heroSecondaryCta.label}
-                </a>
+        <div className="studio-runway">
+          <section className="home-studio" aria-labelledby="home-heading" data-motion-static="">
+            <img className="home-studio-backdrop" alt="" src={vm.heroBackgroundSrc} />
+            <div className="home-studio-inner">
+              <div className="home-studio-copy">
+                <span className="hsa-ui-kicker">{vm.heroKicker}</span>
+                <h1 id="home-heading" className="hsa-ui-hero-title">{heading}</h1>
+                <p className="hsa-ui-hero-copy">{vm.heroSummary}</p>
+                <div className="hsa-ui-actions">
+                  <a className="hsa-ui-btn-primary" href={vm.heroPrimaryCta.href}>
+                    {vm.heroPrimaryCta.label}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M3 12h17m-7-7 7 7-7 7" />
+                    </svg>
+                  </a>
+                  <a className="hsa-ui-btn-light" href={vm.heroSecondaryCta.href}>
+                    {vm.heroSecondaryCta.label}
+                  </a>
+                </div>
               </div>
+              <HeroRobot poster={vm.heroPanelPoster} alt={vm.heroPanelPosterAlt} name={vm.heroPanelKicker} />
             </div>
-            <HeroRobot poster={vm.heroPanelPoster} alt={vm.heroPanelPosterAlt} name={vm.heroPanelKicker} />
+          </section>
+        </div>
+        <section className="studio-solutions" id="warehouse-solutions">
+          <div className="studio-links">
+            {[
+              ["asrs", "ASRS", "asrs-hero-1-1.webp",
+                "AS/RS systems increase storage density and provide controlled access to inventory."],
+              ["material-handling", handlingLabel, "blog-forklift-transport-scene.webp",
+                "Conveyors and transfer equipment move materials between storage, workstations, and dispatch areas."],
+              ["picking", "Robotic Picking", "picking-case-1.png",
+                "Robotic and voice-directed picking support more consistent order fulfillment."],
+              ["software", "Control Systems", "software-card-5.webp",
+                "Integrated software layers providing real-time oversight and adaptive logic for all hardware nodes."],
+            ].map(([slug, title, image, copy]) => (
+              <a key={slug} className="studio-solution" href={`/solutions/${slug}`} data-motion-static="">
+                <div className="studio-photo">
+                  <img src={`/assets/images/${image}`} alt="" loading="lazy" decoding="async" />
+                  <h3>{title}</h3>
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </div>
+                <p>{copy}</p>
+              </a>
+            ))}
           </div>
         </section>
-        <section className="py-32 px-8 max-w-screen-2xl mx-auto bg-white">
-          {" "}
-          <div>
-            {" "}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-              {" "}
-              {[
-                [
-                  "inventory_2",
-                  "ASRS",
-                  "AS/RS systems increase storage density and provide controlled access to inventory.",
-                ],
-                [
-                  "conveyor_belt",
-                  "Material Handling",
-                  "Conveyors and transfer equipment move materials between storage, workstations, and dispatch areas.",
-                ],
-                [
-                  "precision_manufacturing",
-                  "Robotic Picking",
-                  "Robotic and voice-directed picking support more consistent order fulfillment.",
-                ],
-              ].map(([icon, title, copy]) => (
-                <div
-                  className="hsa-ui-card hsa-ui-card--interactive hsa-ui-card--soft p-8 group"
-                  key={title}
-                >
-                  {" "}
-                  <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface group-hover:bg-primary transition-colors">
-                    {" "}
-                    <InlineIcon
-                      className="h-8 w-8 text-secondary transition-colors group-hover:text-white"
-                      name={icon}
-                    />{" "}
-                  </div>{" "}
-                  <h3 className="mb-5 text-[1.7rem] font-black leading-[1.04] tracking-tight text-secondary">
-                    {" "}
-                    {title}{" "}
-                  </h3>{" "}
-                  <p className="text-sm font-medium leading-[1.7] text-on-surface-variant">
-                    {copy}
-                  </p>{" "}
-                </div>
-              ))}{" "}
-              <a
-                className="hsa-ui-card hsa-ui-card--interactive hsa-ui-card--soft block p-8 group"
-                href="/solutions/software"
-              >
-                {" "}
-                <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface group-hover:bg-primary transition-colors">
-                  {" "}
-                  <InlineIcon
-                    className="h-8 w-8 text-secondary transition-colors group-hover:text-white"
-                    name="settings_input_component"
-                  />{" "}
-                </div>{" "}
-                <h3 className="mb-5 text-[1.7rem] font-black leading-[1.04] tracking-tight text-secondary">
-                  {" "}
-                  Control Systems{" "}
-                </h3>{" "}
-                <p className="text-sm font-medium leading-[1.7] text-on-surface-variant">
-                  {" "}
-                  Integrated software layers providing real-time oversight and
-                  adaptive logic for all hardware nodes.{" "}
-                </p>{" "}
-              </a>{" "}
-            </div>{" "}
-          </div>{" "}
-        </section>{" "}
         <section className="py-32 px-8 max-w-screen-2xl mx-auto bg-surface overflow-hidden" data-home-machine-tending>
           {" "}
           <div>
