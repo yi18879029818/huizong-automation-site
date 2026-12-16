@@ -1,11 +1,11 @@
 # HANDOFF
 
-## 2026-12-16 — Coolyne 首页独立预览
+## 2026-12-16 — Coolyne 首屏已上线
 
 - 本地分支 preview/coolyne-hero-1216，基于 9729b40。历史 Worker 9ed5e0a8 的查找此前返回 404，预览以首页实拍截图与本地代码为依据。
 - 修改 structured-static-pages.js，增加 HeroRobot.jsx、home-studio.css、cmr-studio.hdr 和 cmr-studio-start.webp。沿用现有 GLB，镜头运行 6.2 秒，起始曝光 0.94，结束曝光 1.17，增加环境补光并更新加载海报。模型保持固定姿态。
 - 本地 Next.js 首屏编译通过，Chrome 1440×900、390×844 已检查。已验证重播、暂停、拖动、减少动态效果和隐私提示布局，首页轮播的 3 项测试通过。
-- 等待视觉确认。生产构建和发布待确认后进行。原模型约 20.9 MB，慢速网络加载时先显示同角度海报。
+- 已获确认。daf9428 已推送到 main，23 项测试和 OpenNext 构建通过，Cloudflare 版本 792c4d5d-cc56-4257-8633-eb67086e15de 承载 100% 流量。线上首页与站点地图返回 200，HDR 和海报哈希一致。已验证 1440px 和 390px 页面及重播、暂停、拖动、减少动态效果，结束曝光 1.17。原模型约 20.9 MB，慢速网络加载时先显示同角度海报。
 
 ## 2026-12-14 - Wide input voltage article figures
 
