@@ -575,7 +575,7 @@ function getHomeViewModel(page) {
     heroSecondaryCta: data.heroSecondaryCta || { href: "/solutions", label: "Explore Solutions" },
     heroPanelKicker: data.heroPanelKicker || "Composite Mobile Robot",
     heroPanelPoster:
-      data.heroPanelPosterImage?.src || "/assets/images/cmr-studio-start.webp",
+      data.heroPanelPosterImage?.src || "/assets/images/cmr-studio-start.webp?v=20261216b",
     heroPanelPosterAlt:
       data.heroPanelPosterImage?.alt || "Composite mobile robot preview",
     industryTitle: data.industryTitle || "Built for Complex Industrial Operations",

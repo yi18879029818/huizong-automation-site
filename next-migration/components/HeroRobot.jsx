@@ -11,8 +11,8 @@ const controls = {
 };
 
 const finalOrbit = "39deg 77deg 102%";
-const initialExposure = 0.94;
-const finalExposure = 1.17;
+const initialExposure = 1.12;
+const finalExposure = 1.31;
 
 export default function HeroRobot({ poster, alt, name }) {
   const viewerRef = useRef(null);
@@ -119,11 +119,11 @@ export default function HeroRobot({ poster, alt, name }) {
             min-camera-orbit="auto 50deg auto"
             max-camera-orbit="auto 89deg auto"
             interaction-prompt="none"
-            environment-image="/assets/cmr-studio.hdr"
+            environment-image="/assets/cmr-studio-fill.hdr"
             exposure={finalExposure}
             shadow-intensity="1.2"
             shadow-softness="0.82"
-            src="/%E6%A8%A1%E5%9E%8B2/%E5%A4%8D%E5%90%88%E6%9C%BA%E5%99%A8%E4%BA%BA8.glb"
+            src="/%E6%A8%A1%E5%9E%8B2/%E5%A4%8D%E5%90%88%E6%9C%BA%E5%99%A8%E4%BA%BA8.glb?v=20261216b"
           />
         </div>
         <figcaption>
