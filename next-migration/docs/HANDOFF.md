@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 2026-12-16 — 手机页脚与仓储流程适配已上线
+
+- 修复分支 fix/coolyne-mobile-flow-footer-1216 提交 7e5827d，合入 main 的 11d8888 已推送。Cloudflare Worker huizong-automation-site-next 版本 44a4a489-c721-496a-ad06-691100823140 承载 100% 流量。
+- public/assets/site-shell.css 和 next-migration/app/globals.css 修复订阅区强占第 5 列导致的裁切与空白，更新 CSS 版本。手机端两列导航，品牌和订阅区通栏。components/WarehouseFlowSimulation.jsx 在宽度不超过 1100px 时使用纵向五步，点按锁定，再点释放。宽屏保留路线动画，尊重减少动态效果偏好。
+- 23 项测试及 OpenNext 构建通过。构建有既有 fetch-cache JSON 解析警告，未阻止生成 54 个静态页面。首页、CSS、sitemap.xml 均返回 200，线上 CSS 与构建文件哈希一致。
+- Chrome 模拟 320 至 1440px 共 18 种宽度，检查页脚边界、连线、触摸及键盘交互。390px 下页面高度从 24910 降至 23747px。另查 /solutions、/blog、/contact 手机页脚没有溢出。未提交表单，未做真机 Safari 验证。后续回归关注多语言长文本及横屏。
+
 ## 2026-12-16 — Coolyne 首屏二次提亮及底座修复已上线
 
 - 8830334 经 preview/coolyne-hero-1216 合入 main 并推送（2a8ffe9）。Cloudflare Worker huizong-automation-site-next 版本 eb637656-a9a9-4c82-8bec-8214dcdbb004 已承载 100% 流量。
