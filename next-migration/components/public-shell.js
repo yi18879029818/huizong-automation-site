@@ -1,3 +1,4 @@
+import { InlineIcon } from "@/components/inline-icon";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 import { Localized } from "@/components/localized";
@@ -172,6 +173,7 @@ function Footer() {
             <img
               alt="coolyne logo"
               className="hsa-footer-brand-logo"
+              loading="lazy"
               decoding="async"
               src="/assets/logo/coolyne-logo-white.png"
               width="635"
@@ -184,7 +186,7 @@ function Footer() {
           </p>
           <div className="hsa-footer-contact">
             <NavLink className="hsa-footer-contact-link" href="mailto:sales@robotlyne.com" aria-label="Email">
-              <span className="material-symbols-outlined">mail</span>
+              <InlineIcon className="h-6 w-6" name="mail" />
             </NavLink>
             <NavLink
               className="hsa-footer-contact-link"
@@ -202,7 +204,7 @@ function Footer() {
               </span>
             </NavLink>
             <NavLink className="hsa-footer-contact-link" href="tel:8613510816743" aria-label="Phone">
-              <span className="material-symbols-outlined">call</span>
+              <InlineIcon className="h-6 w-6" name="phone_in_talk" />
             </NavLink>
             <button
               className="hsa-footer-contact-link hsa-footer-contact-trigger"
@@ -210,7 +212,7 @@ function Footer() {
               aria-label="Sales QR"
               data-hsa-open-sales-modal
             >
-              <span className="material-symbols-outlined">support_agent</span>
+              <InlineIcon className="h-6 w-6" name="support_agent" />
             </button>
           </div>
         </div>
