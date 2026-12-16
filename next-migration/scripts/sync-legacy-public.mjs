@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { prepareHomeRobot } from "./prepare-home-robot.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,6 +51,8 @@ fs.cpSync(sourceDir, destinationDir, {
   force: true,
   filter: shouldCopyEntry
 });
+
+await prepareHomeRobot(destinationDir);
 
 if (fs.existsSync(caseStudyAssetsDir)) {
   fs.cpSync(caseStudyAssetsDir, path.join(destinationDir, "images", "case-studies"), {
