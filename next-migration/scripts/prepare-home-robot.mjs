@@ -71,6 +71,9 @@ export async function prepareHomeRobot(publicDir) {
   const finish = gltf.materials[chassis.material];
   delete finish.occlusionTexture;
   finish.pbrMetallicRoughness.roughnessFactor = 0.46;
+  const jointCaps = gltf.materials[gltf.meshes[12].primitives[0].material];
+  delete jointCaps.occlusionTexture;
+  jointCaps.pbrMetallicRoughness.roughnessFactor = 0.4;
   gltf.buffers[0].byteLength = binary.length + colors.length;
 
   const json = Buffer.from(JSON.stringify(gltf));
