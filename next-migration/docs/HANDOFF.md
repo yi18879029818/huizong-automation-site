@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-17 — 四语首页机械臂关节修正与加载优化已上线
+
+- 481d3f1 合入 main 6972831 后发布 40ebd3d4-5cb2-45dc-b912-c0199a6d9e47。关节修正 5f091d9 合入 main 7569fca 并推送后构建。Cloudflare huizong-automation-site-next 版本 bf49f77a-6c65-4db4-9983-e3f4e208f14c 已承载 100% 流量。
+- app/layout.js、HeroRobot.jsx、lib/home-robot-assets.js 在首页并行预载模型、HDR、解码器与浏览组件。public-shell.js、inline-icon.js、structured-static-pages.js 使用内联图标、小图标、picking-home.webp 与 dual-roller-home-1080.webp，延迟加载下方品牌图。
+- scripts/prepare-home-robot.mjs 在源模型哈希匹配时仅对工作副本中第 12 号网格的关节盖材质移除遮蔽贴图、设粗糙度 0.4。GLB 版本 20261217a。相较上个完整版本，22,810,004 字节二进制区完全一致，51 个网格和 69 个节点全部保留。实验减面版未发布。更换源模型后要重新定位材质。
+- 23 项测试通过，OpenNext 构建成功，仍有一条 fetch-cache JSON 警告。英德法西四语首页及入口共 32 页语言匹配，sitemap.xml 含四个首页。线上 GLB、HDR、海报哈希均与构建一致。Chrome 桌面三角度复核关节黑纹已消失，德语桌面滚轮在加载优化版通过，最终版法语手机模拟 320/375/390px 滑动及方案图片通过。未测真机 Safari。
+- 桌面 Chrome 观测传输量约 27.46 → 24.54 MB，GLB 单次请求约 22.87 MB。优化前英语冷启动一次 10.63 秒，首次发布后一次 28.99 秒。最终版英语桌面 12.55 秒、法语模拟手机 10.64 秒模型就绪。网络波动大，尚未证明稳定提速。后续优先测首字节与模型传输，避免继续减面。
+
 ## 2026-12-16 — 四语首页滚轮运镜已上线
 
 - 预览分支 preview/coolyne-scroll-tour-1216 的 501ff2a、b6d86ad 已合并，main 0d2558f 已推送并构建。Cloudflare 版本 66909dd0-019e-476a-8914-be6c879ada1a 承载 100% 流量。
