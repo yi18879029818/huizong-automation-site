@@ -1,5 +1,14 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-21 — WMS 与仓储机器人集成英文博文已发布
+
+- 原稿已转为 content/blog/wms-integration-with-robotics-and-automation.md，提交 272e939 推送到 main 后发布到 Sanity production。原稿无图，封面和分享图复用 public/assets/images/g2p-guide-mobile-robot-system.webp。未修改前端或重新部署 Worker。
+- https://www.coolyne.com/blog/wms-integration-with-robotics-and-automation、博文列表和站点地图均返回 200，后两者均包含新链接。Edge 1440 和 390 像素下核对全文、8 行评估表、10 个站内链接、封面与 canonical，页面无横向溢出。原稿中的 4 个列表项已保留，SEO 附录未进入正文。
+
+## 补记 2026-12-16 — 仓库自动化集成英文博文已发布
+
+- 9729b40 包含 content/blog/warehouse-automation-integration.md、生成的 AGV 与输送线交接示意封面和 scripts/publish-warehouse-automation-integration.mjs。Sanity 已发布 /blog/warehouse-automation-integration，发布时验证了桌面与移动页面、3 张表格、6 个链接、博文列表与站点地图。
+
 ## 2026-12-17 — 四语首页机械臂关节修正与加载优化已上线
 
 - 481d3f1 合入 main 6972831 后发布 40ebd3d4-5cb2-45dc-b912-c0199a6d9e47。关节修正 5f091d9 合入 main 7569fca 并推送后构建。Cloudflare huizong-automation-site-next 版本 bf49f77a-6c65-4db4-9983-e3f4e208f14c 已承载 100% 流量。
