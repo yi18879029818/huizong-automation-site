@@ -1,5 +1,10 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-21 — WMS 博文更换封面并补充设备布局图
+
+- 7583242 已先推送到 main。Sanity 正式文章 /blog/wms-integration-with-robotics-and-automation 使用 content/blog/assets/wms-integration-cover.webp 作为封面及分享图，白底横版保留原图全部像素。content/blog/assets/wms-integration-equipment.jpg 插入第二个 H2 下方、AGV/AMR 小节之前。原有 60 个正文块均保留。
+- 详情页、列表及站点地图返回 200。已核对分享图、列表封面和正文位置。Edge 1440、390 像素下封面完整，820 像素下详情页现有 260px 高度上限和 object-fit 覆盖模式裁去封面上下部分。正文图完整。本次只更新内容，未部署前端。
+
 ## 2026-12-21 — WMS 与仓储机器人集成英文博文已发布
 
 - 原稿已转为 content/blog/wms-integration-with-robotics-and-automation.md，提交 272e939 推送到 main 后发布到 Sanity production。原稿无图，封面和分享图复用 public/assets/images/g2p-guide-mobile-robot-system.webp。未修改前端或重新部署 Worker。
