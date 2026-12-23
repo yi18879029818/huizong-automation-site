@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-23 — 工业机器人系统博文更新 CNC 上下料实拍图
+
+- 图片源文件已归档到 content/blog/assets，提交 e791c5d 已进入 main。Sanity 正式文章 /blog/industrial-robotic-systems-vs-automation-systems 使用 industrial-robotic-systems-cnc-loading.webp 作为封面和分享图，正文在加工件取放和转运交接段落后各插入一张现场图。既有 36 个正文块与发布日期完整保留。
+- 已核验文章页、博客列表、分享图和站点地图。Edge 1440px 与 390px 均可加载三张图，页面无横向溢出。后续重导正文时需保留两张 Sanity 图块及新的封面引用。
+
 ## 2026-12-23 — 工业机器人系统与工业自动化系统英文博文已发布
 
 - Word 原稿转为 content/blog/industrial-robotic-systems-vs-automation-systems.md。原稿提交 d2e945b 已进入 main，随后发布至 Sanity production。发布保留 36 个正文块、6 行对比数据及 5 个站内链接，原稿中的 SEO 附录已录入对应字段。
