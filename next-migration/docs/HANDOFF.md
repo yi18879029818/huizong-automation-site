@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 2026-12-23 — 工业机器人系统与工业自动化系统英文博文已发布
+
+- Word 原稿转为 content/blog/industrial-robotic-systems-vs-automation-systems.md。原稿提交 d2e945b 已进入 main，随后发布至 Sanity production。发布保留 36 个正文块、6 行对比数据及 5 个站内链接，原稿中的 SEO 附录已录入对应字段。
+- 原稿无图片，复用文中 CNC 上下料案例的 Sanity 图片作为封面及分享图。详情页、博客列表和站点地图均返回 200，列表及站点地图已包含文章链接。已检查 canonical、摘要、封面及表格，Edge 1440px 与 390px 下页面无横向溢出，手机端表格可在容器内横向查看。
+- 本次通过 CMS 发布英文内容。后续若重导正文，保留对比表、原有链接、文章摘要及关联的 Sanity 封面。
+
 ## 2026-12-21 — WMS 博文更换封面并补充设备布局图
 
 - 7583242 已先推送到 main。Sanity 正式文章 /blog/wms-integration-with-robotics-and-automation 使用 content/blog/assets/wms-integration-cover.webp 作为封面及分享图，白底横版保留原图全部像素。content/blog/assets/wms-integration-equipment.jpg 插入第二个 H2 下方、AGV/AMR 小节之前。原有 60 个正文块均保留。
