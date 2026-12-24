@@ -93,6 +93,10 @@ function getBlockText(block) {
   return block.children.map((child) => child?.text || "").join("");
 }
 
+export function hasBlogProductSpecifications(slug) {
+  return Object.hasOwn(productSpecificationInsertions, slug);
+}
+
 export function insertBlogProductSpecificationBlocks(slug, blocks, sourceBlocks = blocks) {
   const insertion = productSpecificationInsertions[slug];
 

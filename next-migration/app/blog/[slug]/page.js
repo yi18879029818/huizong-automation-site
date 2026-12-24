@@ -11,7 +11,7 @@ import { getBlogDetailCopy } from "@/lib/blog-detail-copy.mjs";
 import { getBlogBodyOverride } from "@/lib/blog-body-overrides.mjs";
 import { injectBlogInternalLinks } from "@/lib/blog-internal-links.mjs";
 import { getBlogImageOverride } from "@/lib/blog-image-overrides.mjs";
-import { insertBlogProductSpecificationBlocks } from "@/lib/blog-product-specifications.mjs";
+import { hasBlogProductSpecifications, insertBlogProductSpecificationBlocks } from "@/lib/blog-product-specifications.mjs";
 import { getLocalPostBySlug } from "@/lib/local-blog-posts.mjs";
 import { SanityPortableText } from "@/components/sanity-portable-text";
 import { COMPANY, SITE_URL } from "@/lib/site-config";
@@ -21,7 +21,9 @@ import { urlFor } from "@/lib/sanity/image.mjs";
 
 export const dynamic = "force-dynamic";
 
-const getCachedPostBySlug = cache(getPostBySlug);
+const getCachedPostBySlug = cache((slug) => getPostBySlug(slug, {
+  includeSourceAnchors: Object.hasOwn(BLOG_BLOCK_INSERTIONS, slug) || hasBlogProductSpecifications(slug)
+}));
 const getCachedRelatedPosts = cache(getRelatedPosts);
 
 const BLOG_CANONICAL_OVERRIDES = {

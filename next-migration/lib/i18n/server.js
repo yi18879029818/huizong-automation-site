@@ -13,13 +13,14 @@ export const getLocale = cache(() => {
   return LOCALES.includes(locale) ? locale : "en";
 });
 
-export const getTranslationIndex = unstable_cache(async () => {
+export const getTranslationIndex = cache(unstable_cache(async () => {
   return await sanityFetch({
-    query: '*[_type=="postTranslation" && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current)]{locale,"path":"/blog/"+source->slug.current,sourceRevision,"currentRevision":source->_rev}'
+    query: '*[_type=="postTranslation" && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current)]{locale,"path":"/blog/"+source->slug.current}'
   }) || [];
-}, ["published-post-translations"], { revalidate: 60, tags: ["post-translations"] });
+}, ["published-post-translation-routes"], { revalidate: 60, tags: ["post-translations"] }));
 
 export const getLocaleRoutes = cache(async (locale) => {
+  if (locale === "en") return PAGE_ROUTES;
   const posts = (await getTranslationIndex()).filter(item => item.locale === locale).map(item => item.path);
   return [...PAGE_ROUTES, ...posts];
 });
@@ -27,7 +28,7 @@ export const getLocaleRoutes = cache(async (locale) => {
 export async function languageAlternates(path) {
   const languages = { en: "https://www.coolyne.com" + path, "x-default": "https://www.coolyne.com" + path };
   for (const locale of LOCALES.slice(1)) {
-    const routes = await getLocaleRoutes(locale);
+    const routes = PAGE_ROUTES.includes(path) ? PAGE_ROUTES : await getLocaleRoutes(locale);
     if (routes.includes(path)) languages[locale] = "https://www.coolyne.com" + localizedHref(path, locale, routes);
   }
   return languages;

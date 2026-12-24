@@ -20,7 +20,7 @@ export async function getPostList(locale = getLocale()) {
   return (await sanityFetch({ query: postListQuery })) || [];
 }
 
-export async function getPostBySlug(slug) {
+export async function getPostBySlug(slug, { includeSourceAnchors = false } = {}) {
   if (!slug) {
     return null;
   }
@@ -30,10 +30,11 @@ export async function getPostBySlug(slug) {
     return sanityFetch({
       query: `*[_type=="postTranslation" && source->slug.current==$slug && locale==$locale && status=="published" && !(_id in path("drafts.**"))][0] {
         _id, title, excerpt, "slug":source->slug.current, "publishedAt":source->publishedAt,
-        "heroImage":source->heroImage${imageProjection}, body${portableTextProjection}, "sourceBody":source->body,
+        "heroImage":source->heroImage${imageProjection}, body${portableTextProjection},
+        $includeSourceAnchors => { "sourceBody":source->body[_type == "block"]{_key, _type, children[]{text}} },
         seo${seoProjection}, locale
       }`,
-      params: { slug, locale }
+      params: { slug, locale, includeSourceAnchors }
     });
   }
   return sanityFetch({
@@ -44,7 +45,14 @@ export async function getPostBySlug(slug) {
 
 export async function getRelatedPosts(slug) {
   const locale = getLocale();
-  if (locale !== "en") return (await getPostList()).filter(post => post.slug !== slug).slice(0, 3);
+  if (locale !== "en") {
+    return (await sanityFetch({
+      query: `*[_type=="postTranslation" && locale==$locale && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current) && source->slug.current!=$slug] | order(source->publishedAt desc)[0...3] {
+        _id, title, "slug":source->slug.current, "publishedAt":source->publishedAt
+      }`,
+      params: { slug, locale }
+    })) || [];
+  }
   return (await sanityFetch({
     query: relatedPostListQuery,
     params: { slug }
