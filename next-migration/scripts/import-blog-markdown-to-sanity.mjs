@@ -326,6 +326,8 @@ if (dryRun) {
   process.exit(0);
 }
 
+if (!existing) throw new Error("Prepare the English, French, German, and Spanish article bundle and use scripts/publish-localized-articles.mjs.");
+
 await client.createOrReplace(doc);
 
 console.log(

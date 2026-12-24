@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CmsPageShell } from "@/components/cms-page-shell";
 import { getBlogImageOverride } from "@/lib/blog-image-overrides.mjs";
 import { mergeBlogPosts } from "@/lib/local-blog-posts.mjs";
+import { BLOG_REDIRECTS } from "@/lib/blog-redirects.mjs";
 import { getPostList } from "@/lib/sanity/content.mjs";
 import { urlFor } from "@/lib/sanity/image.mjs";
 import { buildTitleMetadata, resolveSeoTitle } from "@/lib/seo";
@@ -87,7 +88,8 @@ export default async function BlogIndexPage() {
     getPostList("en"),
     locale === "en" ? [] : getPostList(locale)
   ]);
-  const posts = mergeBlogPosts([...sourcePosts, ...translatedPosts]);
+  const posts = mergeBlogPosts([...sourcePosts, ...translatedPosts])
+    .filter((post) => !Object.hasOwn(BLOG_REDIRECTS, "/blog/" + post.slug));
   const readInEnglish = translateText("Read in English", locale);
   const items = posts.length
     ? posts.map((post) => ({

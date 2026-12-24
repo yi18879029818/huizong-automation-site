@@ -3,6 +3,7 @@ import { Localized } from "@/components/localized";
 import Image from "next/image";
 import Link from "next/link";
 import { SanityPortableText } from "@/components/sanity-portable-text";
+import { getLocale } from "@/lib/i18n/server";
 
 function LocalImage({ image, className = "", priority = false }) {
   if (!image?.src) {
@@ -291,7 +292,7 @@ function AutomatedWarehouseUpgradeReference({ caseStudy, nextStudy, previousStud
       </nav>
 
       <header className="case-study-reference-header">
-        <p className="case-study-kicker">{caseStudy.projectDate ? new Date(`${caseStudy.projectDate}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Project case study"}</p>
+        <p className="case-study-kicker">{caseStudy.projectDate ? new Date(`${caseStudy.projectDate}T00:00:00`).toLocaleDateString(getLocale(), { month: "long", day: "numeric", year: "numeric" }) : "Project case study"}</p>
         <h1>{caseStudy.title}</h1>
       </header>
 
@@ -597,7 +598,7 @@ function NarrativeCaseStudy({ caseStudy, nextStudy, previousStudy }) {
       <header className="case-study-electronics-hero">
         <LocalImage className="case-study-electronics-hero-media" image={coverImage} priority />
         <div className="case-study-electronics-hero-copy">
-          <p className="case-study-kicker">{caseStudy.projectDate ? new Date(`${caseStudy.projectDate}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Project case study"}</p>
+          <p className="case-study-kicker">{caseStudy.projectDate ? new Date(`${caseStudy.projectDate}T00:00:00`).toLocaleDateString(getLocale(), { month: "long", day: "numeric", year: "numeric" }) : "Project case study"}</p>
           <h1>{caseStudy.title}</h1>
           <p>{caseStudy.summary}</p>
           <Link className="case-study-electronics-text-link" href="#project-approach">Explore the solution <span aria-hidden="true">&darr;</span></Link>

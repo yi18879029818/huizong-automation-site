@@ -6,6 +6,7 @@ export { LOCALES, LANGUAGE_NAMES, PAGE_ROUTES, parseLocalePath, localizedHref };
 export function translateText(value, locale, dictionary = {}) {
   if (typeof value !== "string" || locale === "en") return value;
   const key = value.replace(/\s+/g, " ").trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) return value;
   const translated = dictionary[key];
   if (!translated) return value;
   return (value.match(/^\s*/)?.[0] || "") + translated + (value.match(/\s*$/)?.[0] || "");

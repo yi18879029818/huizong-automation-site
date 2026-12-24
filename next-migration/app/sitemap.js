@@ -4,10 +4,11 @@ import { mergeBlogPosts } from "@/lib/local-blog-posts.mjs";
 import { getCaseStudyList, getPostList } from "@/lib/sanity/content.mjs";
 import { getAllStructuredRoutes, getStructuredPage } from "@/lib/structured-content";
 import { SITE_URL } from "@/lib/site-config";
+import { BLOG_REDIRECTS } from "@/lib/blog-redirects.mjs";
 
 export const dynamic = "force-dynamic";
 
-const REDIRECTED_ROUTES = new Set(["/blog/autonomous-forklifts"]);
+const REDIRECTED_ROUTES = new Set(Object.keys(BLOG_REDIRECTS));
 
 function toSlug(route) {
   return route === "/" ? [] : route.slice(1).split("/");

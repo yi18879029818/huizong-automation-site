@@ -1,4 +1,4 @@
-import { localizeMetadata } from "@/lib/i18n/server";
+import { getLocale, getLocaleRoutes, localizeMetadata, localizeSchema } from "@/lib/i18n/server";
 
 import { Localized } from "@/components/localized";
 import { cache } from "react";
@@ -58,7 +58,8 @@ export default async function CaseStudyProjectPage({ params }) {
   const previousStudy = currentIndex > 0 ? studies[currentIndex - 1] : null;
   const nextStudy = currentIndex >= 0 && currentIndex < studies.length - 1 ? studies[currentIndex + 1] : null;
   const canonical = `https://www.coolyne.com/case-studies/projects/${caseStudy.slug}`;
-  const structuredData = {
+  const locale = getLocale();
+  const structuredData = localizeSchema({
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -85,7 +86,7 @@ export default async function CaseStudyProjectPage({ params }) {
         publisher: { "@type": "Organization", name: COMPANY.name, url: "https://www.coolyne.com" }
       }
     ]
-  };
+  }, locale, await getLocaleRoutes(locale));
 
   return (
     <Localized><CmsPageShell currentSection="case-studies">

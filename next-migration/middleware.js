@@ -1,5 +1,6 @@
 import { parseLocalePath, PAGE_ROUTES, LOCALES } from "@/lib/i18n/routing.mjs";
 import { NextResponse } from "next/server";
+import { BLOG_REDIRECTS } from "@/lib/blog-redirects.mjs";
 import { getAgentResponsePolicy } from "@/lib/agent-view";
 import { SITE_HOST, SITE_URL } from "@/lib/site-config";
 
@@ -10,10 +11,6 @@ const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "SAMEORIGIN"
-};
-
-const PERMANENT_REDIRECTS = {
-  "/blog/autonomous-forklifts": "/blog/agv-forklift-meaning"
 };
 
 function isLocalHost(hostname = "") {
@@ -70,7 +67,7 @@ function permanentPathRedirect(request) {
     decodedPathname = pathname;
   }
 
-  const targetPath = Object.entries(PERMANENT_REDIRECTS).find(([sourcePath]) => {
+  const targetPath = Object.entries(BLOG_REDIRECTS).find(([sourcePath]) => {
     if (decodedPathname === sourcePath || decodedPathname === `${sourcePath}/`) {
       return true;
     }
