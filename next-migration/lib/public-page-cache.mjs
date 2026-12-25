@@ -2,7 +2,7 @@ import manifest from "./i18n/routes.json" with { type: "json" };
 import { getAgentProfile } from "./agent-view.js";
 
 const publicRoutes = new Set(manifest.pages.filter(route => route !== "/thanks"));
-const cacheVersion = "20261225-health-1";
+const cacheVersion = "20261225-health-2";
 const cacheAge = 60;
 const bypassHeaders = ["authorization", "range", "rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-action", "next-url", "x-middleware-prefetch", "purpose", "sec-purpose"];
 

@@ -13,6 +13,11 @@ export default {
       return serveVideoAsset(request, env.ASSETS, workflowVideo.bytes);
     }
     const response = await servePublicPage(request, env, context, application);
+    if (response.headers.get("content-type")?.startsWith("text/markdown")) {
+      const headers = new Headers(response.headers);
+      headers.set("X-AI-View", "markdown");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
     const { locale, path } = parseLocalePath(new URL(request.url).pathname);
     const accept = request.headers.get("accept") || "*/*";
     const navigation404 = response.status === 404 && request.method === "GET" &&

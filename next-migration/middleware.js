@@ -99,22 +99,11 @@ function markdownRewriteUrl(request) {
   return url;
 }
 
-async function markdownProxyResponse(request) {
-  const url = markdownRewriteUrl(request);
-  const upstream = await fetch(url, {
-    method: "GET",
-    headers: request.headers
-  });
-
-  const headers = new Headers(upstream.headers);
-  headers.set("x-ai-view", "markdown");
-  headers.set("Cache-Control", "public, max-age=0, s-maxage=600");
-
-  return new Response(upstream.body, {
-    status: upstream.status,
-    statusText: upstream.statusText,
-    headers
-  });
+function markdownRewriteResponse(request) {
+  const response = NextResponse.rewrite(markdownRewriteUrl(request));
+  response.headers.set("x-ai-view", "markdown");
+  response.headers.set("Cache-Control", "public, max-age=0, s-maxage=600");
+  return response;
 }
 
 function applySecurityHeaders(response, pathname = "/") {
@@ -177,7 +166,7 @@ export async function middleware(request) {
   });
 
   if (policy.response === "markdown" && parseLocalePath(pathname).locale === "en") {
-    const markdownResponse = await markdownProxyResponse(request);
+    const markdownResponse = markdownRewriteResponse(request);
     return attachAgentHeaders(applySecurityHeaders(markdownResponse, pathname), policy.profile);
   }
 

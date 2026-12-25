@@ -34,3 +34,10 @@ test("published crawl resources do not expose internal API URLs", () => {
   assert.doesNotMatch(llmsSource, /\/api\/markdown/);
   assert.doesNotMatch(sitemapSource, /\/api\//);
 });
+
+test("markdown routes await content and use an internal rewrite", () => {
+  const markdownRoute = readFileSync(new URL("../app/api/markdown/route.js", import.meta.url), "utf8");
+  assert.match(markdownRoute, /const page = await getStructuredPage\(/);
+  assert.match(source, /NextResponse\.rewrite\(markdownRewriteUrl\(request\)\)/);
+  assert.doesNotMatch(source, /await fetch\(url,/);
+});
