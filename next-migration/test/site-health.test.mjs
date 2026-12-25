@@ -91,3 +91,37 @@ test("render gate fails open after its wait budget instead of returning an error
   controller.close();
   await first.text();
 });
+
+test("tracking query strings share the canonical cache key while functional parameters bypass it", () => {
+  const base = publicCacheKey(new Request(url)).url;
+  assert.equal(publicCacheKey(new Request(url + "?utm_source=search&campaign=agv")).url, base);
+  assert.equal(publicCacheKey(new Request(url + "?view=markdown")), null);
+  assert.equal(publicCacheKey(new Request(url + "?_rsc=abc")), null);
+});
+
+test("stale public HTML is served immediately and refreshed once in the background", async () => {
+  const entries = new Map();
+  const key = publicCacheKey(new Request(url));
+  entries.set(key.url, new Response("old", { headers: { "Content-Type": "text/html", "X-Coolyne-Cached-At": String(Date.now() - 61000) } }));
+  const cache = {
+    async match(request) { return entries.get(request.url)?.clone(); },
+    async put(request, value) { entries.set(request.url, value.clone()); await value.text(); }
+  };
+  const tasks = [];
+  const ctx = { waitUntil(task) { tasks.push(task); } };
+  let refreshed = 0;
+  const app = { async fetch(request) {
+    assert.equal(request.headers.get("X-Coolyne-Refresh"), "1");
+    assert.equal(new URL(request.url).search, "");
+    refreshed++;
+    return new Response("updated", { headers: { "Content-Type": "text/html" } });
+  } };
+  const stale = await servePublicPage(new Request(url), {}, ctx, app, cache);
+  assert.equal(stale.headers.get("X-Coolyne-Cache"), "STALE");
+  assert.equal(await stale.text(), "old");
+  await Promise.all(tasks);
+  const hit = await servePublicPage(new Request(url), {}, ctx, app, cache);
+  assert.equal(hit.headers.get("X-Coolyne-Cache"), "HIT");
+  assert.equal(await hit.text(), "updated");
+  assert.equal(refreshed, 1);
+});

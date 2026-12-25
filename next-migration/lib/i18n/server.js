@@ -1,7 +1,7 @@
 import pageKeys from "./page-keys.json";
-import fr from "./fr.json";
-import de from "./de.json";
-import es from "./es.json";
+import frSource from "./fr.json?raw-dictionary";
+import deSource from "./de.json?raw-dictionary";
+import esSource from "./es.json?raw-dictionary";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { sanityFetch } from "@/lib/sanity/fetch.mjs";
@@ -80,8 +80,18 @@ export function localizeSchema(value, locale, routes, key = "") {
   return value;
 }
 
+const dictionarySources = { fr: frSource, de: deSource, es: esSource };
+let dictionaryLocale;
+let dictionaryValue;
+
 export function getLocaleDictionary(locale) {
-  return ({ fr, de, es })[locale] || {};
+  const source = dictionarySources[locale];
+  if (!source) return {};
+  if (dictionaryLocale !== locale) {
+    dictionaryValue = typeof source === "string" ? JSON.parse(source) : source;
+    dictionaryLocale = locale;
+  }
+  return dictionaryValue;
 }
 
 export function translateText(value, locale) {

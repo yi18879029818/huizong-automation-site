@@ -13,6 +13,10 @@ const withMDX = createMDX({
 const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
+  webpack(config) {
+    config.module.rules.push({ resourceQuery: /raw-dictionary/, type: "asset/source" });
+    return config;
+  },
   images: {
     remotePatterns: [
       {
