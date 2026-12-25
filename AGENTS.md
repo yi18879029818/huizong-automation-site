@@ -92,6 +92,13 @@ npx wrangler deploy --config wrangler.jsonc
 | 涉及第三方服务配置策略变化 | 先确认后执行 |
 | 架构性变更 | 提出方案等待确认 |
 
+## 官网博文发布要求
+
+- 官方新博文必须同步发布四种语言，即英文、法文、德文和西班牙文；在 Sanity 内准备和发布完整正文、标题、摘要、SEO 及图片文字。
+- 保留原文的链接、表格、数值、单位与媒体引用。使用 scripts/publish-localized-articles.mjs 对四语文章组执行发布和回读校验，参见 next-migration/docs/MULTILINGUAL.md。
+- 核验四个详情页、对应博客列表、canonical、双向 hreflang 和站点地图之后，才能报告正式发布完成。只有用户明确要求例外时才允许单语发布。
+
+
 ## 禁止事项
 - 不经确认删除文件
 - 不引入未验证依赖

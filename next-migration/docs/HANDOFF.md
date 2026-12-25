@@ -1,5 +1,13 @@
 # HANDOFF
 
+## 2026-12-25 — 法语、德语、西班牙语补齐与四语新博文发布规则
+
+- 来源提交 150587b、5a1acb4、d0ac868 已进入 main；Cloudflare Worker 1c60d8ca-3d49-43b5-90a9-6b075a76e127 承载 100% 流量。历史比较版本 9ed5e0a8 查询返回 404，使用本次修复前生产审计与上线复测作对照。
+- 修正西语显示邮箱，三语联系页一致显示并链接 sales@robotlyne.com。修正三语共 42 个英文搜索标题。案例路由、页级翻译字典和结构化数据已补齐，六个项目均有三语详情入口。30 个案例列表、分类和详情页与英文比较未检出原样复用的长段落。
+- Sanity 新增 237 个 postTranslation，合计每种语言 89 篇。两篇此前仅来自本地正文的英文文章迁入 Sanity 以建立翻译引用。已核对源版本、媒体及表格结构，所有 356 个文章网址经首次抓取或逐个复测均返回 200，正文、语言、canonical 和互相指向的 hreflang 符合预期。四语博客列表和站点地图各 89 篇，无英文回退卡片。译文含机器翻译和关键段落、数字及完整性校验，未进行逐篇母语人工审校。
+- 并发验收期间出现 Cloudflare 1102 资源超限。详情页相关文章查询的实测 JSON 由 234261 降至 702 字节，原文字段仅在媒体或规格卡定位时按需查询，翻译路由索引减量。23 项测试与 OpenNext 构建通过，产品规格卡、视频、表格和正文图片抽样通过。优化后本轮仍有 5 个页面需单独重试，12 月 25 日全部通过。12 小时监控有 9801 次 successful invocation 与 94 次 exceededResources，仍需关注突发访问下的 Worker 资源余量。
+- 用户明确要求以后每篇官方新博文须同时发布英文、法文、德文和西班牙文。新增 scripts/publish-localized-articles.mjs 验证三种译文结构、原文及引用，并按文章成组发布。普通 Markdown 导入禁止直接新建仅英文文章；参见 docs/MULTILINGUAL.md。完成发布前核验四个详情页、列表、canonical、双向 hreflang 和 sitemap。
+
 ## 2026-12-23 — 工业机器人系统博文更新 CNC 上下料实拍图
 
 - 图片源文件已归档到 content/blog/assets，提交 e791c5d 已进入 main。Sanity 正式文章 /blog/industrial-robotic-systems-vs-automation-systems 使用 industrial-robotic-systems-cnc-loading.webp 作为封面和分享图，正文在加工件取放和转运交接段落后各插入一张现场图。既有 36 个正文块与发布日期完整保留。
