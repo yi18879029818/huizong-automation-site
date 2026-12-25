@@ -8,6 +8,17 @@ import {
 } from "./queries.mjs";
 import { sanityFetch } from "./fetch.mjs";
 
+const structuredIndexQuery = '*[_type in ["siteSettings","homePage","aboutPage","contactPage","catalogOverviewPage","catalogDetailPage"]]{_type,section,"slug":slug.current}';
+
+async function readStructuredDocument(type, query, params = {}) {
+  const index = await sanityFetch({ query: structuredIndexQuery, cacheTtlMs: 30000, allowFallback: true });
+  if (Array.isArray(index) && !index.some(doc => doc._type === type &&
+      (!params.section || doc.section === params.section) &&
+      (!params.slug || doc.slug === params.slug))) return null;
+
+  return sanityFetch({ query, params, cacheTtlMs: 30000, allowFallback: true });
+}
+
 function normalizeImageAsset(image) {
   if (!image?.asset?.url) {
     return null;
@@ -209,7 +220,7 @@ function normalizeArray(items, normalizer) {
 }
 
 export async function getSiteSettings() {
-  const doc = await sanityFetch({ query: siteSettingsQuery });
+  const doc = await readStructuredDocument("siteSettings", siteSettingsQuery);
 
   if (!doc) {
     return null;
@@ -228,7 +239,7 @@ export async function getSiteSettings() {
 }
 
 export async function getHomePageData() {
-  const doc = await sanityFetch({ query: homePageQuery });
+  const doc = await readStructuredDocument("homePage", homePageQuery);
 
   if (!doc) {
     return null;
@@ -274,7 +285,7 @@ export async function getHomePageData() {
 }
 
 export async function getAboutPageData() {
-  const doc = await sanityFetch({ query: aboutPageQuery });
+  const doc = await readStructuredDocument("aboutPage", aboutPageQuery);
 
   if (!doc) {
     return null;
@@ -310,7 +321,7 @@ export async function getAboutPageData() {
 }
 
 export async function getContactPageData() {
-  const doc = await sanityFetch({ query: contactPageQuery });
+  const doc = await readStructuredDocument("contactPage", contactPageQuery);
 
   if (!doc) {
     return null;
@@ -345,11 +356,7 @@ export async function getCatalogOverviewPageData(section) {
     return null;
   }
 
-  const doc = await sanityFetch({
-    query: catalogOverviewPageQuery,
-    params: { section },
-    preview: true
-  });
+  const doc = await readStructuredDocument("catalogOverviewPage", catalogOverviewPageQuery, { section });
 
   if (!doc) {
     return null;
@@ -389,11 +396,7 @@ export async function getCatalogDetailPageData(section, slug) {
     return null;
   }
 
-  const doc = await sanityFetch({
-    query: catalogDetailPageQuery,
-    params: { section, slug },
-    preview: true
-  });
+  const doc = await readStructuredDocument("catalogDetailPage", catalogDetailPageQuery, { section, slug });
 
   if (!doc) {
     return null;

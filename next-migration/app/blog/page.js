@@ -134,7 +134,7 @@ export default async function BlogIndexPage() {
                 >
                   <div className="blog-flow-media-shell">
                     {hasLink ? (
-                      <Link className="blog-flow-media" href={post.href} hrefLang={articleLang} lang={titleLang} translate={translateFallback}>
+                      <Link prefetch={false} className="blog-flow-media" href={post.href} hrefLang={articleLang} lang={titleLang} translate={translateFallback}>
                         {post.image ? (
                           <img alt={title} src={post.image} loading={index === 0 ? undefined : "lazy"} />
                         ) : (
@@ -164,11 +164,11 @@ export default async function BlogIndexPage() {
                       <span>{formatPublishedDate(post.publishedAt)}</span>
                     </div>
                     <h2 lang={titleLang} translate={translateFallback}>
-                      {hasLink ? <Link href={post.href} hrefLang={articleLang}>{title}</Link> : title}
+                      {hasLink ? <Link prefetch={false} href={post.href} hrefLang={articleLang}>{title}</Link> : title}
                     </h2>
                     {excerpt ? <p lang={excerptLang} translate={translateFallback}>{excerpt}</p> : null}
                     {hasLink ? (
-                      <Link className="blog-read-link" href={post.href} hrefLang={articleLang} translate={translateFallback}>
+                      <Link prefetch={false} className="blog-read-link" href={post.href} hrefLang={articleLang} translate={translateFallback}>
                         {post.englishFallback ? readInEnglish : "Read article"}
                       </Link>
                     ) : (

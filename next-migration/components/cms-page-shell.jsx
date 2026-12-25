@@ -8,7 +8,7 @@ function Header({ currentSection }) {
   return (
     <Localized><header className="hsa-header">
       <div className="hsa-header-inner">
-        <Link className="hsa-brand" href="/">
+        <Link prefetch={false} className="hsa-brand" href="/">
           <span className="hsa-brand-mark">
             <img
               alt="coolyne logo"
@@ -25,7 +25,7 @@ function Header({ currentSection }) {
           </span>
         </Link>
         <nav aria-label="Main Navigation" className="hsa-top-nav">
-          <Link
+          <Link prefetch={false}
             className={`hsa-top-link${currentSection === "home" ? " hsa-top-active" : ""}`}
             href="/"
           >
@@ -39,33 +39,33 @@ function Header({ currentSection }) {
               <summary>{section.label}</summary>
               <div className="hsa-dropdown">
                 {section.items.map((item) => (
-                  <Link className="hsa-dropdown-link" href={item.href} key={item.href}>
+                  <Link prefetch={false} className="hsa-dropdown-link" href={item.href} key={item.href}>
                     {item.label}
                   </Link>
                 ))}
               </div>
             </details>
           ))}
-          <Link className="hsa-top-link" href="/about">
+          <Link prefetch={false} className="hsa-top-link" href="/about">
             About
           </Link>
-          <Link
+          <Link prefetch={false}
             className={`hsa-top-link${currentSection === "blog" ? " hsa-top-active" : ""}`}
             href="/blog"
           >
             Blog
           </Link>
-          <Link
+          <Link prefetch={false}
             className={`hsa-top-link${currentSection === "faq" ? " hsa-top-active" : ""}`}
             href="/faq"
           >
             FAQ
           </Link>
-          <Link className="hsa-top-link" href="/contact">
+          <Link prefetch={false} className="hsa-top-link" href="/contact">
             Contact
           </Link>
         </nav>
-        <Link className="hsa-cta" href="/contact">
+        <Link prefetch={false} className="hsa-cta" href="/contact">
           Speak With An Expert
         </Link>
         <LanguageSwitcher />
@@ -94,10 +94,10 @@ function Footer() {
             delivery for global B2B intralogistics operations.
           </p>
           <div className="hsa-footer-contact">
-            <Link className="hsa-footer-contact-link" href="mailto:sales@robotlyne.com" aria-label="Email">
+            <Link prefetch={false} className="hsa-footer-contact-link" href="mailto:sales@robotlyne.com" aria-label="Email">
               <span className="material-symbols-outlined">mail</span>
             </Link>
-            <Link
+            <Link prefetch={false}
               className="hsa-footer-contact-link"
               href="https://wa.me/8613510816743?text=Hello%20there!"
               aria-label="WhatsApp"
@@ -112,7 +112,7 @@ function Footer() {
                 </svg>
               </span>
             </Link>
-            <Link className="hsa-footer-contact-link" href="tel:8613510816743" aria-label="Phone">
+            <Link prefetch={false} className="hsa-footer-contact-link" href="tel:8613510816743" aria-label="Phone">
               <span className="material-symbols-outlined">call</span>
             </Link>
             <button
@@ -130,7 +130,7 @@ function Footer() {
             <h4>{section.label}</h4>
             <div className="hsa-footer-links">
               {section.items.map((item) => (
-                <Link href={item.href} key={item.href}>
+                <Link prefetch={false} href={item.href} key={item.href}>
                   {item.label}
                 </Link>
               ))}
@@ -140,10 +140,10 @@ function Footer() {
         <div className="hsa-footer-column hsa-footer-column--resources">
           <h4>Resources</h4>
           <div className="hsa-footer-links">
-            <Link href="/blog">Blog</Link>
-            <Link href="/faq">FAQ</Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Service</Link>
+            <Link prefetch={false} href="/blog">Blog</Link>
+            <Link prefetch={false} href="/faq">FAQ</Link>
+            <Link prefetch={false} href="/privacy-policy">Privacy Policy</Link>
+            <Link prefetch={false} href="/terms">Terms of Service</Link>
           </div>
         </div>
         <div className="hsa-footer-signup">
@@ -176,7 +176,7 @@ function Footer() {
           <div className="hsa-social">
             <h4>Follow Us</h4>
             <div className="hsa-social-links">
-              <Link
+              <Link prefetch={false}
                 className="hsa-social-link"
                 href="https://www.facebook.com/people/Robotlyne/61585733840584/"
                 aria-label="Facebook"
@@ -189,7 +189,7 @@ function Footer() {
                   </svg>
                 </span>
               </Link>
-              <Link
+              <Link prefetch={false}
                 className="hsa-social-link"
                 href="https://www.linkedin.com/company/huizongzhineng/"
                 aria-label="LinkedIn"
@@ -202,7 +202,7 @@ function Footer() {
                   </svg>
                 </span>
               </Link>
-              <Link
+              <Link prefetch={false}
                 className="hsa-social-link"
                 href="https://www.youtube.com/@Robotlyne"
                 aria-label="YouTube"

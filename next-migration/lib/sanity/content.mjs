@@ -18,14 +18,15 @@ const translatedListQuery = `*[_type=="postTranslation" && locale==$locale && st
 export async function getPostList(locale = getLocale(), slugs = null) {
   if (locale !== "en") {
     const query = slugs ? translatedListQuery.replace('locale==$locale', 'locale==$locale && source->slug.current in $slugs') : translatedListQuery;
-    return (await sanityFetch({ query, params: slugs ? { locale, slugs } : { locale } })) || [];
+    return (await sanityFetch({ query, params: slugs ? { locale, slugs } : { locale }, cacheTtlMs: 20000 })) || [];
   }
-  return (await sanityFetch({ query: postListQuery })) || [];
+  return (await sanityFetch({ query: postListQuery, cacheTtlMs: 20000 })) || [];
 }
 
 export async function getSitemapContent() {
   return (await sanityFetch({
-    query: '{ "posts": *[_type == "post" && defined(slug.current)]{"slug":slug.current, publishedAt, _updatedAt}, "caseStudies": *[_type == "caseStudy" && defined(slug.current)]{"slug":slug.current, publishedAt, _updatedAt} }'
+    query: '{ "posts": *[_type == "post" && defined(slug.current)]{"slug":slug.current, publishedAt, _updatedAt}, "caseStudies": *[_type == "caseStudy" && defined(slug.current)]{"slug":slug.current, publishedAt, _updatedAt} }',
+    cacheTtlMs: 15000
   })) || { posts: [], caseStudies: [] };
 }
 
@@ -73,7 +74,7 @@ export async function getFaqList() {
 }
 
 export async function getCaseStudyList() {
-  return (await sanityFetch({ query: caseStudyListQuery })) || [];
+  return (await sanityFetch({ query: caseStudyListQuery, cacheTtlMs: 30000 })) || [];
 }
 
 export async function getCaseStudyBySlug(slug) {

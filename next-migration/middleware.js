@@ -141,6 +141,26 @@ function attachAgentHeaders(response, profile) {
   return response;
 }
 
+function unknownEnglishDocument(path, request) {
+  if (request.method !== "GET" || request.headers.has("rsc") || request.headers.has("next-router-state-tree")) return false;
+  if (!/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*\/?$/i.test(path)) return false;
+  const normalized = path.replace(/\/$/, "").replace(/\/index$/, "") || "/";
+  if (PAGE_ROUTES.includes(normalized)) return false;
+  if (/^\/(?:blog|case-studies)(?:\/projects)?\/[^/]+$/.test(normalized)) return false;
+  return !/^\/(?:api|assets|studio|images|videos|downloads)(?:\/|$)/.test(normalized);
+}
+
+function localizedNotFound(locale, pathname) {
+  return applySecurityHeaders(new NextResponse(notFoundHtml(locale), {
+    status: 404,
+    headers: {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Content-Language": locale,
+      "X-Robots-Tag": "noindex, follow"
+    }
+  }), pathname);
+}
+
 export async function middleware(request) {
   const pathname = request.nextUrl.pathname;
   const redirectResponse = secureRedirect(request);
@@ -158,6 +178,10 @@ export async function middleware(request) {
     return applySecurityHeaders(permanentRedirect, pathname);
   }
 
+  const { locale, path } = parseLocalePath(pathname);
+  if (locale === "en" && unknownEnglishDocument(path, request)) {
+    return localizedNotFound(locale, pathname);
+  }
   const policy = getAgentResponsePolicy({
     pathname: request.nextUrl.pathname,
     searchParams: request.nextUrl.searchParams,
@@ -165,12 +189,11 @@ export async function middleware(request) {
     method: request.method
   });
 
-  if (policy.response === "markdown" && parseLocalePath(pathname).locale === "en") {
+  if (policy.response === "markdown" && locale === "en") {
     const markdownResponse = markdownRewriteResponse(request);
     return attachAgentHeaders(applySecurityHeaders(markdownResponse, pathname), policy.profile);
   }
 
-  const { locale, path } = parseLocalePath(pathname);
   const requestHeaders = new Headers(request.headers);
   const localRewrite = process.env.NODE_ENV === "development" && isLocalHost(request.nextUrl.hostname)
     && locale === "en" && requestHeaders.get("x-site-path") === path;
@@ -181,14 +204,7 @@ export async function middleware(request) {
   let response;
   if (locale !== "en") {
     if (!PAGE_ROUTES.includes(path) && !/^\/blog\/[^/]+$/.test(path)) {
-      return applySecurityHeaders(new NextResponse(notFoundHtml(locale), {
-        status: 404,
-        headers: {
-          "Content-Type": "text/html; charset=UTF-8",
-          "Content-Language": locale,
-          "X-Robots-Tag": "noindex, follow"
-        }
-      }), pathname);
+      return localizedNotFound(locale, pathname);
     }
     const destination = request.nextUrl.clone();
     destination.pathname = path;

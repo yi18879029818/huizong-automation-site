@@ -4,7 +4,6 @@ import de from "./de.json";
 import es from "./es.json";
 import { cache } from "react";
 import { headers } from "next/headers";
-import { unstable_cache } from "next/cache";
 import { sanityFetch } from "@/lib/sanity/fetch.mjs";
 import { compactSeoText } from "@/lib/seo-length.mjs";
 import { PAGE_ROUTES, LOCALES, localizedHref, translateText as translateDictionaryText } from "./shared";
@@ -14,11 +13,12 @@ export const getLocale = cache(() => {
   return LOCALES.includes(locale) ? locale : "en";
 });
 
-export const getTranslationIndex = cache(unstable_cache(async () => {
+export const getTranslationIndex = cache(async () => {
   return await sanityFetch({
-    query: '*[_type=="postTranslation" && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current)]{locale,"path":"/blog/"+source->slug.current,_updatedAt}'
+    query: '*[_type=="postTranslation" && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current)]{locale,"path":"/blog/"+source->slug.current,_updatedAt}',
+    cacheTtlMs: 30000
   }) || [];
-}, ["published-post-translation-routes-v2"], { revalidate: 60, tags: ["post-translations"] }));
+});
 
 export const getLocaleRoutes = cache(async (locale) => {
   if (locale === "en") return PAGE_ROUTES;

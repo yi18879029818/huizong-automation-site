@@ -21,7 +21,7 @@ const portableTextComponents = {
       const internalHref = normalizeInternalHref(value?.href);
 
       if (internalHref) {
-        return <Localized><Link href={internalHref}>{children}</Link></Localized>;
+        return <Localized><Link prefetch={false} href={internalHref}>{children}</Link></Localized>;
       }
 
       return (
@@ -128,7 +128,7 @@ const portableTextComponents = {
                   <>
                     <h3 className="blog-forklift-specification-title">{product.name}</h3>
                     <div className="blog-forklift-specification-layout">
-                      <Link
+                      <Link prefetch={false}
                         aria-label={`View ${product.name} product page`}
                         className="blog-forklift-specification-image-link"
                         href={product.href}
@@ -184,7 +184,7 @@ const portableTextComponents = {
                   <>
                     <h3 className="blog-lifting-specification-title">{product.name}</h3>
                     <div className="blog-lifting-specification-layout">
-                      <Link
+                      <Link prefetch={false}
                         aria-label={`View ${product.name} product page`}
                         className="blog-lifting-specification-image-link"
                         href={product.href}
@@ -223,7 +223,7 @@ const portableTextComponents = {
                 ) : (
                   <>
                 <div className="blog-product-specification-product">
-                  <Link
+                  <Link prefetch={false}
                     aria-label={`View ${product.name} product page`}
                     className="blog-product-specification-image-link"
                     href={product.href}
@@ -232,7 +232,7 @@ const portableTextComponents = {
                   </Link>
                   <div>
                     <h3>{product.name}</h3>
-                    <Link className="blog-product-specification-link" href={product.href}>
+                    <Link prefetch={false} className="blog-product-specification-link" href={product.href}>
                       View product →
                     </Link>
                   </div>

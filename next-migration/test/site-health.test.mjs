@@ -57,3 +57,37 @@ test("long search metadata is shortened without modifying metadata already withi
   assert(result.length <= 175);
   assert(result.startsWith("Warehouse automation"));
 });
+
+test("render gate holds a slot until the streaming response finishes and allows static resources to bypass", async () => {
+  const { renderWithGate } = await import("../lib/render-gate.mjs");
+  const req = new Request("https://www.coolyne.com/fr/blog/agv-payload");
+  let controller;
+  const first = await renderWithGate(req, async () => new Response(new ReadableStream({ start(value) { controller = value; } })));
+  let secondStarted = false;
+  const second = renderWithGate(req, async () => {
+    secondStarted = true;
+    return new Response("second");
+  });
+  assert.equal(secondStarted, false);
+  const bypass = await renderWithGate(new Request("https://www.coolyne.com/assets/test.webp"), async () => new Response("asset"));
+  assert.equal(await bypass.text(), "asset");
+  controller.enqueue(new TextEncoder().encode("first"));
+  controller.close();
+  assert.equal(await first.text(), "first");
+  assert.equal(await (await second).text(), "second");
+  assert.equal(secondStarted, true);
+  await assert.rejects(renderWithGate(req, async () => { throw new Error("render failed"); }));
+  assert.equal(await (await renderWithGate(req, async () => new Response("released"))).text(), "released");
+});
+
+test("render gate fails open after its wait budget instead of returning an error", async () => {
+  const { renderWithGate } = await import("../lib/render-gate.mjs");
+  const req = new Request("https://www.coolyne.com/de/blog/agv-payload");
+  let controller;
+  const first = await renderWithGate(req, async () => new Response(new ReadableStream({ start(value) { controller = value; } })));
+  const second = await renderWithGate(req, async () => new Response("available"), 0);
+  assert.equal(second.status, 200);
+  assert.equal(await second.text(), "available");
+  controller.close();
+  await first.text();
+});

@@ -2,8 +2,7 @@ import manifest from "./i18n/routes.json" with { type: "json" };
 import { getAgentProfile } from "./agent-view.js";
 
 const publicRoutes = new Set(manifest.pages.filter(route => route !== "/thanks"));
-const cacheVersion = "20261225-health-2";
-const cacheAge = 60;
+const cacheVersion = "20261225-health-3";
 const bypassHeaders = ["authorization", "range", "rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-action", "next-url", "x-middleware-prefetch", "purpose", "sec-purpose"];
 
 export function publicCacheKey(request) {
@@ -37,11 +36,14 @@ export async function servePublicPage(request, env, context, application, edgeCa
   } catch {}
 
   const response = await application.fetch(request, env, context);
+  if (response.headers.get("X-Coolyne-Cache") === "HIT") return taggedResponse(response, "HIT");
   const type = response.headers.get("content-type") || "";
   if (response.status === 200 && /^(text\/html|application\/xml|text\/xml)/i.test(type) && !response.headers.has("set-cookie")) {
     const copy = response.clone();
     const headers = new Headers(copy.headers);
-    headers.set("Cache-Control", "public, max-age=" + cacheAge);
+    const path = new URL(request.url).pathname.replace(/^\/(fr|de|es)(?=\/|$)/, "") || "/";
+    const maxAge = path === "/sitemap.xml" || path === "/blog" || path.startsWith("/blog/") ? 60 : 300;
+    headers.set("Cache-Control", "public, max-age=" + maxAge);
     const stored = new Response(copy.body, { status: copy.status, statusText: copy.statusText, headers });
     context.waitUntil(edgeCache.put(key, stored).catch(() => {}));
     return taggedResponse(response, "MISS");
