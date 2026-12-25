@@ -1,5 +1,12 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-25 — AGV Payload 四语新博文已发布
+
+- 英文 Word 原稿已转为 content/blog/agv-payload.md，提交 421d698 已合入远程 main。随后通过 scripts/publish-localized-articles.mjs 将英文源文和法、德、西三种译文成组发布至 Sanity production，复核翻译源版本及发布回读。
+- 四语正文完整保留 56 个内容块（54 个文本块、两张表格分别含 6、4 行数据）、7 个站内链接及全部数字和单位。标题、摘要、SEO 及分享图片替代文本已本地化，站内链接按页面语言输出。Word 无配图，采用已有重载 AGV 案例的托盘搬运图片作为封面和分享图。译文由本次发布流程逐段翻译和校验，未经独立母语编辑审校。
+- 生产站 /blog/agv-payload、/fr/blog/agv-payload、/de/blog/agv-payload、/es/blog/agv-payload 均返回 HTTP 200。逐块比对正文、表格、7 个链接、SEO、封面、各语言 canonical 和互指 hreflang 全部通过；四语博客列表均含新文章，sitemap.xml 含四语 URL，每种语言均为 90 篇文章。
+- Edge 实测英文桌面 1440px、英法德西四语手机 390px 封面均成功加载，页面无横向溢出，较宽表格可在容器内横向滚动。本次为 CMS 内容发布，无前端修改或 Worker 重新部署。后续更新此文须同步四种语言和封面引用。
+
 ## 2026-12-25 — 法语、德语、西班牙语补齐与四语新博文发布规则
 
 - 来源提交 150587b、5a1acb4、d0ac868 已进入 main；Cloudflare Worker 1c60d8ca-3d49-43b5-90a9-6b075a76e127 承载 100% 流量。历史比较版本 9ed5e0a8 查询返回 404，使用本次修复前生产审计与上线复测作对照。
