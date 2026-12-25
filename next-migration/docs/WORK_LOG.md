@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-25 — 官网全面复查（待修复）
+
+- 复查正式 Worker 1c60d8ca，sitemap.xml 含 492 个唯一 URL。实际抓取 176 页（四语各 44），全部 200，规范化后语言、canonical、hreflang 无冲突。246/247 个图片 URL 及 4 个下载/视频链接可访问，机床上下料方案四语页同一张 warehouse-network-1.webp 确认 404。Edge 抽样正常页面无横向溢出，联系接口拒绝空 JSON，四语咨询 API 响应正常。
+- 发现 Cloudflare 24 小时 1,016/16,627 次资源超限、最新小时段 200/1,016 次（包含全部请求类型），移动首页本机观察传输 24.77 MB、LCP 8.23s；402/492 个 sitemap lastmod 随生成时间变化；schema 有重复输出且三语 FAQ 和首页部分 URL 未本地化；询盘成功页仍允许索引，404 仅英文且无返回导航。
+- 明细、优先级、验证依据及限制见 docs/SITE_AUDIT_2026-12-25.md。当前仅完成审计，待修复网站问题；未更改前端或部署 Worker。
+
 ## 2026-12-25 — AGV Payload 四语博文配图更新
 
 - 三张用户提供的 JPG 原图按 SHA 校验归档至 content/blog/assets，提交 b288462 已合入 main。1600×900 仓库叉车 AGV 图 agv-payload-warehouse-forklift-cover.jpg 用作四语详情、列表和分享封面。
