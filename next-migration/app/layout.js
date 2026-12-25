@@ -4,8 +4,6 @@ import { LocaleProvider } from "@/components/localized-client";
 import "@/app/globals.css";
 import "@/app/structured-content.css";
 import "@/app/case-studies.css";
-import { headers } from "next/headers";
-import { homeRobotAssets } from "@/lib/home-robot-assets";
 import { cache } from "react";
 import Script from "next/script";
 import { COMPANY, SITE_URL } from "@/lib/site-config";
@@ -78,7 +76,6 @@ export async function generateMetadata() {
 
 export default async function RootLayout({ children }) {
   const locale = getLocale();
-  const isHomepage = headers().get("x-site-path") === "/";
   const routes = await getLocaleRoutes(locale);
   const siteRoutes = Object.fromEntries(Object.entries(SITE_ROUTES).map(([key, href]) => [key, localizedHref(href, locale, routes)]));
   return (
@@ -86,15 +83,6 @@ export default async function RootLayout({ children }) {
       <head>
         <link rel="preload" href="/assets/site-shell.css?v=20261216-mobile-footer" as="style" />
         <link rel="preload" href="/assets/site-icons.css?v=20260608-blog-stability-2" as="style" />
-        {isHomepage && (
-          <>
-            <link rel="modulepreload" href={homeRobotAssets.moduleSrc} crossOrigin="anonymous" />
-            <link rel="preload" href={homeRobotAssets.model} as="fetch" crossOrigin="anonymous" />
-            <link rel="preload" href={homeRobotAssets.hdr} as="fetch" crossOrigin="anonymous" />
-            <link rel="preload" href={homeRobotAssets.draco + "draco_wasm_wrapper.js"} as="fetch" crossOrigin="anonymous" />
-            <link rel="preload" href={homeRobotAssets.draco + "draco_decoder.wasm"} as="fetch" crossOrigin="anonymous" />
-          </>
-        )}
         <link
           rel="preload"
           href="/assets/fonts/inter-latin.woff2"

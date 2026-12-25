@@ -6,6 +6,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { unstable_cache } from "next/cache";
 import { sanityFetch } from "@/lib/sanity/fetch.mjs";
+import { compactSeoText } from "@/lib/seo-length.mjs";
 import { PAGE_ROUTES, LOCALES, localizedHref, translateText as translateDictionaryText } from "./shared";
 
 export const getLocale = cache(() => {
@@ -15,9 +16,9 @@ export const getLocale = cache(() => {
 
 export const getTranslationIndex = cache(unstable_cache(async () => {
   return await sanityFetch({
-    query: '*[_type=="postTranslation" && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current)]{locale,"path":"/blog/"+source->slug.current}'
+    query: '*[_type=="postTranslation" && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current)]{locale,"path":"/blog/"+source->slug.current,_updatedAt}'
   }) || [];
-}, ["published-post-translation-routes"], { revalidate: 60, tags: ["post-translations"] }));
+}, ["published-post-translation-routes-v2"], { revalidate: 60, tags: ["post-translations"] }));
 
 export const getLocaleRoutes = cache(async (locale) => {
   if (locale === "en") return PAGE_ROUTES;
@@ -38,26 +39,29 @@ export async function localizeMetadata(metadata, path = headers().get("x-site-pa
   const locale = getLocale();
   const routes = await getLocaleRoutes(locale);
   const canonical = "https://www.coolyne.com" + localizedHref(path, locale, routes);
-  const title = typeof metadata.title === "object"
-    ? Object.fromEntries(Object.entries(metadata.title).map(([key, value]) => [key, translateText(value, locale)]))
-    : translateText(metadata.title, locale);
+  const title = typeof metadata.title === "object" && metadata.title !== null
+    ? Object.fromEntries(Object.entries(metadata.title).map(([key, value]) => [
+        key, key === "template" ? value : compactSeoText(translateText(value, locale), key === "absolute" ? 75 : 65, { title: true })
+      ]))
+    : compactSeoText(translateText(metadata.title, locale), 65, { title: true });
+  const description = compactSeoText(translateText(metadata.description, locale), 175);
   return {
     ...metadata,
     title,
-    description: translateText(metadata.description, locale),
+    description,
     alternates: { canonical, languages: await languageAlternates(path) },
     openGraph: {
       ...metadata.openGraph,
-      title: translateText(metadata.openGraph?.title, locale),
-      description: translateText(metadata.openGraph?.description, locale),
+      title: compactSeoText(translateText(metadata.openGraph?.title, locale), 75, { title: true }),
+      description: compactSeoText(translateText(metadata.openGraph?.description, locale), 175),
       url: canonical,
       images: metadata.openGraph?.images?.map(image => typeof image === "string" ? image : { ...image, alt: translateText(image.alt, locale) }),
       locale: { en: "en_US", fr: "fr_FR", de: "de_DE", es: "es_ES" }[locale]
     },
     twitter: metadata.twitter ? {
       ...metadata.twitter,
-      title: translateText(metadata.twitter.title, locale),
-      description: translateText(metadata.twitter.description, locale)
+      title: compactSeoText(translateText(metadata.twitter.title, locale), 75, { title: true }),
+      description: compactSeoText(translateText(metadata.twitter.description, locale), 175)
     } : undefined
   };
 }

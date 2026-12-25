@@ -149,6 +149,8 @@ html:not([lang="en"]) .home-studio-copy .hsa-ui-hero-title {
 .studio-drag::before { content: ""; width: 1px; height: 16px; background: #ffffff38; margin-right: 10px; }
 .studio-robot button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ffffff40; }
 .studio-robot button:hover { background: #ffffff20; }
+.studio-robot .studio-load { width: auto; min-height: 40px; height: auto; padding: 8px 14px; border-radius: 8px; color: #ebf3ff; }
+.studio-robot .studio-load:disabled { opacity: .65; cursor: wait; }
 body[data-page-key="home"] .hsa-cookie-banner {
   right: 50%;
   transform: translateX(50%);

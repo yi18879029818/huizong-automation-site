@@ -18,7 +18,7 @@ const BLOG_INDEX_DESCRIPTION =
 const BLOG_INDEX_OG_TITLE = resolveSeoTitle("Warehouse Automation Blog");
 
 const pageMetadata = {
-  title: buildTitleMetadata("Blog"),
+  title: buildTitleMetadata("Warehouse Automation Blog"),
   description: BLOG_INDEX_DESCRIPTION,
   alternates: {
     canonical: "/blog"

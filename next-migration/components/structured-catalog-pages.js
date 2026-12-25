@@ -6,6 +6,7 @@ import { PublicPageChrome } from "@/components/public-shell";
 import CountUpValue from "@/components/CountUpValue";
 import WarehouseFlowSimulation from "@/components/WarehouseFlowSimulation";
 import ForkliftHero from "@/components/products/ForkliftHero";
+import { forkliftFaqItems } from "@/lib/forklift-faq.mjs";
 import ProductHighlights from "@/components/products/ProductHighlights";
 import ApplicationCards from "@/components/products/ApplicationCards";
 import WorkflowAnimation from "@/components/products/WorkflowAnimation";
@@ -1999,19 +2000,6 @@ function AgvForkliftBody({ page }) {
     ["ASRS Case Studies", "Explore storage and retrieval automation project references.", "/case-studies/asrs"],
     ["Automated Warehouse Upgrade", "Review a project page focused on throughput, space and safety requirements.", "/case-studies/projects/automated-warehouse-upgrade"],
   ];
-  const faqItems = [
-    ["What is an Autonomous Forklift AGV?", "An Autonomous Forklift AGV transports pallets and supports storage or retrieval tasks with defined navigation, safety and control-system interfaces."],
-    ["How much weight can an autonomous forklift handle?", "This product page uses a reference payload of up to 2500kg. Final payload capability must be confirmed against the pallet, load distribution, fork configuration and operating conditions."],
-    ["Can forklift AGVs work with ASRS?", "They can be evaluated for ASRS handoffs when the rack interface, pallet format, task signals and safety boundaries are defined as part of the warehouse project."],
-    ["What warehouse information is required before quotation?", "Share the warehouse layout, pallet and load information, rack details, aisle widths, travel routes, operating hours, throughput expectations and systems that need to exchange tasks or status."],
-    ["How does an autonomous forklift navigate?", "Navigation can be evaluated around Laser SLAM and other optional methods such as QR or vision-based guidance. The final method depends on the site environment, traffic rules and integration plan."],
-  ];
-  const faqSchema = faqItems.map(([question, answer]) => ({
-    "@type": "Question",
-    name: question,
-    acceptedAnswer: { "@type": "Answer", text: answer },
-  }));
-
   return (
     <Localized><main className="agv-forklift-product-page">
       <ForkliftHero page={page} />
@@ -2100,7 +2088,7 @@ function AgvForkliftBody({ page }) {
             <h2 className="forklift-section-title forklift-section-title--compact forklift-section-title--single-line mt-4 text-4xl font-black tracking-tight md:text-6xl">Frequently Asked Questions</h2>
           </div>
           <div className="divide-y divide-white/15 border-y border-white/15">
-            {faqItems.map(([question, answer]) => (
+            {forkliftFaqItems.map(([question, answer]) => (
               <details className="group py-6" key={question}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-8 text-lg font-black tracking-tight marker:hidden md:text-xl">
                   <span>{question}</span>
@@ -2110,7 +2098,6 @@ function AgvForkliftBody({ page }) {
               </details>
             ))}
           </div>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqSchema }) }} />
         </div>
       </section>
 
@@ -4697,9 +4684,9 @@ function MachineTendingAutomationBody({ page }) {
       <section className="relative kinetic-gradient lg:min-h-[820px] xl:min-h-[860px]">
         <div className="absolute inset-0">
           <img
-            alt="Machine tending automation background"
+            alt=""
             className="h-full w-full object-cover opacity-20 mix-blend-overlay"
-            src="/assets/images/warehouse-network-1.webp"
+            src="/assets/images/machine-tending-cnc-background.webp"
           />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,25,61,0.97)_0%,rgba(3,37,88,0.92)_44%,rgba(3,37,88,0.56)_100%)]" />
@@ -6731,6 +6718,7 @@ function CaseCategoryBody({ page }) {
                 {" "}
                 <img
                   className="w-full h-full object-cover transition-all duration-700 scale-105 group-hover:scale-100"
+                  alt={projects[0]?.title || page.data.title}
                   src={visuals.images[0]}
                 />{" "}
                 <div className="absolute top-6 left-6">
@@ -6786,6 +6774,7 @@ function CaseCategoryBody({ page }) {
                 {" "}
                 <img
                   className="w-full h-full object-cover transition-all duration-700 scale-105 group-hover:scale-100"
+                  alt={projects[1]?.title || page.data.title}
                   src={visuals.images[1]}
                 />{" "}
                 <div className="absolute top-6 left-6">
@@ -6880,7 +6869,8 @@ function CaseCategoryBody({ page }) {
               {" "}
               <img
                 className="w-full h-full object-cover transition-all duration-700 scale-105 group-hover:scale-100"
-                src={visuals.images[2]}
+                alt={projects[2]?.title || page.data.title}
+                  src={visuals.images[2]}
               />{" "}
               <div className="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors" />{" "}
             </div>{" "}

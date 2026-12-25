@@ -1,5 +1,6 @@
 import { getLocale, getLocaleRoutes, localizeSchema } from "@/lib/i18n/server";
 import { COMPANY, SITE_URL } from "@/lib/site-config";
+import { forkliftFaqItems } from "@/lib/forklift-faq.mjs";
 
 const SCHEMA_CONTEXT = "https://schema.org";
 const GLOBAL_MARKET = "https://schema.org/Worldwide";
@@ -440,14 +441,17 @@ function breadcrumbSchema(page, url) {
 }
 
 function faqSchema(page, url) {
-  if (!page.data.faqs?.length) {
-    return null;
-  }
+  const faqs = page.currentHref === "/products/agv-forklift"
+    ? forkliftFaqItems.map(([question, answer]) => ({ question, answer }))
+    : page.data.faqs;
+  if (!faqs?.length) return null;
 
   return {
     "@type": "FAQPage",
     "@id": idsFor(url).faq,
-    mainEntity: page.data.faqs.map((faq) => ({
+    url,
+    inLanguage: "en",
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -496,7 +500,7 @@ function entitySchemas(page, url) {
 }
 
 export async function StructuredData({ page }) {
-  const url = absoluteUrl(page.currentHref);
+  const url = page.currentHref === "/" ? SITE_URL + "/" : absoluteUrl(page.currentHref);
   const graph = cleanNode([
     baseOrganization(),
     websiteSchema(),

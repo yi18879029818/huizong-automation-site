@@ -12,12 +12,21 @@ import { sanityFetch } from "./fetch.mjs";
 
 const translatedListQuery = `*[_type=="postTranslation" && locale==$locale && status=="published" && !(_id in path("drafts.**"))] | order(source->publishedAt desc) {
   _id, title, excerpt, "slug":source->slug.current, "publishedAt":source->publishedAt,
-  _updatedAt, "heroImage":source->heroImage${imageProjection}, seo${seoProjection}, locale
+  _updatedAt, "heroImage":source->heroImage{_type, asset, alt, crop, hotspot}, locale
 }`;
 
-export async function getPostList(locale = getLocale()) {
-  if (locale !== "en") return (await sanityFetch({ query: translatedListQuery, params: { locale } })) || [];
+export async function getPostList(locale = getLocale(), slugs = null) {
+  if (locale !== "en") {
+    const query = slugs ? translatedListQuery.replace('locale==$locale', 'locale==$locale && source->slug.current in $slugs') : translatedListQuery;
+    return (await sanityFetch({ query, params: slugs ? { locale, slugs } : { locale } })) || [];
+  }
   return (await sanityFetch({ query: postListQuery })) || [];
+}
+
+export async function getSitemapContent() {
+  return (await sanityFetch({
+    query: '{ "posts": *[_type == "post" && defined(slug.current)]{"slug":slug.current, publishedAt, _updatedAt}, "caseStudies": *[_type == "caseStudy" && defined(slug.current)]{"slug":slug.current, publishedAt, _updatedAt} }'
+  })) || { posts: [], caseStudies: [] };
 }
 
 export async function getPostBySlug(slug, { includeSourceAnchors = false } = {}) {

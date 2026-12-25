@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { BLOG_REDIRECTS } from "@/lib/blog-redirects.mjs";
 import { getAgentResponsePolicy } from "@/lib/agent-view";
 import { SITE_HOST, SITE_URL } from "@/lib/site-config";
+import { notFoundHtml } from "@/lib/not-found-copy.mjs";
 
 const SECURITY_HEADERS = {
   "Cross-Origin-Opener-Policy": "same-origin",
@@ -191,7 +192,14 @@ export async function middleware(request) {
   let response;
   if (locale !== "en") {
     if (!PAGE_ROUTES.includes(path) && !/^\/blog\/[^/]+$/.test(path)) {
-      return applySecurityHeaders(new NextResponse("Page not found", { status: 404 }), pathname);
+      return applySecurityHeaders(new NextResponse(notFoundHtml(locale), {
+        status: 404,
+        headers: {
+          "Content-Type": "text/html; charset=UTF-8",
+          "Content-Language": locale,
+          "X-Robots-Tag": "noindex, follow"
+        }
+      }), pathname);
     }
     const destination = request.nextUrl.clone();
     destination.pathname = path;

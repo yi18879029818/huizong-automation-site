@@ -132,8 +132,7 @@ export const postListQuery = `*[_type == "post" && defined(slug.current)] | orde
   excerpt,
   publishedAt,
   _updatedAt,
-  heroImage${imageProjection},
-  seo${seoProjection}
+  heroImage{_type, asset, alt, crop, hotspot}
 }`;
 
 export const postQuery = `*[_type == "post" && slug.current == $slug][0] {

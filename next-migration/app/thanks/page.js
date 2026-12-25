@@ -3,8 +3,9 @@ import { localizeMetadata } from "@/lib/i18n/server";
 
 import { Localized } from "@/components/localized";
 const pageMetadata = {
-  title: "Thank You | coolyne",
-  description: "Your request has been submitted successfully."
+  title: "Thank you",
+  description: "Your request has been submitted successfully.",
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } }
 };
 
 export default function ThanksPage() {

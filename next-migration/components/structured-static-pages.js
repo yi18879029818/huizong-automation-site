@@ -739,7 +739,7 @@ async function HomeBody({ page }) {
   let popularPosts = HOME_POPULAR_POSTS;
   const locale = getLocale();
   if (locale !== "en") {
-    const translations = await getPostList();
+    const translations = await getPostList(locale, localeManifest.posts.map(href => href.replace("/blog/", "")));
     popularPosts = localeManifest.posts.map(href => {
       const post = translations.find(item => "/blog/" + item.slug === href);
       if (!post) return null;

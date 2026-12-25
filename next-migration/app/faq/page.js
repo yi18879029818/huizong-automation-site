@@ -1,5 +1,5 @@
 import PageLocaleBoundary from "@/components/page-locale-boundary";
-import { localizeMetadata } from "@/lib/i18n/server";
+import { getLocale, getLocaleRoutes, localizeMetadata, localizeSchema } from "@/lib/i18n/server";
 
 import { Localized } from "@/components/localized";
 import Link from "next/link";
@@ -161,7 +161,7 @@ const FAQ_JSON_LD = {
 };
 
 const pageMetadata = {
-  title: FAQ_PAGE_TITLE,
+  title: "Warehouse Automation and AGV FAQ",
   description:
     "Answers to common buyer questions about AGV selection, ASRS integration, pallet handling, project delivery, customization, and after-sales support.",
   alternates: {
@@ -169,13 +169,15 @@ const pageMetadata = {
   }
 };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const locale = getLocale();
+  const schema = localizeSchema({ ...FAQ_JSON_LD, inLanguage: "en" }, locale, await getLocaleRoutes(locale));
   return (
     <PageLocaleBoundary><Localized><CmsPageShell currentSection="faq">
       <main className="shell-main">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         <section className="hero-panel is-detail faq-hero-panel">
           <div className="faq-hero-layout">

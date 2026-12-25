@@ -9,7 +9,6 @@ import {
   StructuredCatalogOverviewPage
 } from "@/components/structured-catalog-pages";
 import { StructuredStaticPage } from "@/components/structured-static-pages";
-import { StructuredData } from "@/components/structured-data";
 import { StructuredDetailPage, StructuredOverviewPage } from "@/components/structured-site";
 import { buildTitleMetadata, resolveSeoTitle } from "@/lib/seo";
 import { getAllStructuredRoutes, getStructuredPage } from "@/lib/structured-content";
@@ -140,7 +139,6 @@ export default async function StructuredPage({ params }) {
   if (structuredPage) {
     return (
       <PageLocaleBoundary><Localized><>
-        <StructuredData page={structuredPage} />
         {shouldRenderPureStructuredPage(structuredPage) ? (
           renderPureStructuredPage(structuredPage)
         ) : (

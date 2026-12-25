@@ -46,6 +46,7 @@ const finalExposure = 1.31;
 export default function HeroRobot({ poster, alt, name }) {
   const viewerRef = useRef(null);
   const cameraRef = useRef(null);
+  const [requested, setRequested] = useState(false);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [step, setStep] = useState(0);
@@ -53,9 +54,37 @@ export default function HeroRobot({ poster, alt, name }) {
   const labels = controls[locale] || controls.en;
   const tour = tourText[locale] || tourText.en;
   const action = labels[playing ? 0 : 1];
+  const loadLabels = {
+    en: ["Explore 3D model", "Loading 3D model…"],
+    fr: ["Explorer le modèle 3D", "Chargement du modèle 3D…"],
+    de: ["3D-Modell erkunden", "3D-Modell wird geladen…"],
+    es: ["Explorar modelo 3D", "Cargando modelo 3D…"]
+  }[locale] || ["Explore 3D model", "Loading 3D model…"];
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1101px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    if (!desktop.matches || navigator.connection?.saveData) return;
+    let timeout;
+    let idle;
+    function schedule() {
+      if (window.requestIdleCallback) {
+        idle = window.requestIdleCallback(() => setRequested(true), { timeout: 2000 });
+      } else {
+        timeout = window.setTimeout(() => setRequested(true), 400);
+      }
+    }
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      window.clearTimeout(timeout);
+    };
+  }, []);
 
   useEffect(() => {
     const viewer = viewerRef.current;
+    if (!requested || !viewer) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame;
     let started = false;
@@ -168,6 +197,7 @@ export default function HeroRobot({ poster, alt, name }) {
       setReady(false);
       started = false;
       layout();
+      setRequested(false);
     }
 
     function onPreferenceChange() {
@@ -197,7 +227,7 @@ export default function HeroRobot({ poster, alt, name }) {
       script.src = homeRobotAssets.moduleSrc;
       script.dataset.modelViewerScript = "true";
       script.onload = () => { script.dataset.loaded = "true"; };
-      script.onerror = () => script.remove();
+      script.onerror = () => { script.remove(); fallback(); };
       document.head.appendChild(script);
     }
 
@@ -213,7 +243,7 @@ export default function HeroRobot({ poster, alt, name }) {
       viewer.removeEventListener("keydown", stop);
       motion.removeEventListener("change", onPreferenceChange);
     };
-  }, []);
+  }, [requested]);
 
   return (
     <Localized>
@@ -221,7 +251,7 @@ export default function HeroRobot({ poster, alt, name }) {
         <div className="studio-stage">
           <div className="studio-orbit" aria-hidden="true" />
           <img className="studio-poster" alt={ready ? "" : alt} src={poster} fetchPriority="high" />
-          <model-viewer
+          {requested && <model-viewer
             ref={viewerRef}
             alt="Interactive composite mobile robot 3D model"
             camera-controls=""
@@ -238,10 +268,11 @@ export default function HeroRobot({ poster, alt, name }) {
             shadow-intensity="1.2"
             shadow-softness="0.82"
             src={homeRobotAssets.model}
-          />
+          />}
         </div>
         <figcaption>
           <a className="studio-product" href="/products/composite-mobile-robot">{name} ↗</a>
+          {!ready && <button className="studio-load" type="button" disabled={requested} onClick={() => setRequested(true)}>{loadLabels[requested ? 1 : 0]}</button>}
           {ready && <>
             <span className="studio-drag">
               <svg width="24" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
