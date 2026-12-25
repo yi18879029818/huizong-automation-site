@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 2026-12-25 — AGV Payload 四语博文配图更新
+
+- 三张用户提供的 JPG 原图按 SHA 校验归档至 content/blog/assets，提交 b288462 已合入 main。1600×900 仓库叉车 AGV 图 agv-payload-warehouse-forklift-cover.jpg 用作四语详情、列表和分享封面。
+- agv-payload-rack-transport.jpg 插入移动货架搬运段落之后，agv-payload-center-of-gravity.jpg 插入载荷重心与稳定性段落之后。四语 Sanity 正文各新增两张 imageWithAlt 图块，均有本地化替代文本和图注。原 56 个正文块、标题、摘要、发布日期、表格和链接完整保留。同步更新三种译文的 sourceRevision 并验证四份文档回读。
+- 生产站四语详情、列表、站点地图均返回 200；缓存刷新后均显示新封面及两张正文图，分享图片、canonical、hreflang、两张表格和 7 个正文链接校验通过。每种语言仍为 90 篇文章。Edge 英文桌面 1440px 和四语手机 390px 均成功解码三张图，页面无横向溢出。后续重导正文须保留三张新图片引用。
+
 ## 2026-12-25 — AGV Payload 四语新博文已发布
 
 - 英文 Word 原稿已转为 content/blog/agv-payload.md，提交 421d698 已合入远程 main。随后通过 scripts/publish-localized-articles.mjs 将英文源文和法、德、西三种译文成组发布至 Sanity production，复核翻译源版本及发布回读。
