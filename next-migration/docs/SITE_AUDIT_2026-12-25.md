@@ -41,3 +41,17 @@
 总分 60/80，折算约 75/100。Google Search Console 实际索引覆盖率、CrUX 真实用户 INP/LCP/CLS、有效表单邮件投递和完整 492 页逐页验收本轮未实测。不将本地观察数据视为真实用户分布。
 
 本次为检查任务，发现问题已记录；尚未修改或部署网站。
+
+
+## 2026-12-28 — 官网健康修复与 Worker 资源诊断（进行中）
+
+- 12 月 25 日已依次将修复提交 e564c67、e7c00b6、3a2abcf、6e561f3 合入 main 并发布。最后确认正式 Worker 889a9eb1-b4d3-49c0-acaf-766da8129749 承载 100% 流量。31 项测试和 OpenNext 构建通过。
+- 四语机床上下料页的失效图片替换为真实 CNC 上下料现场照片，浏览器成功解码。移动端首页延至点击再加载 22.87 MB 机械臂模型，保留桌面自动加载和展示。英文移动端观测初始传输由 24.77 MB 降到约 1.05 MB（约 95.8%），西语约 1.14 MB。移动 LCP 抽样在 3.9–7.7s 波动，仍受网络和服务器响应影响；未取得真实用户 Core Web Vitals。
+- 修正 sitemap 的虚假 lastmod（492 个唯一 URL，366 个采用实际 CMS 日期，其余 126 个省略），去除重复 JSON-LD、本地化 FAQ 和首页 schema、四语成功页 noindex、404 导航和语言、图片 alt 与过长 SEO 元数据。四语 AGV 博文配图、列表（每语 90 篇）、两张表格及七个链接复查通过。GPTBot 与显式 Markdown 访问返回 200，法语站内导航正常。
+- 稳定性优化包括公共 HTML 与 sitemap 边缘缓存、缓存保留及后台刷新、非功能查询参数归一、Sanity 小型查询缓存及按需读取、单语字典惰性解析、带租约和超时的每 isolate 渲染控制。18 次三并发绕过缓存的同组详情请求由 7 次 1102 降至 0 次；最近一轮 176 页冷请求仍有 4 次异常（3 次 503、1 次 200 语言属性异常）。12 月 28 日先后复测四页，均返回 200，语言、canonical、hreflang、SEO 和结构化数据均通过。两次本机连接重置后再次复测通过，176 页累计逐页验收通过，首次冷请求仍有瞬时异常。
+- 12 月 28 日 02:07 UTC 前 24 小时，Cloudflare 共 6,075 次调用，152 次 exceededResources（2.50%）；前一小时内 125 次资源超限集中在 01:09–01:13 UTC。约三天窗口资源超限 499/22,551（2.21%）。错误调用 CPU P50 为 10,000 微秒，内存 P99 约 72.5 MiB，提示 CPU 预算可能为主要瓶颈，须用详细日志确认 exceededCpu/exceededMemory 和触发路径。调用计数包含后台任务，不能直接当作用户 503 比例。
+- 用户已授权临时开启 25% Worker 调用日志。配置提交 64605fa 已推送 main。Wrangler 重新部署连接失败后，通过 Cloudflare Worker script-settings API PATCH 成功启用日志并回读确认 25% 持久化采样。已部署的应用代码不需重新上传。现有令牌查询 Observability API 返回 HTTP 403（10104/no_access_to_workers_observability），需补充 Workers Observability Read 权限以采集错误。控制台浏览器连接超时。尚未确认账户套餐 CPU 限额，不应擅自变更收费套餐。详见 docs/SITE_AUDIT_2026-12-25.md。
+
+诊断依据：Cloudflare Workers [资源限制](https://developers.cloudflare.com/workers/platform/limits/) 和 [指标与分析](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)。低采样日志配置与查询方式见 [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) 和 [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/)。
+
+后续验收：获得日志读取权限后查询故障结果及路径，确认账户 Workers CPU 预算并复测突发访问。服务器稳定性问题仍未关闭。
