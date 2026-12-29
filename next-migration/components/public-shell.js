@@ -142,7 +142,7 @@ function Header({ currentSection }) {
           </span>
           <span className="hsa-brand-copy">
             <strong>coolyne</strong>
-            <em>Warehouse Automation and AGV Systems</em>
+            {currentSection === "home" ? null : <em>Warehouse Automation and AGV Systems</em>}
           </span>
         </NavLink>
         <DesktopNavigation currentSection={currentSection} />

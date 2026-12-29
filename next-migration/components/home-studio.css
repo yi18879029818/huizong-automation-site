@@ -389,8 +389,6 @@ body[data-page-key="home"] .hsa-cookie-banner__btn { letter-spacing: normal; bor
   body[data-page-key="home"] .language-switcher { margin-left: 0; }
 }
 @media (min-width: 1101px) {
-  body[data-page-key="home"] .hsa-brand { min-width: 205px; }
-  body[data-page-key="home"] .hsa-brand-copy em { max-width: 145px; }
   html:not([lang="en"]) body[data-page-key="home"] .hsa-top-nav { gap: 2px; }
   html:not([lang="en"]) body[data-page-key="home"] :is(.hsa-top-link,.hsa-top-group > summary) {
     font-size: 13px;
@@ -401,7 +399,6 @@ body[data-page-key="home"] .hsa-cookie-banner__btn { letter-spacing: normal; bor
 }
 @media (max-width: 380px) {
   body[data-page-key="home"] .hsa-header-inner { gap: 6px; }
-  body[data-page-key="home"] .hsa-brand-copy em { display: none; }
   body[data-page-key="home"] .hsa-mobile-toggle { padding-inline: 8px; }
 }
 .studio-runway[data-tour] .studio-stage model-viewer {
