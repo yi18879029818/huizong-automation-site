@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 2026-12-29 — AGV Path Planning 四语博文补充两张路径规划图
+
+- 两张用户提供的 JPG 按原字节归档至 `content/blog/assets/agv-path-planning-mapping-localization.jpg` 和 `content/blog/assets/agv-path-planning-multi-vehicle-routes.jpg`，SHA-256 校对通过，提交 bc6e0ea 已先合入 main。Sanity 上传经 SHA-1 验证，原图分别为 588×442、2922×2247。
+- 四语正文在栅格地图和代价地图段落后插入“扫描、建图、定位、规划”示意图，在交叉路口交通资源协调段落后插入多车路线图。两张图片各有英、法、德、西本地化 alt 与图注。原先 44 个正文块完整保留，更新后各 46 个块。封面及分享图、标题、摘要、SEO、发布日期、四个正文链接和四项列表保持原值。四文档修订号保护的原子事务和 sourceRevision 同步、最终精确回读通过。
+- 四语详情均返回 200 并核对正文两张图、位置、alt、图注、44 个原文字块、四个链接及 reciprocal hreflang、canonical。英文首次普通 URL 返回旧缓存，显式刷新请求验证后再次复测普通 URL 成功；英、法、德、西四语普通 URL 均已验证图片。两张实际渲染 CDN URL 返回 200 并成功解码（588×442、1200×923）。四语列表各 91 篇，sitemap 496 个 URL 均含对应文章。CMS-only 更新，未重新部署 Worker。
+
 ## 2026-12-28 — AGV Path Planning 四语博文发布
 
 - Word 原稿 `AGV_Path_Planning_Coolyne (1).docx` 转为 `content/blog/agv-path-planning.md`，提交 11261e1 先合入 main。通过 Sanity production 将英文正文与法语、德语、西班牙语三种译文成组创建；原有 45 个非空 Word 段落（1 个标题、44 个正文块）、4 项列表、4 个站内链接、1,100 mm 和 1,625 mm 的数据完整保留。三语译文、摘要、SEO、图片文字均已本地化，并更新来源修订号。译文未经独立母语编辑审校。
