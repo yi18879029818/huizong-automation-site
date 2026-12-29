@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-29 — 全站导航 Logo 缩小
+
+- 按用户反馈将完整透明底 Logo 的桌面宽度从 108px 缩至 88px、手机从 88px 缩至 72px，仅修改 `app/globals.css` 的统一页头尺寸。代码提交 e52309a 先合入 main，OpenNext 构建通过，Worker 0fff963b-5230-427c-8c0b-3a697088078d 承载 100% 流量。
+- 本地 1440px/390px 视觉预览及正式站浏览器实测确认图片加载成功、宽度分别为 88px/72px。英、法、德、西语首页、博客或产品页共 6 个页面的实时与普通 URL 均引用新 CSS；普通 URL 旧缓存已自动刷新。
+
 ## 2026-12-29 — 全站导航统一透明底完整 Logo
 
 - 按用户补充的最终参考图，将三套导航页头 `public-shell`、`cms-page-shell`、`structured-site` 统一改为现有透明底完整 Logo 图 `coolyne-logo-transparent.png`，移除重复叠加的 `coolyne` 文字和小字，调整桌面及手机尺寸。正式代码提交 28e2d07 先合入 main，OpenNext 构建通过，Worker e4cf1c8e-b8ad-4cc6-a871-32564a2abea8 承载 100% 流量。

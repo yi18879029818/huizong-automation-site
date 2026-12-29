@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-29 — 全站导航 Logo 缩小
+
+- `app/globals.css` 中完整 Logo 桌面宽度改为最多 88px、手机 72px，代码 e52309a 已合入 main；正式 Worker 0fff963b-5230-427c-8c0b-3a697088078d 承载 100% 流量。
+- OpenNext 构建通过；本地预览及正式站浏览器实测图片加载成功，桌面/手机尺寸为 88px/72px。四语共 6 个页面样本的实时及普通 URL 均引用新 CSS，旧缓存已刷新。当前无该项遗留问题。
+
 ## 2026-12-29 — 全站导航统一透明底完整 Logo
 
 - 最终版本：提交 28e2d07 已合入 main；`components/public-shell.js`、`components/cms-page-shell.jsx`、`components/structured-site.js` 的页头均使用透明底完整 Logo 图，`app/globals.css` 设置桌面及手机尺寸。Worker e4cf1c8e-b8ad-4cc6-a871-32564a2abea8 承载 100% 流量。
