@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-29 — 博客列表卡片去除小字
+
+- 代码提交 eb3a6af 已合入 main；`app/blog/page.js` 移除列表卡片的分类、日期和“Read article”，`app/structured-content.css` 清理相关样式，`scripts/check-multilingual.mjs` 改用标题链接检查。Worker 8d23e4d7-c297-403f-8852-bb2a3aeee2c8 承载 100% 流量。
+- OpenNext 构建通过。英、法、德、西四语正式博客列表各 91 张卡片，实时及普通 URL 均返回 200，小字元素为 0，标题和图片链接各 91 个；多语博客列表回归检查通过。当前无该项遗留问题。
+
 ## 2026-12-29 — 首页页头恢复 coolyne 字样
 
 - 当前正式版 Worker 6d557f68-814c-403f-bdc9-d3501d667610 承载 100% 流量。代码提交 77f6cd0 已合入 main，首页页头显示图标与 `coolyne` 文字，不显示小字。
