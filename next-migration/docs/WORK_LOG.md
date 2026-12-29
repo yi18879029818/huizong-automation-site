@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-29 — 首页页头 Logo 去除副标题
+
+- 首页页头仅显示现有图标和 `coolyne` 字样，移除“Warehouse Automation and AGV Systems”小字及首页专用的相关样式。代码提交 621329b 已先推送 main，OpenNext 构建通过，Worker db634e68-e0ea-4687-8348-8bf6b7cc8212 已承载 100% 流量。
+- 英、法、德、西四语首页均返回 200，页头小字已消失。英文首页曾短暂返回旧缓存，刷新后普通 URL 再次验证通过。390px 与 1440px 浏览器实测图标成功加载，页头仅显示图标和 `coolyne`。其它页面页头未调整。
+
 ## 2026-12-29 — AGV Path Planning 四语博文补充两张路径规划图
 
 - 两张用户提供的 JPG 按原字节归档至 `content/blog/assets/agv-path-planning-mapping-localization.jpg` 和 `content/blog/assets/agv-path-planning-multi-vehicle-routes.jpg`，SHA-256 校对通过，提交 bc6e0ea 已先合入 main。Sanity 上传经 SHA-1 验证，原图分别为 588×442、2922×2247。
