@@ -36,18 +36,6 @@ const pageMetadata = {
   }
 };
 
-function formatPublishedDate(value) {
-  if (!value) {
-    return "Publishing schedule pending";
-  }
-
-  return new Intl.DateTimeFormat(getLocale(), {
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  }).format(new Date(value));
-}
-
 function getPostImage(post, width, height) {
   return urlFor(post?.heroImage)?.width(width).height(height).url() || null;
 }
@@ -90,11 +78,9 @@ export default async function BlogIndexPage() {
   ]);
   const posts = mergeBlogPosts([...sourcePosts, ...translatedPosts])
     .filter((post) => !Object.hasOwn(BLOG_REDIRECTS, "/blog/" + post.slug));
-  const readInEnglish = translateText("Read in English", locale);
   const items = posts.length
     ? posts.map((post) => ({
         ...post,
-        category: post.category || "Insights",
         href: `${locale !== "en" && post.locale === locale ? "/" + locale : ""}/blog/${post.slug}`,
         englishFallback: locale !== "en" && post.locale !== locale,
         image: getBlogImageOverride(post) || getPostImage(post, 1400, 920)
@@ -159,21 +145,10 @@ export default async function BlogIndexPage() {
                   </div>
 
                   <div className="blog-flow-copy">
-                    <div className="blog-reference-meta">
-                      <span className="blog-category-chip">{post.category}</span>
-                      <span>{formatPublishedDate(post.publishedAt)}</span>
-                    </div>
                     <h2 lang={titleLang} translate={translateFallback}>
                       {hasLink ? <Link prefetch={false} href={post.href} hrefLang={articleLang}>{title}</Link> : title}
                     </h2>
                     {excerpt ? <p lang={excerptLang} translate={translateFallback}>{excerpt}</p> : null}
-                    {hasLink ? (
-                      <Link prefetch={false} className="blog-read-link" href={post.href} hrefLang={articleLang} translate={translateFallback}>
-                        {post.englishFallback ? readInEnglish : "Read article"}
-                      </Link>
-                    ) : (
-                      <span className="blog-read-link is-static">Read article</span>
-                    )}
                   </div>
                 </article>
               );

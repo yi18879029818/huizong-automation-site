@@ -11,7 +11,8 @@ async function getBlogCards(locale) {
   assert.equal(response.status, 200, locale + " blog index");
   const $ = load(await response.text());
   return $(".blog-flow-item").map((_, card) => {
-    const link = $(".blog-read-link", card);
+    assert.equal($(".blog-reference-meta, .blog-read-link", card).length, 0, locale + " blog card labels");
+    const link = $("h2 a", card);
     return {
       href: link.attr("href"),
       language: link.attr("hreflang"),
