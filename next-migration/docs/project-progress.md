@@ -1,5 +1,10 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-29 — 首页页头恢复 coolyne 字样
+
+- 按最新要求撤销首页仅图标改动，当前为图标加 `coolyne` 字样，无小字。代码 77f6cd0 先合入 main，OpenNext 构建通过，正式 Worker 6d557f68-814c-403f-bdc9-d3501d667610 承载 100% 流量。
+- 英、法、德、西四语首页绕过缓存及普通 URL 均返回 200，页头内容符合要求；英文普通 URL 的旧缓存已过期并自动刷新。
+
 ## 2026-12-29 — 首页页头 Logo 去除副标题
 
 - 首页页头仅显示现有图标和 `coolyne` 字样，移除“Warehouse Automation and AGV Systems”小字及首页专用的相关样式。代码提交 621329b 已先推送 main，OpenNext 构建通过，Worker db634e68-e0ea-4687-8348-8bf6b7cc8212 已承载 100% 流量。

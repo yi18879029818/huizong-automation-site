@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-29 — 首页页头恢复 coolyne 字样
+
+- 按最新要求撤销仅图标的首页页头改动（revert 提交 77f6cd0），恢复现有图标与 `coolyne` 文字组合；小字继续隐藏。提交先推送 main，再完成 OpenNext 构建并部署 Worker 6d557f68-814c-403f-bdc9-d3501d667610，目前承载 100% 流量。
+- 正式站英、法、德、西四语首页绕过缓存及普通 URL 均返回 200，核对页头图标、`coolyne` 字样存在，小字不存在。英文普通 URL 曾短暂命中旧缓存，过期后自动刷新并复测为 HIT。
+
 ## 2026-12-29 — 首页页头 Logo 去除副标题
 
 - 首页页头仅显示现有图标和 `coolyne` 字样，移除“Warehouse Automation and AGV Systems”小字及首页专用的相关样式。代码提交 621329b 已先推送 main，OpenNext 构建通过，Worker db634e68-e0ea-4687-8348-8bf6b7cc8212 已承载 100% 流量。
