@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-29 — 四语博文详情页单栏版式已上线
+
+- 代码 0db4902 已合入 main，正式 Worker 8c0c19ae-6246-4790-8670-cadfec210919 承载 100% 流量。变更在 `app/blog/[slug]/page.js`、同目录 CSS、`components/blog-share-button.jsx`、Sanity 相关文章查询及三语词典；所有博文详情共用该模板。
+- OpenNext 构建、31 项测试、本地四语及特殊媒体文章检查通过。正式四语 AGV Path Planning 普通及实时 URL、桌面/手机视觉、正文图片、推荐链接、分享复制、canonical 与互指链接均验证通过。旧产品/方案推荐卡片和清单下载入口已按参考版式移除；若业务需恢复，应放在不破坏单栏阅读结构的位置。
+
 ## 2026-12-29 — 全站导航 Logo 缩小
 
 - `app/globals.css` 中完整 Logo 桌面宽度改为最多 88px、手机 72px，代码 e52309a 已合入 main；正式 Worker 0fff963b-5230-427c-8c0b-3a697088078d 承载 100% 流量。

@@ -80,6 +80,7 @@ Completed or already in use:
 - Cloudflare Workers / OpenNext deployment path
 - structured routing and content-driven page assembly
 - homepage, about, contact, products, solutions, and case studies pages
+- four-language blog detail pages with a shared single-column reading template, in-article media, related posts, and a contact section
 - website-wide GTM integration
 - GA4 measurement ID integration
 - GSC verification file support
