@@ -8,19 +8,16 @@ function Header({ currentSection }) {
   return (
     <Localized><header className="hsa-header">
       <div className="hsa-header-inner">
-        <Link prefetch={false} className="hsa-brand" href="/">
+        <Link prefetch={false} className="hsa-brand hsa-brand--full" href="/">
           <span className="hsa-brand-mark">
             <img
               alt="coolyne logo"
               decoding="async"
               fetchPriority="high"
-              src="/assets/logo/coolyne-header-mark-home.webp"
-              width="156"
-              height="94"
+              src="/assets/logo/coolyne-logo-transparent.png"
+              width="635"
+              height="460"
             />
-          </span>
-          <span className="hsa-brand-copy">
-            <strong>coolyne</strong>
           </span>
         </Link>
         <nav aria-label="Main Navigation" className="hsa-top-nav">

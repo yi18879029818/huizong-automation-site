@@ -732,3 +732,21 @@ html:not([lang="en"]) .hsa-home-hero-copy .hsa-ui-hero-title {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+
+.hsa-brand--full .hsa-brand-mark {
+  width: clamp(96px, 8vw, 108px);
+  flex-basis: clamp(96px, 8vw, 108px);
+  aspect-ratio: 635 / 460;
+}
+
+.hsa-brand--full .hsa-brand-mark img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .hsa-brand--full .hsa-brand-mark {
+    width: 88px;
+    flex-basis: 88px;
+  }
+}
