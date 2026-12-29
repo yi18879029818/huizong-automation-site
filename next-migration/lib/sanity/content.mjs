@@ -58,7 +58,8 @@ export async function getRelatedPosts(slug) {
   if (locale !== "en") {
     return (await sanityFetch({
       query: `*[_type=="postTranslation" && locale==$locale && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current) && source->slug.current!=$slug] | order(source->publishedAt desc)[0...3] {
-        _id, title, "slug":source->slug.current, "publishedAt":source->publishedAt
+        _id, title, "slug":source->slug.current, "publishedAt":source->publishedAt,
+        "heroImage":source->heroImage${imageProjection}
       }`,
       params: { slug, locale }
     })) || [];

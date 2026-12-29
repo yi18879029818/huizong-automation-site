@@ -150,7 +150,8 @@ export const relatedPostListQuery = `*[_type == "post" && defined(slug.current) 
   _id,
   title,
   "slug": slug.current,
-  publishedAt
+  publishedAt,
+  heroImage${imageProjection}
 }`;
 
 export const caseStudyListQuery = `*[_type == "caseStudy" && defined(slug.current)] | order(orderRank asc, publishedAt desc, _createdAt desc) {

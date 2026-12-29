@@ -4945,5 +4945,8 @@
   "Warehouse Automation Integration: Connecting Equipment, Software, and Interfaces": "Lagerautomatisierung integrieren: Anlagen, Software und Schnittstellen verbinden",
   "Explore warehouse automation integration across equipment, software, and control systems, from interface planning and data mapping to phased implementation and testing.": "Erfahren Sie, wie Anlagen, Software und Steuerungen im Lager zusammenspielen, von der Schnittstellenplanung und Datenzuordnung bis zur schrittweisen Einführung und Prüfung.",
   "Wide-Input-Voltage Design for AGVs and AMRs: Battery Compatibility, Power Architecture, and Component Selection": "AGVs und AMRs mit großem Eingangsspannungsbereich auslegen",
-  "Learn how battery voltage varies in AGVs and AMRs, and how to select compatible motor drivers, DC/DC converters and onboard power equipment.": "Erfahren Sie, wie sich die Batteriespannung bei AGVs und AMRs verändert und wie Sie geeignete Motorregler, DC/DC-Wandler und Bordstromkomponenten auswählen."
+  "Learn how battery voltage varies in AGVs and AMRs, and how to select compatible motor drivers, DC/DC converters and onboard power equipment.": "Erfahren Sie, wie sich die Batteriespannung bei AGVs und AMRs verändert und wie Sie geeignete Motorregler, DC/DC-Wandler und Bordstromkomponenten auswählen.",
+  "Suggested": "Empfehlungen",
+  "Get in touch": "Kontaktieren Sie uns",
+  "Discuss your warehouse automation project with our team.": "Besprechen Sie Ihr Lagerautomatisierungsprojekt mit unserem Team."
 }

@@ -1,5 +1,5 @@
 import PageLocaleBoundary from "@/components/page-locale-boundary";
-import { getLocale, getLocaleRoutes, localizeSchema } from "@/lib/i18n/server";
+import { getLocale, getLocaleRoutes, localizeSchema, translateText } from "@/lib/i18n/server";
 import { localizeMetadata } from "@/lib/i18n/server";
 
 import { Localized } from "@/components/localized";
@@ -14,10 +14,12 @@ import { getBlogImageOverride } from "@/lib/blog-image-overrides.mjs";
 import { hasBlogProductSpecifications, insertBlogProductSpecificationBlocks } from "@/lib/blog-product-specifications.mjs";
 import { getLocalPostBySlug } from "@/lib/local-blog-posts.mjs";
 import { SanityPortableText } from "@/components/sanity-portable-text";
+import { BlogShareButton } from "@/components/blog-share-button";
 import { COMPANY, SITE_URL } from "@/lib/site-config";
 import { buildTitleMetadata, resolveSeoTitle } from "@/lib/seo";
 import { getPostBySlug, getRelatedPosts } from "@/lib/sanity/content.mjs";
 import { urlFor } from "@/lib/sanity/image.mjs";
+import "./blog-detail.css";
 
 export const dynamic = "force-dynamic";
 
@@ -87,36 +89,6 @@ function formatPublishedDate(value) {
     day: "numeric"
   }).format(new Date(value));
 }
-
-const BLOG_PRODUCT_LIBRARY = {
-  forkliftAgv: { href: "/products/agv-forklift", label: "Forklift AGV" },
-  groundHandling: {
-    href: "/products/ground-handling-forklift-agv",
-    label: "Ground Handling Forklift AGV",
-  },
-  liftingAgv: { href: "/products/lifting-agv", label: "Lifting AGV" },
-  storageAgv: { href: "/products/storage-agv", label: "Storage AGV" },
-  agvRoller: { href: "/products/agv-roller", label: "AGV Roller" },
-  compositeRobot: {
-    href: "/products/composite-mobile-robot",
-    label: "Composite Mobile Robot",
-  },
-};
-
-const BLOG_SOLUTION_LIBRARY = {
-  asrs: { href: "/solutions/asrs", label: "ASRS" },
-  materialHandling: { href: "/solutions/material-handling", label: "Material Handling" },
-  picking: { href: "/solutions/picking", label: "Picking" },
-  goodsToPerson: {
-    href: "/solutions/goods-to-person-picking-system",
-    label: "Goods-to-Person",
-  },
-  machineTending: {
-    href: "/solutions/machine-tending-automation",
-    label: "Machine Tending Automation",
-  },
-  software: { href: "/solutions/software", label: "Warehouse Software" },
-};
 
 function buildFallbackArticleBody(post) {
   const excerpt =
@@ -580,150 +552,26 @@ function buildBlogPostingSchema(post, heroImageUrl) {
   };
 }
 
-function getBlogConversionContext(post) {
-  const topic = `${post?.slug || ""} ${post?.title || ""} ${post?.excerpt || ""}`.toLowerCase();
-
-  if (topic.includes("forklift")) {
-    return {
-      products: [BLOG_PRODUCT_LIBRARY.forkliftAgv, BLOG_PRODUCT_LIBRARY.groundHandling],
-      solutions: [BLOG_SOLUTION_LIBRARY.materialHandling, BLOG_SOLUTION_LIBRARY.software],
-    };
-  }
-
-  if (topic.includes("machine tending")) {
-    return {
-      products: [BLOG_PRODUCT_LIBRARY.compositeRobot, BLOG_PRODUCT_LIBRARY.liftingAgv],
-      solutions: [BLOG_SOLUTION_LIBRARY.machineTending, BLOG_SOLUTION_LIBRARY.materialHandling],
-    };
-  }
-
-  if (topic.includes("line-side")) {
-    return {
-      products: [BLOG_PRODUCT_LIBRARY.liftingAgv, BLOG_PRODUCT_LIBRARY.compositeRobot],
-      solutions: [BLOG_SOLUTION_LIBRARY.materialHandling, BLOG_SOLUTION_LIBRARY.machineTending],
-    };
-  }
-
-  if (topic.includes("asrs") || topic.includes("storage")) {
-    return {
-      products: [BLOG_PRODUCT_LIBRARY.storageAgv, BLOG_PRODUCT_LIBRARY.agvRoller],
-      solutions: [BLOG_SOLUTION_LIBRARY.asrs, BLOG_SOLUTION_LIBRARY.software],
-    };
-  }
-
-  if (
-    topic.includes("industrial robot") ||
-    topic.includes("mobile manipulator") ||
-    topic.includes("composite robot")
-  ) {
-    return {
-      products: [BLOG_PRODUCT_LIBRARY.compositeRobot, BLOG_PRODUCT_LIBRARY.liftingAgv],
-      solutions: [BLOG_SOLUTION_LIBRARY.machineTending, BLOG_SOLUTION_LIBRARY.software],
-    };
-  }
-
-  return {
-    products: [BLOG_PRODUCT_LIBRARY.forkliftAgv, BLOG_PRODUCT_LIBRARY.compositeRobot],
-    solutions: [BLOG_SOLUTION_LIBRARY.materialHandling, BLOG_SOLUTION_LIBRARY.software],
-  };
-}
-
-function BlogConversionSection({ post }) {
-  const context = getBlogConversionContext(post);
-
+function BlogConversionSection({ locale }) {
   return (
-    <Localized><section className="section-panel">
-      <div className="blog-article-panel">
-        <div className="rounded-[28px] border border-[#d9dde5] bg-white px-8 py-10 shadow-[0_24px_80px_rgba(0,23,54,0.06)] md:px-10 md:py-12">
-          <div className="max-w-3xl">
-            <p className="mb-4 text-[11px] font-black uppercase tracking-[0.28em] text-[#fe6b00]">
-              Next Review
-            </p>
-            <h2 className="text-3xl font-black tracking-tight text-[#001736] md:text-4xl">
-              Move from article research to a scoped feasibility review.
-            </h2>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-[#58606b]">
-              Use the related products and solution paths below, then send your workflow and layout
-              for a quick engineering review.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <article className="rounded-[24px] border border-[#d9dde5] bg-[#f8f9fb] px-6 py-6">
-              <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#001736]">
-                Related Products
-              </p>
-              <div className="mt-5 space-y-3">
-                {context.products.map((item) => (
-                  <Link
-                    className="flex items-center justify-between rounded-[18px] border border-[#d9dde5] bg-white px-5 py-4 text-sm font-bold text-[#001736] transition-colors hover:border-[#001736]"
-                    href={item.href}
-                    key={item.href}
-                  >
-                    <span>{item.label}</span>
-                    <span className="text-[#fe6b00]">→</span>
-                  </Link>
-                ))}
-              </div>
-            </article>
-
-            <article className="rounded-[24px] border border-[#d9dde5] bg-[#f8f9fb] px-6 py-6">
-              <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#001736]">
-                Related Solutions
-              </p>
-              <div className="mt-5 space-y-3">
-                {context.solutions.map((item) => (
-                  <Link
-                    className="flex items-center justify-between rounded-[18px] border border-[#d9dde5] bg-white px-5 py-4 text-sm font-bold text-[#001736] transition-colors hover:border-[#001736]"
-                    href={item.href}
-                    key={item.href}
-                  >
-                    <span>{item.label}</span>
-                    <span className="text-[#fe6b00]">→</span>
-                  </Link>
-                ))}
-              </div>
-            </article>
-          </div>
-
-          <div className="mt-8 rounded-[24px] bg-[#001736] px-6 py-7 text-white md:px-8 md:py-8">
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center">
-              <div>
-                <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#ffb36d]">
-                  Engineering Review
-                </p>
-                <h3 className="mt-3 text-2xl font-black tracking-tight">
-                  Send your workflow and layout for a quick feasibility review.
-                </h3>
-              </div>
-              <a
-                className="inline-flex items-center justify-center rounded-[14px] border border-white/14 bg-white/8 px-5 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-white/14"
-                download
-                href="/downloads/warehouse-automation-evaluation-checklist.html"
-              >
-                Download Warehouse Automation Evaluation Checklist
-              </a>
-              <Link
-                className="inline-flex items-center justify-center rounded-[14px] bg-[#fe6b00] px-5 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#db5d00]"
-                href="/contact"
-              >
-                Request Project Review
-              </Link>
-            </div>
-          </div>
-        </div>
+    <Localized><section className="blog-reading-contact">
+      <div className="blog-reading-contact-inner">
+        <h2>{translateText("Get in touch", locale)}</h2>
+        <p>{translateText("Discuss your warehouse automation project with our team.", locale)}</p>
+        <Link href="/contact">{translateText("Speak With An Expert", locale)}</Link>
       </div>
     </section></Localized>
   );
 }
 
 export default async function BlogDetailPage({ params }) {
+  const locale = getLocale();
   const slug = resolveSlugParam(params.slug);
   const [remotePost, relatedPosts] = await Promise.all([
     getCachedPostBySlug(slug),
     getCachedRelatedPosts(slug)
   ]);
-  const post = remotePost || (getLocale() === "en" ? getLocalPostBySlug(slug) : null);
+  const post = remotePost || (locale === "en" ? getLocalPostBySlug(slug) : null);
 
   if (!post) {
     notFound();
@@ -745,8 +593,19 @@ export default async function BlogDetailPage({ params }) {
   const articleBody = resolvedBody?.length
     ? injectBlogInternalLinks(slug, resolvedBody)
     : buildFallbackArticleBody(post);
-  const detailCopy = post.locale ? { intro: post.excerpt, summary: articleBody.filter(block => /^h[23]$/.test(block.style)).slice(0, 3).map(block => (block.children || []).map(span => span.text || "").join("")).join(" · ") } : getBlogDetailCopy(post, articleBody);
-  const blogPostingSchema = localizeSchema(buildBlogPostingSchema(post, heroImageUrl), getLocale(), await getLocaleRoutes(getLocale()));
+  const intro = post.excerpt || getBlogDetailCopy(post, articleBody).intro;
+  const heroAssetRef = post.heroImage?.asset?._ref || post.heroImage?.asset?._id;
+  const heroInBody = articleBody.some((block) =>
+    (heroAssetRef && (block.asset?._ref === heroAssetRef || block.asset?._id === heroAssetRef)) ||
+    (heroImageUrl && block.src === heroImageUrl)
+  );
+  let leadBlockCount = 0;
+  while (leadBlockCount < 3 && leadBlockCount < articleBody.length) {
+    const block = articleBody[leadBlockCount];
+    if (block?._type !== "block" || (block.style && block.style !== "normal") || block.listItem) break;
+    leadBlockCount += 1;
+  }
+  const blogPostingSchema = localizeSchema(buildBlogPostingSchema(post, heroImageUrl), locale, await getLocaleRoutes(locale));
 
   return (
     <PageLocaleBoundary><Localized><CmsPageShell currentSection="blog">
@@ -754,61 +613,49 @@ export default async function BlogDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
       />
-      <main className="shell-main">
-        <section className="section-panel blog-detail-hero">
-          <div className="blog-detail-hero-grid">
-            <div className="blog-detail-copy">
-              <h1>{post.title}</h1>
-              {detailCopy.intro ? <p>{detailCopy.intro}</p> : null}
-              <div className="hero-actions">
-                <Link className="hero-button" href="/blog">
-                  Back to blog
-                </Link>
-                <Link className="secondary-button blog-outline-button" href="/contact">
-                  Discuss this topic
-                </Link>
-              </div>
+      <main className="blog-reading-main">
+        <nav aria-label="Breadcrumb" className="blog-reading-breadcrumb">
+          <Link href="/">{translateText("Home", locale)}</Link>
+          <span aria-hidden="true">/</span>
+          <Link aria-current="page" href="/blog">{translateText("Blog", locale)}</Link>
+        </nav>
+        <article className="blog-reading-article">
+          <header className="blog-reading-header">
+            <h1>{post.title}</h1>
+            {intro ? <p>{intro}</p> : null}
+            <div className="blog-reading-meta">
+              {post.publishedAt ? <time dateTime={post.publishedAt}>{formatPublishedDate(post.publishedAt)}</time> : <span />}
+              <BlogShareButton />
             </div>
-            <div className="blog-detail-sidecard">
-              {heroImageUrl ? (
-                <div className="blog-detail-sidecard-media">
-                  <img alt={post.title} src={heroImageUrl} />
-                </div>
-              ) : null}
-              {detailCopy.summary ? <p>{detailCopy.summary}</p> : null}
-            </div>
+          </header>
+          <div className="blog-article-prose blog-reading-prose mdx-prose">
+            <SanityPortableText value={articleBody.slice(0, leadBlockCount)} />
+            {heroImageUrl && !heroInBody ? (
+              <figure className="blog-reading-feature">
+                <img alt={post.heroImage?.alt || post.title} height="960" loading="lazy" src={heroImageUrl} width="1600" />
+              </figure>
+            ) : null}
+            <SanityPortableText value={articleBody.slice(leadBlockCount)} />
           </div>
-        </section>
-
-        <section className="section-panel blog-article-panel">
-          <div className="blog-article-layout">
-            <aside className="blog-article-aside">
-              <div className="blog-article-aside-card">
-                <p>Use the contact page for project-specific consultation tied to this topic.</p>
-                <Link className="link-chip" href="/contact">
-                  Contact coolyne
-                </Link>
+          {relatedPosts.length ? (
+            <section aria-labelledby="blog-reading-suggested-title" className="blog-reading-suggested">
+              <h2 id="blog-reading-suggested-title">{translateText("Suggested", locale)}</h2>
+              <div className="blog-reading-suggested-grid">
+                {relatedPosts.slice(0, 2).map((item) => {
+                  const imageUrl = getBlogImageOverride(item) || urlFor(item.heroImage)?.width(640).height(420).url();
+                  return (
+                    <Link className="blog-reading-suggestion" href={`/blog/${item.slug}`} key={item._id}>
+                      {imageUrl ? <img alt="" loading="lazy" src={imageUrl} /> : null}
+                      <h3>{item.title}</h3>
+                      {item.publishedAt ? <time dateTime={item.publishedAt}>{formatPublishedDate(item.publishedAt)}</time> : null}
+                    </Link>
+                  );
+                })}
               </div>
-              {relatedPosts.length ? (
-                <div className="blog-article-aside-card">
-                  <span className="card-label">Continue Reading</span>
-                  <div className="blog-related-list">
-                    {relatedPosts.map((item) => (
-                      <Link className="blog-related-link" href={`/blog/${item.slug}`} key={item._id}>
-                        <strong>{item.title}</strong>
-                        {item.publishedAt ? <span>{formatPublishedDate(item.publishedAt)}</span> : null}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-            </aside>
-            <div className="blog-article-prose mdx-prose">
-              <SanityPortableText value={articleBody} />
-            </div>
-          </div>
-        </section>
-        <BlogConversionSection post={post} />
+            </section>
+          ) : null}
+        </article>
+        <BlogConversionSection locale={locale} />
       </main>
     </CmsPageShell></Localized></PageLocaleBoundary>
   );
