@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-29 — 全站导航统一透明底完整 Logo
+
+- 最终版本：提交 28e2d07 已合入 main；`components/public-shell.js`、`components/cms-page-shell.jsx`、`components/structured-site.js` 的页头均使用透明底完整 Logo 图，`app/globals.css` 设置桌面及手机尺寸。Worker e4cf1c8e-b8ad-4cc6-a871-32564a2abea8 承载 100% 流量。
+- OpenNext 构建、本地 1440px/390px 视觉检查通过。正式站四语共 24 个页面类型样本的绕过缓存及普通 URL 请求均为 200 且页头一致，图片资源返回 200。旧缓存已自动刷新，当前无该项遗留问题。
+
 ## 2026-12-29 — 博客列表卡片去除小字
 
 - 代码提交 eb3a6af 已合入 main；`app/blog/page.js` 移除列表卡片的分类、日期和“Read article”，`app/structured-content.css` 清理相关样式，`scripts/check-multilingual.mjs` 改用标题链接检查。Worker 8d23e4d7-c297-403f-8852-bb2a3aeee2c8 承载 100% 流量。
