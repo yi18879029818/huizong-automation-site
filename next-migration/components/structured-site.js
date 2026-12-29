@@ -36,11 +36,17 @@ function Header({ currentSection }) {
       <div className="hsa-header-inner">
         <Link className="hsa-brand" href="/">
           <span className="hsa-brand-mark">
-            <img alt="coolyne logo" src="/assets/logo/coolyne-logo-transparent.png" />
+            <img
+              alt="coolyne logo"
+              decoding="async"
+              fetchPriority="high"
+              src="/assets/logo/coolyne-header-mark-home.webp"
+              width="156"
+              height="94"
+            />
           </span>
           <span className="hsa-brand-copy">
             <strong>coolyne</strong>
-            <em>Warehouse Automation and AGV Systems</em>
           </span>
         </Link>
         <nav aria-label="Main Navigation" className="hsa-top-nav">

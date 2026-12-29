@@ -21,7 +21,6 @@ function Header({ currentSection }) {
           </span>
           <span className="hsa-brand-copy">
             <strong>coolyne</strong>
-            <em>Warehouse Automation and AGV Systems</em>
           </span>
         </Link>
         <nav aria-label="Main Navigation" className="hsa-top-nav">
