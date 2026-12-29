@@ -734,8 +734,8 @@ html:not([lang="en"]) .hsa-home-hero-copy .hsa-ui-hero-title {
 }
 
 .hsa-brand--full .hsa-brand-mark {
-  width: clamp(96px, 8vw, 108px);
-  flex-basis: clamp(96px, 8vw, 108px);
+  width: clamp(80px, 6.5vw, 88px);
+  flex-basis: clamp(80px, 6.5vw, 88px);
   aspect-ratio: 635 / 460;
 }
 
@@ -746,7 +746,7 @@ html:not([lang="en"]) .hsa-home-hero-copy .hsa-ui-hero-title {
 
 @media (max-width: 760px) {
   .hsa-brand--full .hsa-brand-mark {
-    width: 88px;
-    flex-basis: 88px;
+    width: 72px;
+    flex-basis: 72px;
   }
 }
