@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 两张图片显示完整
+
+- 状态：`components/solution-overview.css` 中 Picking 图片靠右取景、Software 图片按原比例展示；提交 392f881 已进 main，正式 Worker f15788ea-e9b4-4be8-8412-fff4ae2b37a6 承载 100% 流量。
+- 验证：OpenNext 构建通过；本地桌面/手机主体完整且无横向溢出，四语正式实时和普通 URL 均引用新 CSS，线上原图成功解码。未解决事项：无本次改动相关问题。下一步：更换方案配图时复核各图自身比例。风险区域：Picking 与 Software 的定向覆盖依赖方案分区 ID。
+
 ## 2026-12-30 — Solutions 联系区左对齐
 
 - 状态：`components/solution-overview.css` 的联系区容器与上方内容共用左右边距；提交 a26bd13 已进 main，正式 Worker bdd9be02-3dfa-4caf-8622-d2e42804b175 承载 100% 流量。

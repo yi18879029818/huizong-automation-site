@@ -1,5 +1,9 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-30 — Solutions 两张图片显示完整
+
+- Picking 图改为靠右取景，完整显示机器人；Software 图按原始比例完整显示 `MES` 和数据看板。代码 392f881 已先合入 main，正式 Worker f15788ea-e9b4-4be8-8412-fff4ae2b37a6 承载 100% 流量。OpenNext 构建通过，本地桌面/手机视觉、四语线上页面和图片加载通过，普通 URL 缓存已刷新。
+
 ## 2026-12-30 — Solutions 联系区左对齐
 
 - 底部联系区已与总览页上方正文统一左边线，代码 a26bd13 已先合入 main，正式 Worker bdd9be02-3dfa-4caf-8622-d2e42804b175 承载 100% 流量。OpenNext 构建通过，本地桌面及手机、正式站桌面及手机实时页对齐检查通过；四语普通 URL 缓存已刷新为新 CSS。

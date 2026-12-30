@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-30 — Solutions 两张图片显示完整
+
+- Picking 原图 2172×724，固定 1.45 比例居中裁切导致右侧机器人缺失；改为靠右取景，使机器人完整进入画面。Software 原图 1304×664，固定比例裁掉左侧 `MES`；改为按原图比例完整显示。仅修改 `components/solution-overview.css`，提交 392f881 已先合入 main，OpenNext 构建通过，正式 Worker f15788ea-e9b4-4be8-8412-fff4ae2b37a6 承载 100% 流量。
+- 本地 1280px/390px 视觉复查两图主体完整，手机无横向溢出；四语正式实时页均返回 200 且引用新 CSS，线上两张原图成功解码。四语普通 URL 缓存已刷新为新 CSS。
+
 ## 2026-12-30 — Solutions 联系区左对齐
 
 - 按截图将总览页底部联系区的标题、说明及按钮与上方正文统一左边线；桌面沿用 1320px 容器及 64px 页边距，手机沿用 40px 页边距。仅修改 `components/solution-overview.css`，提交 a26bd13 已先推送 main，OpenNext 构建通过，正式 Worker bdd9be02-3dfa-4caf-8622-d2e42804b175 承载 100% 流量。
