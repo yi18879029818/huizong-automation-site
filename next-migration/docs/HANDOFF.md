@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-30 — 本轮网站与博文发布
+
+- 状态：Solutions 与 ASRS 联系区已居中；ASRS 首屏已改为文字叠加的通栏大图；VDA 5050 博文英、法、德、西四语已发布。最终 Worker `e47f17d7-9d1c-4cb6-a9e8-96978ffe6c4e`。
+- 修改文件：`components/solution-overview.css`、`components/solution-asrs.css`、`lib/sanity/content.mjs`、`content/blog/vda-5050-agv-amr-interoperability.md`、三份翻译及封面 WebP；Sanity 四份博文文档与一份图片资源。
+- 验证：OpenNext 构建通过；四语博文详情、列表和 sitemap 均为 200，互指 hreflang 与本地化封面正常；两处联系区在桌面/手机居中；ASRS 四语桌面/手机大图与文字边界、图片加载和横向宽度检查通过。
+- 未解决问题：无本轮发布阻断项。
+- 下一步：后续上传新博文时继续同步英、法、德、西四语并核对线上列表、互链及 sitemap。
+- 风险区域：Solutions 公共版心变量影响各页面对齐；ASRS 长语种标题需要保留窄屏换行规则；Cloudflare 公共页面缓存刷新可能滞后于 Worker 部署。
+
 ## 2026-12-30 — Solutions 与 ASRS 已对齐导航版心
 
 - 状态：两页所有主体区块与顶部导航左右边界一致；代码 674ba12 已进 main，正式 Worker 7251e9e3-3977-4954-93c0-a64962a6eb76 承载 100% 流量。
