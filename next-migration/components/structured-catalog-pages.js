@@ -4688,7 +4688,7 @@ function MaterialHandlingBody() {
             src="/downloads/material-handling-hero-wide.png"
             alt="Modern automated warehouse"
           />{" "}
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/72 via-primary/24 to-transparent" />{" "}
+          <div className="absolute inset-0 material-handling-hero-overlay" />{" "}
         </div>{" "}
         <div className="relative z-10 max-w-screen-2xl mx-auto px-8 w-full">
           {" "}

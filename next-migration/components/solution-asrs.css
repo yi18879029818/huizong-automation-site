@@ -9,6 +9,10 @@
   padding-block: 56px;
 }
 
+.material-handling-hero-overlay {
+  background: linear-gradient(90deg, rgba(5, 20, 54, 0.96) 0%, rgba(7, 28, 66, 0.8) 42%, rgba(7, 28, 66, 0.24) 100%);
+}
+
 .material-handling-hero-title {
   max-width: 19ch;
   margin-bottom: 28px;
