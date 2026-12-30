@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 与 ASRS 主体左右对齐
+
+- 状态：两页正文、联系区及 ASRS 关联入口已统一左右边线；代码 09d71d4 已进 main，正式 Worker 89780f73-134a-4786-ba20-58d184788675 承载 100% 流量。
+- 修改文件：`components/solution-asrs.css`、`components/structured-catalog-pages.js`。
+- 验证：OpenNext 构建通过；本地 1463/1024/390px 与正式四语桌面/手机页面边界一致，四语普通 URL 已命中新版。
+- 未解决问题：无本次版式相关问题。
+- 下一步：若调整正文宽度，同步核对 ASRS 关联入口。
+- 风险区域：关联入口为共享组件，仅 ASRS 使用专用容器；当前 Cloudflare API 凭据无 Zone 主动清缓存权限，普通 URL 更新仍可能短暂命中旧缓存。
+
 ## 2026-12-30 — ASRS 相关入口对齐
 
 - 状态：`components/structured-catalog-pages.js` 和 `components/solution-asrs.css` 已移除 ASRS 可见的 Related Pathways 小标签，使说明与三个链接块桌面居中对齐。提交 1745593 已进 main，正式 Worker 41aa5472-e9f2-49e2-a151-f547f466c4c4 承载 100% 流量；其它页面的相关入口未改。
