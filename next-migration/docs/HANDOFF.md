@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 与 ASRS 已对齐导航版心
+
+- 状态：两页所有主体区块与顶部导航左右边界一致；代码 674ba12 已进 main，正式 Worker 7251e9e3-3977-4954-93c0-a64962a6eb76 承载 100% 流量。
+- 修改文件：`components/solution-overview.css`、`components/solution-asrs.css`。
+- 验证：OpenNext 构建通过；本地 1622/1463/1024/760/600/390/320px 的边界相等且无横向溢出，正式四语两页的桌面及手机实时页面均对齐；八个普通 URL 已命中新版并对齐。
+- 未解决问题：无本次版式相关问题。
+- 下一步：后续正文宽度调整以导航版心变量为准。
+- 风险区域：站点变量定义于共享 `site-shell.css`；当前 Cloudflare API 凭据无 Zone 主动清缓存权限。
+
 ## 2026-12-30 — Solutions 与 ASRS 主体左右对齐
 
 - 状态：两页正文、联系区及 ASRS 关联入口已统一左右边线；代码 09d71d4 已进 main，正式 Worker 89780f73-134a-4786-ba20-58d184788675 承载 100% 流量。
