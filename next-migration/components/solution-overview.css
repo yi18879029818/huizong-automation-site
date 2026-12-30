@@ -304,7 +304,7 @@
 }
 
 .solution-editorial-contact > div {
-  width: min(864px, calc(100% - 40px));
+  width: min(1320px, calc(100% - 64px));
   margin: 0 auto;
   padding: 56px 0 62px;
 }
@@ -461,6 +461,7 @@
   }
 
   .solution-editorial-contact > div {
+    width: calc(100% - 40px);
     padding: 44px 0 52px;
   }
 
