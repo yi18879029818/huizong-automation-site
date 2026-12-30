@@ -311,6 +311,10 @@
   background: #ed701c;
 }
 
+.asrs-related-pathways p {
+  margin-top: 0;
+}
+
 @media (max-width: 850px) {
   .asrs-editorial-intro,
   .asrs-editorial-overview,

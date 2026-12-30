@@ -891,16 +891,20 @@ const CONTEXTUAL_PATHWAYS = {
 
 function ContextualPathways({ page }) {
   const pathways = CONTEXTUAL_PATHWAYS[page.currentHref];
+  const isAsrsPathway = page.currentHref === "/solutions/asrs";
 
   if (!pathways?.length) {
     return null;
   }
 
   return (
-    <Localized><section className="border-y border-outline-variant/15 bg-surface-container-low py-10">
+    <Localized><section
+      className={`border-y border-outline-variant/15 bg-surface-container-low py-10 ${isAsrsPathway ? "asrs-related-pathways" : ""}`}
+      aria-label={isAsrsPathway ? "Related Pathways" : undefined}
+    >
       <div className="mx-auto flex max-w-screen-2xl flex-col gap-5 px-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <span className="hsa-ui-kicker">Related Pathways</span>
+          {!isAsrsPathway ? <span className="hsa-ui-kicker">Related Pathways</span> : null}
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-on-surface-variant">
             Explore adjacent automation systems and software that commonly support this workflow.
           </p>
