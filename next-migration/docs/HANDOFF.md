@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-30 — ASRS 相关入口对齐
+
+- 状态：`components/structured-catalog-pages.js` 和 `components/solution-asrs.css` 已移除 ASRS 可见的 Related Pathways 小标签，使说明与三个链接块桌面居中对齐。提交 1745593 已进 main，正式 Worker 41aa5472-e9f2-49e2-a151-f547f466c4c4 承载 100% 流量；其它页面的相关入口未改。
+- 验证：OpenNext 构建通过；本地 1500/1024px 中线差为 0，390px 无横向溢出；四语正式实时和普通 URL 均为新版，三个链接保留。未解决事项：无本次改动相关问题。下一步：继续收集 ASRS 样板反馈后再调整其它方案详情页。风险区域：相关入口为共享组件，ASRS 条件仅按 `/solutions/asrs` 匹配。
+
 ## 2026-12-30 — ASRS 详情页版式样板
 
 - 状态：仅 ASRS 详情页改为与 Solutions 总览一致的编辑式白底版式，代码在 `components/structured-catalog-pages.js`、`components/solution-asrs.css` 和四语词典键；提交 3803eec、52666ae 已进 main，正式 Worker e0548440-e080-4b0c-8a20-52f1f3f847e0 承载 100% 流量。其余三个核心方案详情页待按用户反馈逐一调整。

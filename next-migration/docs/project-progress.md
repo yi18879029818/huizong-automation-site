@@ -1,5 +1,9 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-30 — ASRS 相关入口细节调整
+
+- ASRS 详情页末尾移除 Related Pathways 可见小标签，让左侧说明与右侧三个入口块桌面居中对齐；其它页面不受影响。代码 1745593 已先合入 main，正式 Worker 41aa5472-e9f2-49e2-a151-f547f466c4c4 承载 100% 流量。OpenNext 构建、本地桌面/手机排版及四语正式实时和普通 URL 验证通过。
+
 ## 2026-12-30 — ASRS 详情页版式样板
 
 - `/solutions/asrs` 已按 Solutions 总览风格调整为白底双栏与图文版式，保留原场景、接口图片、YouTube 视频和咨询入口；Material Handling、Picking、Software 详情页尚未改。提交 3803eec、52666ae 已先合入 main，正式 Worker e0548440-e080-4b0c-8a20-52f1f3f847e0 承载 100% 流量。OpenNext 构建、31 项测试及四语实时页面核验通过，四语普通 URL 缓存已刷新。
