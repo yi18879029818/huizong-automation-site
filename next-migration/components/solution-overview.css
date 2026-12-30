@@ -196,6 +196,16 @@
   object-fit: cover;
 }
 
+#solution-picking .solution-editorial-system-media img {
+  object-position: right center;
+}
+
+#solution-software .solution-editorial-system-media img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .solution-editorial-system-copy h3 {
   margin: 0 0 22px;
   font-size: clamp(29px, 3vw, 40px);
