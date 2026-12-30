@@ -1,5 +1,10 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-30 — Solutions 总览精简为四个核心方案
+
+- 按用户截图移除总览目录及正文中的 Goods-to-Person Picking System、Machine Tending Automation，仅保留四个核心方案；对应详情页不变。代码 1a34792 先合入 main，OpenNext 构建通过，正式 Worker 5851573b-538e-4e21-b7f1-36759fef0b02 承载 100% 流量。
+- 四语正式实时及普通 `/solutions` 均显示 4 个标签与 4 个分区，保留原有大图；普通 URL 旧缓存已刷新。
+
 ## 2026-12-30 — Solutions 总览页统一新视觉
 
 - `/solutions` 已改为白底双栏介绍、数据区、保留的系统协同大图、六个图文方案章节和交付流程。代码 10c9282 先合入 main，OpenNext 构建及 31 项测试通过，正式 Worker d96f960c-2ddb-4d2b-85b3-c6593d0cd020 承载 100% 流量。

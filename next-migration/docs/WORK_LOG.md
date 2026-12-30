@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-30 — Solutions 总览移除两个方案入口
+
+- 按截图从 `/solutions` 的横向目录和对应图文分区移除 Goods-to-Person Picking System、Machine Tending Automation；总览保留 ASRS、Material Handling、Picking & Fulfillment、Software 四个核心方案。两个方案的独立详情页及站内其他入口未修改。代码 1a34792 已先合入 main，OpenNext 构建通过，正式 Worker 5851573b-538e-4e21-b7f1-36759fef0b02 承载 100% 流量。
+- 英、法、德、西四语正式实时及普通 `/solutions` 均返回 200，目录与分区均为 4，系统协同大图仍在；手机端无横向溢出。两个独立详情页仍返回 200。普通 URL 的法/德/西语曾短暂命中旧缓存，随后均刷新为新版 HIT。
+
 ## 2026-12-30 — Solutions 总览页改为参考页式编辑布局
 
 - 按用户提供的 Hai Robotics 页面布局重排 `/solutions`：白底面包屑、左右分栏介绍与深蓝数据区、居中的系统协同大图、横向方案目录、图文交替的方案章节、交付步骤与浅灰蓝联系区。保留原有 `/downloads/home-smart-logistics-solutions.webp` 大图，并允许点击查看原尺寸；补齐 CMS 当前仅返回两张卡片时缺少的四个方案入口，优先使用 CMS 已有内容，补充法/德/西译文。代码 10c9282 已先合入 main。

@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 总览仅保留四个方案
+
+- 状态：代码 1a34792 已合入 main，正式 Worker 5851573b-538e-4e21-b7f1-36759fef0b02 承载 100% 流量。仅修改 `components/solution-overview.jsx`，总览目录及分区保留 ASRS、Material Handling、Picking & Fulfillment、Software；两个被移除方案的详情页仍可访问。
+- 验证：OpenNext 构建通过；英、法、德、西四语正式实时及普通 URL 均为 4 个目录项与 4 个分区，保留系统大图；手机端无横向溢出，两个独立详情页仍返回 200。普通 URL 旧缓存已刷新为新版 HIT。
+- 未解决事项：无本次变更相关问题。下一步：如需调整其它方案入口，修改总览名单后复查四语页面。风险区域：不要误删两个方案独立详情页或其他导航入口。
+
 ## 2026-12-30 — Solutions 总览新版已上线
 
 - 状态：代码 10c9282 已合入 main；正式 Worker d96f960c-2ddb-4d2b-85b3-c6593d0cd020 承载 100% 流量。变更在 `components/solution-overview.jsx`、同目录 CSS、`components/structured-catalog-pages.js` 和法/德/西词典；仅重排 `/solutions` 总览，方案详情保留原结构。
