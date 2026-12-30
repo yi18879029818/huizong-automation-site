@@ -1,5 +1,11 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 总览新版已上线
+
+- 状态：代码 10c9282 已合入 main；正式 Worker d96f960c-2ddb-4d2b-85b3-c6593d0cd020 承载 100% 流量。变更在 `components/solution-overview.jsx`、同目录 CSS、`components/structured-catalog-pages.js` 和法/德/西词典；仅重排 `/solutions` 总览，方案详情保留原结构。
+- 验证：OpenNext 构建与 31 项测试通过；英、法、德、西四语正式总览实时及普通 URL 均为 200，6 个方案入口、7 张图片、本地化标题与联系按钮正常，手机端无横向溢出。英文普通 URL 旧缓存已刷新。
+- 未解决事项：保留的系统大图内嵌英文标注，四语共用原图。下一步：如需本地化图内标注，需制作对应语种图片。风险区域：方案入口将本地六个方案资料与 CMS 卡片合并，调整 CMS 卡片结构时要复查映射。
+
 ## 2026-12-29 — 四语 FAQ 博文式排版已上线
 
 - 状态：代码 6157a59 已合入 main，正式 Worker 7d4b0e4f-adf2-489e-a3b7-b5bf5832e304 承载 100% 流量。变更文件：`app/faq/page.js`、`app/faq/faq.css`；沿用博文详情 CSS 的阅读区和联系区样式。
