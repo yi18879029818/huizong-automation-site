@@ -1,5 +1,9 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-30 — ASRS 详情页版式样板
+
+- `/solutions/asrs` 已按 Solutions 总览风格调整为白底双栏与图文版式，保留原场景、接口图片、YouTube 视频和咨询入口；Material Handling、Picking、Software 详情页尚未改。提交 3803eec、52666ae 已先合入 main，正式 Worker e0548440-e080-4b0c-8a20-52f1f3f847e0 承载 100% 流量。OpenNext 构建、31 项测试及四语实时页面核验通过，四语普通 URL 缓存已刷新。
+
 ## 2026-12-30 — Solutions 两张图片显示完整
 
 - Picking 图改为靠右取景，完整显示机器人；Software 图按原始比例完整显示 `MES` 和数据看板。代码 392f881 已先合入 main，正式 Worker f15788ea-e9b4-4be8-8412-fff4ae2b37a6 承载 100% 流量。OpenNext 构建通过，本地桌面/手机视觉、四语线上页面和图片加载通过，普通 URL 缓存已刷新。

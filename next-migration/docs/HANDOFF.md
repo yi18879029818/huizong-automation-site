@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-30 — ASRS 详情页版式样板
+
+- 状态：仅 ASRS 详情页改为与 Solutions 总览一致的编辑式白底版式，代码在 `components/structured-catalog-pages.js`、`components/solution-asrs.css` 和四语词典键；提交 3803eec、52666ae 已进 main，正式 Worker e0548440-e080-4b0c-8a20-52f1f3f847e0 承载 100% 流量。其余三个核心方案详情页待按用户反馈逐一调整。
+- 验证：OpenNext 构建、31 项测试通过；四语正式实时页的标题、三项场景、视频和联系链接正常，英文图片与播放交互正常，本地四语 320px 无溢出；普通 URL 均已命中新版。未解决事项：无本次改动相关问题。下一步：收集 ASRS 样板反馈后延伸到 Material Handling、Picking、Software。风险区域：场景与接口使用原有外部图片 URL；改动共享方案详情组件时要复查其他详情页。
+
 ## 2026-12-30 — Solutions 两张图片显示完整
 
 - 状态：`components/solution-overview.css` 中 Picking 图片靠右取景、Software 图片按原比例展示；提交 392f881 已进 main，正式 Worker f15788ea-e9b4-4be8-8412-fff4ae2b37a6 承载 100% 流量。
