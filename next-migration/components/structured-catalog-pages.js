@@ -5183,8 +5183,13 @@ function MaterialHandlingBody() {
 function PickingBody() {
   return (
     <Localized><main>
+      <nav className="asrs-editorial-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span aria-hidden="true">/</span>
+        <Link href="/solutions">Solutions</Link><span aria-hidden="true">/</span>
+        <span aria-current="page">Picking &amp; Fulfillment</span>
+      </nav>
       {" "}
-      <section className="relative min-h-[870px] flex items-center overflow-hidden bg-primary-container">
+      <section className="picking-editorial-hero relative flex items-center overflow-hidden bg-primary-container">
         {" "}
         <div className="absolute inset-0 z-0">
           {" "}
@@ -5193,8 +5198,7 @@ function PickingBody() {
             src="/downloads/picking-hero-wide.png"
             alt="Picking hero"
           />{" "}
-          <div className="absolute inset-0 bg-primary/12" />{" "}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,32,74,0.54)_0%,rgba(4,32,74,0.34)_32%,rgba(4,32,74,0.18)_62%,rgba(4,32,74,0.1)_100%)]" />{" "}
+          <div className="absolute inset-0 picking-editorial-hero-overlay" />{" "}
         </div>{" "}
         <div className="relative z-10 max-w-screen-2xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {" "}
@@ -5204,7 +5208,7 @@ function PickingBody() {
               {" "}
               Goods-to-Person Picking{" "}
             </span>{" "}
-            <h1 className="text-5xl lg:text-7xl font-extrabold text-white leading-tight tracking-tighter mb-8">
+            <h1 className="picking-editorial-hero-title text-white">
               {" "}
               Picking &amp; Fulfillment <br />{" "}
               <span className="text-white">Solutions</span>{" "}
@@ -5217,7 +5221,7 @@ function PickingBody() {
             <div className="flex flex-wrap gap-4">
               {" "}
               <Link
-                className="bg-secondary text-on-secondary px-10 py-4 rounded-lg font-bold text-lg shadow-xl shadow-secondary/20 hover:brightness-110 active:scale-95 transition-all"
+                className="picking-editorial-hero-button text-white px-8 py-4 rounded-md transition-colors"
                 href="/contact"
               >
                 {" "}
