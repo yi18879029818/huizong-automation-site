@@ -4,19 +4,22 @@
 }
 
 .material-handling-hero,
-.picking-editorial-hero {
+.picking-editorial-hero,
+.software-editorial-hero {
   height: auto;
   min-height: 560px;
   padding-block: 56px;
 }
 
 .material-handling-hero-overlay,
-.picking-editorial-hero-overlay {
+.picking-editorial-hero-overlay,
+.software-editorial-hero-overlay {
   background: linear-gradient(90deg, rgba(5, 20, 54, 0.96) 0%, rgba(7, 28, 66, 0.8) 42%, rgba(7, 28, 66, 0.24) 100%);
 }
 
 .material-handling-hero-title,
-.picking-editorial-hero-title {
+.picking-editorial-hero-title,
+.software-editorial-hero-title {
   max-width: 19ch;
   margin-bottom: 28px;
   font-size: clamp(34px, 3.2vw, 46px);
@@ -27,13 +30,15 @@
 }
 
 .material-handling-hero-button,
-.picking-editorial-hero-button {
+.picking-editorial-hero-button,
+.software-editorial-hero-button {
   background: #ff842b;
   font-weight: 600;
 }
 
 .material-handling-hero-button:hover,
-.picking-editorial-hero-button:hover {
+.picking-editorial-hero-button:hover,
+.software-editorial-hero-button:hover {
   background: #ed701c;
 }
 

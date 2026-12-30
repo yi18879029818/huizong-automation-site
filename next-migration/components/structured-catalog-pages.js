@@ -5597,17 +5597,22 @@ function PickingBody() {
 function SoftwareBody() {
   return (
     <Localized><main>
+      <nav className="asrs-editorial-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span aria-hidden="true">/</span>
+        <Link href="/solutions">Solutions</Link><span aria-hidden="true">/</span>
+        <span aria-current="page">Software</span>
+      </nav>
       {" "}
-      <section className="relative min-h-[870px] flex items-center overflow-hidden bg-primary">
+      <section className="software-editorial-hero relative flex items-center overflow-hidden bg-primary">
         {" "}
         <div className="absolute inset-0 z-0">
           {" "}
           <img
-            className="w-full h-full object-cover opacity-40 mix-blend-overlay"
+            className="w-full h-full object-cover"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcG3rJ4wYt3VN3gMkvVF1nzgG183YmHH123O7RuuKBYsDbwqT-pnoDGS3zXIrjmd-2GL9-X3ac-9BLSpmMdzJz753VdRplLhIUVu3BuazAgySpUPwDjRWwnx980GJ9B9P44r6QlD0o0JonQspsMyndhpRCbEu5O3wF4loYQXMu0EcTKvbHrH9zClWaboEZDf-TTnHFJ2PCWduj9BqnonT73E3Vew_2wrQ10K-uGXnLesjY37gdX81HOasM5eXFze4jSlA044srv6v0"
             alt="Software network"
           />{" "}
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent" />{" "}
+          <div className="absolute inset-0 software-editorial-hero-overlay" />{" "}
         </div>{" "}
         <div className="relative z-10 max-w-screen-2xl mx-auto px-8 lg:px-10 py-16 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
           {" "}
@@ -5615,14 +5620,14 @@ function SoftwareBody() {
             {" "}
             <div className="space-y-7 pt-10">
               {" "}
-              <h1 className="font-headline text-[3rem] lg:text-[4rem] font-extrabold text-on-primary leading-[1.04] tracking-tighter pr-4 lg:pr-6 max-w-[52rem]">
+              <h1 className="software-editorial-hero-title font-headline text-white">
                 {" "}
                 Warehouse Automation {" "}
-                <span className="text-secondary">
+                <span className="text-white">
                   Software
                 </span>{" "}
               </h1>{" "}
-              <p className="text-on-primary-container text-[1rem] lg:text-[1.08rem] max-w-[43rem] font-light leading-[1.72] pr-2 lg:pr-4">
+              <p className="text-white text-[1rem] lg:text-[1.08rem] max-w-[43rem] font-light leading-[1.72] pr-2 lg:pr-4">
                 {" "}
                 Connect inventory tasks, equipment status and vehicle dispatch
                 through defined warehouse software interfaces.{" "}
@@ -5631,7 +5636,7 @@ function SoftwareBody() {
             <div className="flex flex-wrap gap-4 mt-10">
               {" "}
               <Link
-                className="bg-secondary text-on-secondary px-7 py-3 rounded-md font-bold tracking-tight shadow-xl hover:translate-y-[-2px] transition-transform"
+                className="software-editorial-hero-button text-white px-7 py-3 rounded-md tracking-tight transition-colors"
                 href="/contact"
               >
                 {" "}
