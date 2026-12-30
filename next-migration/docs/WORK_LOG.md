@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-30 — Solutions 联系区左对齐
+
+- 按截图将总览页底部联系区的标题、说明及按钮与上方正文统一左边线；桌面沿用 1320px 容器及 64px 页边距，手机沿用 40px 页边距。仅修改 `components/solution-overview.css`，提交 a26bd13 已先推送 main，OpenNext 构建通过，正式 Worker bdd9be02-3dfa-4caf-8622-d2e42804b175 承载 100% 流量。
+- 本地 1440/1024/390px 与正式页 1024/390px 实测左右边线差为 0，手机无横向溢出；四语正式页实时请求返回 200，四语普通 URL 缓存已刷新为新 CSS。
+
 ## 2026-12-30 — Solutions 视频核查与撤回
 
 - 核查改版前 `SolutionOverviewBody`：总览页保留的是 `WarehouseFlowSimulation` 动态演示，并无独立 YouTube 嵌入。ID `0wC9z_BRhcs` 属于首页的仓库自动化视频。

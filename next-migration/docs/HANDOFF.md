@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 联系区左对齐
+
+- 状态：`components/solution-overview.css` 的联系区容器与上方内容共用左右边距；提交 a26bd13 已进 main，正式 Worker bdd9be02-3dfa-4caf-8622-d2e42804b175 承载 100% 流量。
+- 验证：OpenNext 构建通过；本地 1440/1024/390px 及正式页 1024/390px 左边线差为 0，手机无横向溢出；四语实时页返回 200，普通 URL 均已命中新 CSS。未解决事项：无本次改动相关问题。下一步：后续调整版心时同时核对联系区。风险区域：联系区与正文的共同页边距需同步维护。
+
 ## 2026-12-30 — Solutions 视频核查
 
 - 状态：按用户最新要求，不添加非原总览页视频。误加的首页 YouTube 视频已通过 c78ede1 撤回，正式 Worker 56e5a471-3588-44bc-91a4-659ddc0cfb78 承载 100% 流量；改版前总览页实际只有 `WarehouseFlowSimulation` 动态演示。
