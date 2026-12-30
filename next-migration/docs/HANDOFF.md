@@ -1,5 +1,10 @@
 # HANDOFF
 
+## 2026-12-30 — Solutions 视频核查
+
+- 状态：按用户最新要求，不添加非原总览页视频。误加的首页 YouTube 视频已通过 c78ede1 撤回，正式 Worker 56e5a471-3588-44bc-91a4-659ddc0cfb78 承载 100% 流量；改版前总览页实际只有 `WarehouseFlowSimulation` 动态演示。
+- 验证：OpenNext 构建通过，英、法、德、西普通 `/solutions` 均为 200，右侧数据区及原系统大图存在，视频不存在；英文全新查询参数同样验证。未解决事项：已缓存的英文旧 `?refresh=1` 查询 URL 仍短暂呈现撤回前内容。下一步：如用户提供旧视频的确切链接或截图，再核对来源。风险区域：不要将首页视频误当成原总览视频。
+
 ## 2026-12-30 — Solutions 总览仅保留四个方案
 
 - 状态：代码 1a34792 已合入 main，正式 Worker 5851573b-538e-4e21-b7f1-36759fef0b02 承载 100% 流量。仅修改 `components/solution-overview.jsx`，总览目录及分区保留 ASRS、Material Handling、Picking & Fulfillment、Software；两个被移除方案的详情页仍可访问。

@@ -1,5 +1,10 @@
 # Fleet Website 项目进度文档
 
+## 2026-12-30 — Solutions 视频核查
+
+- 改版前总览页没有独立 YouTube 嵌入；旧动态内容是 `WarehouseFlowSimulation`。首页的 YouTube ID `0wC9z_BRhcs` 曾被误用于总览，按用户反馈以 c78ede1 撤回并重新部署。正式 Worker 56e5a471-3588-44bc-91a4-659ddc0cfb78 承载 100% 流量。
+- OpenNext 构建通过，四语普通 Solutions URL 恢复原数据区并保留大图；若要添加视频，需要用户提供能确认属于原总览页的素材或链接。
+
 ## 2026-12-30 — Solutions 总览精简为四个核心方案
 
 - 按用户截图移除总览目录及正文中的 Goods-to-Person Picking System、Machine Tending Automation，仅保留四个核心方案；对应详情页不变。代码 1a34792 先合入 main，OpenNext 构建通过，正式 Worker 5851573b-538e-4e21-b7f1-36759fef0b02 承载 100% 流量。

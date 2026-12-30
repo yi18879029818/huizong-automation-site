@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-30 — Solutions 视频核查与撤回
+
+- 核查改版前 `SolutionOverviewBody`：总览页保留的是 `WarehouseFlowSimulation` 动态演示，并无独立 YouTube 嵌入。ID `0wC9z_BRhcs` 属于首页的仓库自动化视频。
+- 曾将首页视频试放总览首屏右栏；用户明确表示若原总览页没有该视频就不要添加。已以 c78ede1 撤回 f493c65，并在重新构建后部署 Worker 56e5a471-3588-44bc-91a4-659ddc0cfb78。四语普通 Solutions URL 均恢复数据区和原系统大图，英文全新查询参数也确认无视频。
+
 ## 2026-12-30 — Solutions 总览移除两个方案入口
 
 - 按截图从 `/solutions` 的横向目录和对应图文分区移除 Goods-to-Person Picking System、Machine Tending Automation；总览保留 ASRS、Material Handling、Picking & Fulfillment、Software 四个核心方案。两个方案的独立详情页及站内其他入口未修改。代码 1a34792 已先合入 main，OpenNext 构建通过，正式 Worker 5851573b-538e-4e21-b7f1-36759fef0b02 承载 100% 流量。
