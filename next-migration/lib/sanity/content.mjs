@@ -12,7 +12,7 @@ import { sanityFetch } from "./fetch.mjs";
 
 const translatedListQuery = `*[_type=="postTranslation" && locale==$locale && status=="published" && !(_id in path("drafts.**"))] | order(source->publishedAt desc) {
   _id, title, excerpt, "slug":source->slug.current, "publishedAt":source->publishedAt,
-  _updatedAt, "heroImage":source->heroImage{_type, asset, alt, crop, hotspot}, locale
+  _updatedAt, "heroImage":coalesce(heroImage, source->heroImage){_type, asset, alt, crop, hotspot}, locale
 }`;
 
 export async function getPostList(locale = getLocale(), slugs = null) {
@@ -40,7 +40,7 @@ export async function getPostBySlug(slug, { includeSourceAnchors = false } = {})
     return sanityFetch({
       query: `*[_type=="postTranslation" && source->slug.current==$slug && locale==$locale && status=="published" && !(_id in path("drafts.**"))][0] {
         _id, title, excerpt, "slug":source->slug.current, "publishedAt":source->publishedAt,
-        "heroImage":source->heroImage${imageProjection}, body${portableTextProjection},
+        "heroImage":coalesce(heroImage, source->heroImage)${imageProjection}, body${portableTextProjection},
         $includeSourceAnchors => { "sourceBody":source->body[_type == "block"]{_key, _type, children[]{text}} },
         seo${seoProjection}, locale
       }`,
@@ -59,7 +59,7 @@ export async function getRelatedPosts(slug) {
     return (await sanityFetch({
       query: `*[_type=="postTranslation" && locale==$locale && status=="published" && !(_id in path("drafts.**")) && defined(source->slug.current) && source->slug.current!=$slug] | order(source->publishedAt desc)[0...3] {
         _id, title, "slug":source->slug.current, "publishedAt":source->publishedAt,
-        "heroImage":source->heroImage${imageProjection}
+        "heroImage":coalesce(heroImage, source->heroImage)${imageProjection}
       }`,
       params: { slug, locale }
     })) || [];
