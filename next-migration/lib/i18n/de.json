@@ -4948,5 +4948,11 @@
   "Learn how battery voltage varies in AGVs and AMRs, and how to select compatible motor drivers, DC/DC converters and onboard power equipment.": "Erfahren Sie, wie sich die Batteriespannung bei AGVs und AMRs verändert und wie Sie geeignete Motorregler, DC/DC-Wandler und Bordstromkomponenten auswählen.",
   "Suggested": "Empfehlungen",
   "Get in touch": "Kontaktieren Sie uns",
-  "Discuss your warehouse automation project with our team.": "Besprechen Sie Ihr Lagerautomatisierungsprojekt mit unserem Team."
+  "Discuss your warehouse automation project with our team.": "Besprechen Sie Ihr Lagerautomatisierungsprojekt mit unserem Team.",
+  "Picking & Fulfillment": "Kommissionierung und Auftragsabwicklung",
+  "Goods-to-Person Picking System": "Ware-zur-Person-Kommissioniersystem",
+  "Material transport between docks, storage, buffers and production stations using mapped routes and defined transfer points.": "Materialtransport zwischen Wareneingang, Lager, Puffern und Produktionsstationen über definierte Fahrwege und Übergabepunkte.",
+  "Goods-to-person picking systems bring inventory to staffed stations and coordinate order release and replenishment.": "Ware-zur-Person-Kommissioniersysteme bringen Bestände zu besetzten Arbeitsplätzen und koordinieren Auftragsfreigabe und Nachschub.",
+  "A goods-to-person picking system for high-SKU warehouses that need faster order release, better station productivity, and less walking across fulfillment zones.": "Ein Ware-zur-Person-Kommissioniersystem für Lager mit vielen Artikeln, das eine schnellere Auftragsfreigabe, höhere Produktivität an den Stationen und kürzere Laufwege ermöglicht.",
+  "Machine tending automation for factories that need line-side delivery, cobot integration, and mobile material flow around CNC or precision machining cells.": "Automatisierte Maschinenbeschickung für Werke, die Materialbereitstellung an der Linie, Cobot-Integration und mobile Materialflüsse rund um CNC- oder Präzisionsbearbeitungszellen benötigen."
 }

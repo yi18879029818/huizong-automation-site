@@ -927,7 +927,7 @@
   "Up to 1,000kg": "Jusqu'à 1 000 kg",
   "Up to 1.8m/s": "Jusqu'à 1,8 m/s",
   "SLAM reflector-free guidance": "Guidage sans réflecteur SLAM",
-  "Machine Tending Automation": "Automatisation de l'entretien des machines",
+  "Machine Tending Automation": "Automatisation de l'alimentation des machines",
   "Material Handling Case Study": "Étude de cas sur la manutention",
   "Picking Operations Case Study": "Étude de cas sur les opérations de prélèvement",
   "Composite mobile robotics": "Robotique mobile composite",
@@ -4948,5 +4948,11 @@
   "Learn how battery voltage varies in AGVs and AMRs, and how to select compatible motor drivers, DC/DC converters and onboard power equipment.": "Découvrez comment varie la tension des batteries des AGV et AMR et comment choisir des variateurs, des convertisseurs CC-CC et des équipements d’alimentation embarqués compatibles.",
   "Suggested": "À lire aussi",
   "Get in touch": "Entrer en contact",
-  "Discuss your warehouse automation project with our team.": "Parlez de votre projet d’automatisation d’entrepôt avec notre équipe."
+  "Discuss your warehouse automation project with our team.": "Parlez de votre projet d’automatisation d’entrepôt avec notre équipe.",
+  "Picking & Fulfillment": "Préparation et traitement des commandes",
+  "Goods-to-Person Picking System": "Système de préparation goods-to-person",
+  "Material transport between docks, storage, buffers and production stations using mapped routes and defined transfer points.": "Transport de matériaux entre les quais, les zones de stockage, les zones tampons et les postes de production sur des itinéraires définis avec des points de transfert identifiés.",
+  "Goods-to-person picking systems bring inventory to staffed stations and coordinate order release and replenishment.": "Les systèmes de préparation goods-to-person acheminent les articles vers les postes des opérateurs et coordonnent le lancement des commandes et le réapprovisionnement.",
+  "A goods-to-person picking system for high-SKU warehouses that need faster order release, better station productivity, and less walking across fulfillment zones.": "Un système de préparation goods-to-person pour les entrepôts à nombreuses références qui doivent accélérer le lancement des commandes, améliorer la productivité des postes et réduire les déplacements.",
+  "Machine tending automation for factories that need line-side delivery, cobot integration, and mobile material flow around CNC or precision machining cells.": "Automatisation de l'alimentation des machines pour les usines qui doivent coordonner l'approvisionnement en bord de ligne, les cobots et les flux mobiles autour des cellules CNC ou d'usinage de précision."
 }

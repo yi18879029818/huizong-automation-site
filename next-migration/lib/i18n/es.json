@@ -926,7 +926,7 @@
   "Up to 1,000kg": "Hasta 1.000 kg",
   "Up to 1.8m/s": "Hasta 1,8 m/s",
   "SLAM reflector-free guidance": "Guiado sin reflector SLAM",
-  "Machine Tending Automation": "Automatización de cuidado de máquinas",
+  "Machine Tending Automation": "Automatización de la alimentación de máquinas",
   "Material Handling Case Study": "Estudio de caso de manipulación de materiales",
   "Picking Operations Case Study": "Estudio de caso de operaciones de selección",
   "Composite mobile robotics": "Robótica móvil compuesta",
@@ -4947,5 +4947,11 @@
   "Learn how battery voltage varies in AGVs and AMRs, and how to select compatible motor drivers, DC/DC converters and onboard power equipment.": "Descubre cómo varía la tensión de las baterías de los AGV y AMR y cómo elegir controladores de motor, convertidores CC/CC y equipos de alimentación embarcados compatibles.",
   "Suggested": "Recomendados",
   "Get in touch": "Póngase en contacto",
-  "Discuss your warehouse automation project with our team.": "Hable con nuestro equipo sobre su proyecto de automatización de almacenes."
+  "Discuss your warehouse automation project with our team.": "Hable con nuestro equipo sobre su proyecto de automatización de almacenes.",
+  "Picking & Fulfillment": "Preparación y gestión de pedidos",
+  "Goods-to-Person Picking System": "Sistema de preparación de pedidos mercancía a persona",
+  "Material transport between docks, storage, buffers and production stations using mapped routes and defined transfer points.": "Transporte de materiales entre muelles, almacenes, zonas de espera y puestos de producción mediante rutas definidas y puntos de transferencia establecidos.",
+  "Goods-to-person picking systems bring inventory to staffed stations and coordinate order release and replenishment.": "Los sistemas de preparación de pedidos mercancía a persona llevan el inventario a estaciones atendidas por operarios y coordinan el lanzamiento de pedidos y la reposición.",
+  "A goods-to-person picking system for high-SKU warehouses that need faster order release, better station productivity, and less walking across fulfillment zones.": "Un sistema de preparación de pedidos mercancía a persona para almacenes con muchas referencias que necesitan acelerar el lanzamiento de pedidos, mejorar la productividad de las estaciones y reducir los desplazamientos.",
+  "Machine tending automation for factories that need line-side delivery, cobot integration, and mobile material flow around CNC or precision machining cells.": "Automatización de la atención de máquinas para fábricas que necesitan suministro a pie de línea, integración de cobots y flujo móvil de materiales alrededor de células CNC o de mecanizado de precisión."
 }
