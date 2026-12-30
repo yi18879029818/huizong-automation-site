@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-30 — Material Handling 与 Picking 页首
+
+- 状态：两页已统一常规字重标题、橙色按钮、白底面包屑与深蓝图上遮罩。Worker `123bc461-9619-4db7-9ca1-896a0c20bd99` 已部署。
+- 修改文件：`components/structured-catalog-pages.js`、`components/solution-asrs.css`。
+- 验证：两页正式实时桌面、手机页面返回 200，标题字号与颜色正确且无横向溢出。Solutions 和 ASRS 两页也返回 200，无乱码，用户确认显示正常。
+- 未解决问题：无本次页面改动相关问题。
+- 下一步：继续按用户反馈调整其余方案页。
+- 风险区域：页首样式由共享方案组件及其 CSS 提供，后续改动需核对 ASRS、Material Handling 与 Picking。
+
 ## 2026-12-30 — 本轮网站与博文发布
 
 - 状态：Solutions 与 ASRS 联系区已居中；ASRS 首屏已按参考图改为白底面包屑、全宽图片、图上文字、深蓝渐变和橙色主按钮；VDA 5050 博文英、法、德、西四语已发布。最终 Worker `af7f8deb-fd9d-47b8-b983-42060cabb723`。
