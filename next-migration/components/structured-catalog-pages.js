@@ -13,6 +13,7 @@ import TechnologyCapabilities from "@/components/products/TechnologyCapabilities
 import SpecificationCards from "@/components/products/SpecificationCards";
 import IntegrationArchitecture from "@/components/products/IntegrationArchitecture";
 import SolutionOverview from "@/components/solution-overview";
+import "./solution-asrs.css";
 
 function LiteYouTubeEmbed({
   title,
@@ -3549,9 +3550,136 @@ function CompositeMobileRobotBody() {
   );
 }
 
+function AsrsEditorialBody({ page }) {
+  const visuals = SOLUTION_DETAIL_VISUALS.asrs;
+  const features = (page.data.features || []).slice(0, 3);
+  const scenarios = page.data.scenarios || [];
+  const integrations = page.data.integrations || [];
+  const scenarioDescriptions = [
+    "Retrieves finished goods from assigned locations for transfer to outbound staging.",
+    "Holds components and raw materials until a production or replenishment task is released.",
+    "Uses a storage design selected for the required temperature range and load format."
+  ];
+  const integrationDescriptions = [
+    "WMS and WCS exchange inventory locations, storage tasks and retrieval status.",
+    "Control software sends tasks to storage equipment and confirms completion at each transfer point.",
+    "AGV handoffs require matched load carriers, station signals and traffic rules."
+  ];
+
+  return (
+    <Localized><main className="asrs-editorial">
+      <nav className="asrs-editorial-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span aria-hidden="true">/</span>
+        <Link href="/solutions">Solutions</Link><span aria-hidden="true">/</span>
+        <span aria-current="page">{page.data.title}</span>
+      </nav>
+
+      <section className="asrs-editorial-intro" aria-labelledby="asrs-editorial-title">
+        <div className="asrs-editorial-intro-copy">
+          <span className="asrs-editorial-kicker">Automated Storage</span>
+          <h1 id="asrs-editorial-title">{page.data.title}<span> - Automated Storage &amp; </span><span>Retrieval Systems</span></h1>
+          <p>{page.data.heroSummary || page.data.summary}</p>
+          <div className="asrs-editorial-intro-actions">
+            <Link href="/contact">Discuss Storage Requirements <span aria-hidden="true">↗</span></Link>
+            <Link href="/contact">Ask for Technical Specs <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+        <div className="asrs-editorial-intro-media">
+          <img src="/downloads/asrs-hero-wide.jpg" alt="ASRS background" fetchPriority="high" />
+        </div>
+      </section>
+
+      <section className="asrs-editorial-overview" aria-labelledby="asrs-editorial-overview-title">
+        <div>
+          <h2 id="asrs-editorial-overview-title">{page.data.kicker}</h2>
+          <p>{page.data.summary}</p>
+        </div>
+        <div className="asrs-editorial-metrics">
+          {(page.data.metrics || []).map((metric) => (
+            <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="asrs-editorial-features" aria-label="Automated Storage">
+        {features.map((feature, index) => (
+          <article key={feature.title}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="asrs-editorial-scenarios" aria-labelledby="asrs-editorial-scenarios-title">
+        <h2 id="asrs-editorial-scenarios-title">Application Scenarios</h2>
+        {scenarios.map((scenario, index) => (
+          <article className="asrs-editorial-scenario" key={scenario}>
+            <div className="asrs-editorial-scenario-media">
+              <img
+                src={visuals.scenarioImages[index % visuals.scenarioImages.length]}
+                alt={`${scenario} warehouse automation scenario`}
+                loading="lazy"
+              />
+            </div>
+            <div className="asrs-editorial-scenario-copy">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{scenario}</h3>
+              <p>{scenarioDescriptions[index] || page.data.summary}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="asrs-editorial-video" aria-labelledby="asrs-editorial-video-title">
+        <div>
+          <span className="asrs-editorial-kicker">Workflow Video</span>
+          <h2 id="asrs-editorial-video-title">See the ASRS workflow in motion</h2>
+          <p>See how storage equipment receives tasks, retrieves a load and hands it over to the next transport point.</p>
+        </div>
+        <div className="asrs-editorial-video-media">
+          <LiteYouTubeEmbed
+            title="ASRS workflow video"
+            videoId="mKTBrWqqYSw"
+            posterUrl="/assets/images/asrs-hero-1-1.webp"
+          />
+        </div>
+      </section>
+
+      <section className="asrs-editorial-integration" aria-labelledby="asrs-editorial-integration-title">
+        <div className="asrs-editorial-integration-media">
+          <img src={visuals.synergyImage} alt="ASRS system integration" loading="lazy" />
+        </div>
+        <div className="asrs-editorial-integration-copy">
+          <span className="asrs-editorial-kicker">Storage Equipment and Software</span>
+          <h2 id="asrs-editorial-integration-title">Storage and System Interfaces</h2>
+          {integrations.map((integration, index) => (
+            <div key={integration}>
+              <h3>{integration}</h3>
+              <p>{integrationDescriptions[index] || page.data.summary}</p>
+            </div>
+          ))}
+          <p className="asrs-editorial-interface-timing"><strong>Interface Timing</strong><span>Set per site</span></p>
+        </div>
+      </section>
+
+      <section className="asrs-editorial-contact">
+        <div>
+          <h2>Plan Storage for Your Site</h2>
+          <p>Share your load sizes, rack layout, inventory volume and target retrieval rate so the engineering team can review the system design.</p>
+          <button data-hsa-open-expert-modal="" type="button">Request a System Audit</button>
+        </div>
+      </section>
+    </main></Localized>
+  );
+}
+
 function SolutionDetailBody({ page }) {
   const slug = getSlug(page);
   const isAsrs = slug === "asrs";
+  if (isAsrs) {
+    return <AsrsEditorialBody page={page} />;
+  }
   if (slug === "material-handling") {
     return <Localized><MaterialHandlingBody /></Localized>;
   }
