@@ -20,6 +20,7 @@
   gap: 9px;
   align-items: center;
   margin-top: 26px;
+  padding-bottom: 20px;
   color: #777e88;
   font-size: 14px;
 }
@@ -47,10 +48,12 @@
 .asrs-editorial-intro {
   position: relative;
   isolation: isolate;
-  min-height: clamp(560px, 48vw, 700px);
+  width: 100%;
+  min-height: 560px;
+  margin-inline: 0;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  padding: 56px clamp(28px, 5vw, 72px);
+  padding-block: 56px;
   background: #14263a;
 }
 
@@ -58,7 +61,7 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(90deg, rgba(7, 22, 45, 0.9) 0%, rgba(7, 22, 45, 0.74) 42%, rgba(7, 22, 45, 0.15) 100%);
+  background: linear-gradient(90deg, rgba(5, 20, 54, 0.97) 0%, rgba(7, 28, 66, 0.79) 37%, rgba(7, 28, 66, 0.18) 100%);
   content: "";
 }
 
@@ -66,11 +69,12 @@
   position: relative;
   z-index: 2;
   min-width: 0;
-  max-width: 680px;
+  width: min(var(--hsa-standard-shell-width, 1440px), calc(100% - var(--hsa-standard-shell-gutter, 40px)));
+  margin-inline: auto;
 }
 
 .asrs-editorial-intro .asrs-editorial-kicker {
-  color: #b8ccff;
+  display: none;
 }
 
 .asrs-editorial-kicker {
@@ -82,8 +86,8 @@
 }
 
 .asrs-editorial-intro h1 {
-  max-width: 20ch;
-  margin: 0 0 36px;
+  max-width: 19ch;
+  margin: 0 0 28px;
   color: #fff;
   overflow-wrap: anywhere;
   font-size: clamp(34px, 3.2vw, 46px);
@@ -104,6 +108,7 @@
 }
 
 .asrs-editorial-intro p {
+  max-width: 54ch;
   color: #f1f5fa;
   overflow-wrap: anywhere;
 }
@@ -111,19 +116,34 @@
 .asrs-editorial-intro-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 28px;
-  margin-top: 34px;
+  gap: 12px 16px;
+  margin-top: 30px;
 }
 
 .asrs-editorial-intro-actions a {
   display: inline-flex;
   gap: 12px;
   align-items: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
   color: #fff;
   font-size: 16px;
   font-weight: 650;
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.asrs-editorial-intro-actions a:first-child {
+  border-color: #ff842b;
+  background: #ff842b;
+}
+
+.asrs-editorial-intro-actions a:first-child:hover {
+  border-color: #ed701c;
+  background: #ed701c;
+  color: #fff;
 }
 
 .asrs-editorial-intro-actions a:hover {
@@ -373,14 +393,13 @@
   }
 
   .asrs-editorial-intro {
-    gap: 32px;
-    padding-bottom: 64px;
+    min-height: 620px;
   }
 }
 
 @media (max-width: 760px) {
   .asrs-editorial-breadcrumb,
-  .asrs-editorial-intro,
+  .asrs-editorial-intro-copy,
   .asrs-editorial-overview,
   .asrs-editorial-features,
   .asrs-editorial-scenarios,
@@ -394,7 +413,7 @@
 
 @media (max-width: 600px) {
   .asrs-editorial-intro {
-    padding-block: 36px 64px;
+    padding-block: 48px;
   }
 
   .asrs-editorial-intro h1 {
