@@ -902,7 +902,7 @@ function ContextualPathways({ page }) {
       className={`border-y border-outline-variant/15 bg-surface-container-low py-10 ${isAsrsPathway ? "asrs-related-pathways" : ""}`}
       aria-label={isAsrsPathway ? "Related Pathways" : undefined}
     >
-      <div className="mx-auto flex max-w-screen-2xl flex-col gap-5 px-8 lg:flex-row lg:items-center lg:justify-between">
+      <div className={`mx-auto flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between ${isAsrsPathway ? "asrs-related-pathways-inner" : "max-w-screen-2xl px-8"}`}>
         <div>
           {!isAsrsPathway ? <span className="hsa-ui-kicker">Related Pathways</span> : null}
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-on-surface-variant">
