@@ -3,6 +3,31 @@
   color: #111820;
 }
 
+.material-handling-hero {
+  height: auto;
+  min-height: 560px;
+  padding-block: 56px;
+}
+
+.material-handling-hero-title {
+  max-width: 19ch;
+  margin-bottom: 28px;
+  font-size: clamp(34px, 3.2vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.material-handling-hero-button {
+  background: #ff842b;
+  font-weight: 600;
+}
+
+.material-handling-hero-button:hover {
+  background: #ed701c;
+}
+
 .asrs-editorial-breadcrumb,
 .asrs-editorial-intro,
 .asrs-editorial-overview,

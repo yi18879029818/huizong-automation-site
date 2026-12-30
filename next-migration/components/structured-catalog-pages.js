@@ -4674,12 +4674,12 @@ function MaterialHandlingBody() {
   return (
     <Localized><main>
       {" "}
-      <section className="relative h-[870px] flex items-center overflow-hidden bg-primary">
+      <section className="material-handling-hero relative flex items-center overflow-hidden bg-primary">
         {" "}
         <div className="absolute inset-0 z-0">
           {" "}
           <img
-            className="w-full h-full object-cover opacity-40 mix-blend-multiply"
+            className="w-full h-full object-cover"
             src="/downloads/material-handling-hero-wide.png"
             alt="Modern automated warehouse"
           />{" "}
@@ -4691,7 +4691,7 @@ function MaterialHandlingBody() {
             {" "}
             System Integration{" "}
           </span>{" "}
-          <h1 className="font-headline text-6xl md:text-8xl font-extrabold text-white tracking-tighter leading-[0.9] max-w-4xl mb-8">
+          <h1 className="material-handling-hero-title font-headline text-white">
             {" "}
             Material Handling{" "}
           </h1>{" "}
@@ -4703,7 +4703,7 @@ function MaterialHandlingBody() {
           <div className="mt-12 flex gap-4">
             {" "}
             <button
-              className="bg-secondary text-white px-8 py-4 rounded-md font-bold flex items-center gap-2 hover:bg-secondary-container transition-colors"
+              className="material-handling-hero-button text-white px-8 py-4 rounded-md flex items-center gap-2 transition-colors"
               data-hsa-open-expert-modal=""
               type="button"
             >
