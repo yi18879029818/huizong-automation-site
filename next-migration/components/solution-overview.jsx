@@ -43,6 +43,7 @@ export default function SolutionOverview({ page }) {
       metrics: cmsCard?.metrics || []
     };
   });
+  const metrics = page.data.metrics || [];
   const capabilities = page.data.capabilities || [];
 
   return (
@@ -59,22 +60,15 @@ export default function SolutionOverview({ page }) {
           <p>{page.data.summary}</p>
           <p>Each project starts with the current workflow and site constraints, then moves through layout review, interface planning, installation and commissioning.</p>
         </div>
-        <div className="solution-editorial-flow">
-          <div
-            className="solution-editorial-video"
-            data-lite-youtube="0wC9z_BRhcs"
-            data-embed-url="https://www.youtube-nocookie.com/embed/0wC9z_BRhcs?autoplay=1&rel=0"
-          >
-            <button type="button" aria-label="Play Warehouse automation solutions video">
-              <img alt="" src="/downloads/home-video-poster-optimized.jpg" />
-              <span className="solution-editorial-video-shade" aria-hidden="true" />
-              <span className="solution-editorial-video-play" aria-hidden="true">
-                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M8 6.5v11l9-5.5-9-5.5Z" /></svg>
-              </span>
-            </button>
-            <noscript>
-              <a href="https://www.youtube.com/watch?v=0wC9z_BRhcs" target="_blank" rel="noreferrer">Watch the warehouse automation solutions video on YouTube</a>
-            </noscript>
+        <div className="solution-editorial-metrics" aria-label="System Overview">
+          <h2>System Overview</h2>
+          <div className="solution-editorial-metrics-grid">
+            {metrics.map((metric) => (
+              <div key={metric.label}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
