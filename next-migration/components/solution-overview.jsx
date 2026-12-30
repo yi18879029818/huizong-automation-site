@@ -5,26 +5,20 @@ import { meta as asrsMeta } from "@/content/solutions/asrs.mdx";
 import { meta as materialHandlingMeta } from "@/content/solutions/material-handling.mdx";
 import { meta as pickingMeta } from "@/content/solutions/picking.mdx";
 import { meta as softwareMeta } from "@/content/solutions/software.mdx";
-import { meta as goodsToPersonMeta } from "@/content/solutions/goods-to-person-picking-system.mdx";
-import { meta as machineTendingMeta } from "@/content/solutions/machine-tending-automation.mdx";
 import "./solution-overview.css";
 
 const SOLUTION_DEFAULTS = [
   ["asrs", asrsMeta],
   ["material-handling", materialHandlingMeta],
   ["picking", pickingMeta],
-  ["software", softwareMeta],
-  ["goods-to-person-picking-system", goodsToPersonMeta],
-  ["machine-tending-automation", machineTendingMeta]
+  ["software", softwareMeta]
 ];
 
 const SOLUTION_IMAGES = {
   asrs: "/assets/images/asrs-hero-1-1.webp",
   "material-handling": "/downloads/material-handling-hero-wide.png",
   picking: "/downloads/picking-hero-wide.png",
-  software: "/assets/images/software-card-1.webp",
-  "goods-to-person-picking-system": "/assets/images/picking-home.webp",
-  "machine-tending-automation": "/assets/images/cmr-hero-complete.webp"
+  software: "/assets/images/software-card-1.webp"
 };
 
 const CAPABILITY_DESCRIPTIONS = [
