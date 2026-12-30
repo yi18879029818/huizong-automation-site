@@ -45,6 +45,8 @@
 }
 
 .asrs-editorial-intro {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 42px;
   padding-block: 36px 86px;
 }
 
@@ -57,7 +59,7 @@
 }
 
 .asrs-editorial-intro h1 {
-  max-width: 16ch;
+  max-width: 26ch;
   margin: 0 0 36px;
   font-size: clamp(34px, 3.2vw, 46px);
   font-weight: 550;
@@ -107,7 +109,7 @@
 .asrs-editorial-intro-media img {
   display: block;
   width: 100%;
-  aspect-ratio: 1.52;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
