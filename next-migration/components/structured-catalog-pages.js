@@ -4673,6 +4673,11 @@ function MachineTendingAutomationBody({ page }) {
 function MaterialHandlingBody() {
   return (
     <Localized><main>
+      <nav className="asrs-editorial-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span aria-hidden="true">/</span>
+        <Link href="/solutions">Solutions</Link><span aria-hidden="true">/</span>
+        <span aria-current="page">Material Handling</span>
+      </nav>
       {" "}
       <section className="material-handling-hero relative flex items-center overflow-hidden bg-primary">
         {" "}
