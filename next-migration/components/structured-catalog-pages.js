@@ -3577,7 +3577,7 @@ function AsrsEditorialBody({ page }) {
       <section className="asrs-editorial-intro" aria-labelledby="asrs-editorial-title">
         <div className="asrs-editorial-intro-copy">
           <span className="asrs-editorial-kicker">Automated Storage</span>
-          <h1 id="asrs-editorial-title">{page.data.title}<span> - Automated Storage &amp; </span><span>Retrieval Systems</span></h1>
+          <h1 id="asrs-editorial-title">{page.data.title}<span> - </span><span>Automated Storage &amp; Retrieval Systems</span></h1>
           <p>{page.data.heroSummary || page.data.summary}</p>
           <div className="asrs-editorial-intro-actions">
             <Link href="/contact">Discuss Storage Requirements <span aria-hidden="true">↗</span></Link>
