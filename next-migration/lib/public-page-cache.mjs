@@ -21,7 +21,10 @@ export function publicCacheKey(request) {
   const accept = request.headers.get("accept") || "*/*";
   if (path !== "/sitemap.xml" && !/text\/html|\*\/\*/i.test(accept)) return null;
   url.search = "";
-  url.searchParams.set("__coolyne_cache", cacheVersion);
+  const version = path === "/solutions/material-handling" || path === "/solutions/picking"
+    ? "20261230-solutions-hero"
+    : cacheVersion;
+  url.searchParams.set("__coolyne_cache", version);
   return new Request(url.toString());
 }
 
