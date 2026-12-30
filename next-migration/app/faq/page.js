@@ -1,10 +1,12 @@
 import PageLocaleBoundary from "@/components/page-locale-boundary";
-import { getLocale, getLocaleRoutes, localizeMetadata, localizeSchema } from "@/lib/i18n/server";
+import { getLocale, getLocaleRoutes, localizeMetadata, localizeSchema, translateText } from "@/lib/i18n/server";
 
 import { Localized } from "@/components/localized";
 import Link from "next/link";
 import { CmsPageShell } from "@/components/cms-page-shell";
 import { SITE_URL } from "@/lib/site-config";
+import "../blog/[slug]/blog-detail.css";
+import "./faq.css";
 
 const FAQ_PAGE_TITLE = "Frequently Asked Questions About Warehouse Automation and AGV Systems";
 
@@ -174,122 +176,60 @@ export default async function FaqPage() {
   const schema = localizeSchema({ ...FAQ_JSON_LD, inLanguage: "en" }, locale, await getLocaleRoutes(locale));
   return (
     <PageLocaleBoundary><Localized><CmsPageShell currentSection="faq">
-      <main className="shell-main">
+      <main className="blog-reading-main faq-reading-main">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
-        <section className="hero-panel is-detail faq-hero-panel">
-          <div className="faq-hero-layout">
-            <div className="hero-copy faq-hero-copy">
-              <span className="eyebrow">FAQ</span>
-              <h1>{FAQ_PAGE_TITLE}</h1>
-              <p>
-                Explore practical answers around AGV selection, ASRS integration, pallet
-                handling, project delivery, customization, and after-sales support for
-                warehouse automation projects.
-              </p>
-              <nav className="faq-topic-row" aria-label="FAQ categories">
-                {FAQ_CATEGORIES.map((category) => (
-                  <a className="faq-topic-chip" href={`#${category.id}`} key={category.id}>
-                    {category.title}
-                  </a>
-                ))}
-              </nav>
-            </div>
-            <div className="faq-hero-aside">
-              <div className="faq-hero-card faq-hero-card-muted">
-                <span className="card-label">Buyer Focus</span>
-                <p>
-                  This page is designed for factories, warehouses, and system planners comparing
-                  AGV and automation options before a formal inquiry.
-                </p>
-              </div>
-              <div className="faq-hero-card">
-                <span className="card-label">Next Step</span>
-                <p>
-                  If your application involves non-standard pallets, rack interfaces, throughput
-                  targets, or software integration, share the project brief and we can recommend
-                  a suitable solution path.
-                </p>
-                <div className="faq-hero-cta-stack">
-                  <Link className="link-chip" href="/contact">
-                    Contact coolyne
-                  </Link>
-                  <Link className="link-chip link-chip-accent" href="/contact">
-                    Speak With An Expert
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="section-panel faq-section-panel">
-          <div className="faq-page-grid">
-            <aside className="faq-sidebar">
-              <div className="faq-sidebar-card">
-                <span className="card-label">Browse Topics</span>
-                <h2>Procurement questions, organized by project stage.</h2>
-                <p>
-                  Start with the product and workflow topics below, then contact the team if you
-                  need layout review, interface planning, or a customized proposal.
-                </p>
-                <div className="faq-category-nav">
-                  {FAQ_CATEGORIES.map((category) => (
-                    <a className="faq-category-link" href={`#${category.id}`} key={category.id}>
-                      <span>{category.title}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div className="faq-sidebar-card faq-sidebar-card-outline">
-                <span className="card-label">Need A Proposal</span>
-                <p>
-                  For pallet handling flow, ASRS transfer points, software interface definition,
-                  or on-site constraints, our sales and engineering team can review the project
-                  directly with you.
-                </p>
-                <div className="faq-sidebar-actions">
-                  <Link className="hero-button faq-sidebar-button" href="/contact">
-                    Speak With An Expert
-                  </Link>
-                  <Link className="secondary-button faq-sidebar-button" href="/contact">
-                    Contact coolyne
-                  </Link>
-                </div>
-              </div>
-            </aside>
-            <div className="faq-content-column">
+        <nav aria-label="Breadcrumb" className="blog-reading-breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link aria-current="page" href="/faq">FAQ</Link>
+        </nav>
+        <div className="blog-reading-article faq-reading-article">
+          <header className="blog-reading-header faq-reading-header">
+            <h1>{FAQ_PAGE_TITLE}</h1>
+            <p>
+              Explore practical answers around AGV selection, ASRS integration, pallet
+              handling, project delivery, customization, and after-sales support for
+              warehouse automation projects.
+            </p>
+          </header>
+          <nav className="faq-reading-topics" aria-label="Browse Topics">
+            <h2>Browse Topics</h2>
+            <div className="faq-reading-topic-links">
               {FAQ_CATEGORIES.map((category) => (
-                <section className="faq-category-section" id={category.id} key={category.id}>
-                  <div className="faq-section-header">
-                    <span className="card-label">{category.title}</span>
-                    <h2>{category.title}</h2>
-                    <p>{category.intro}</p>
-                  </div>
-                  <div className="faq-accordion-list">
-                    {category.items.map((item, index) => (
-                      <details
-                        className="faq-accordion-item"
-                        key={`${category.id}-${index}`}
-                        open={index === 0}
-                      >
-                        <summary>
-                          <span className="faq-accordion-index">Q{index + 1}</span>
-                          <span className="faq-accordion-question">{item.question}</span>
-                          <span className="faq-accordion-toggle" aria-hidden="true" />
-                        </summary>
-                        <div className="faq-accordion-body">
-                          <div className="mdx-prose">
-                            <p>{item.answer}</p>
-                          </div>
-                        </div>
-                      </details>
-                    ))}
-                  </div>
-                </section>
+                <a href={`#${category.id}`} key={category.id}>{category.title}</a>
               ))}
             </div>
+          </nav>
+          <div className="faq-reading-sections">
+            {FAQ_CATEGORIES.map((category) => (
+              <section className="faq-reading-section" id={category.id} key={category.id}>
+                <header>
+                  <h2>{category.title}</h2>
+                  <p>{category.intro}</p>
+                </header>
+                <div className="faq-reading-questions">
+                  {category.items.map((item, index) => (
+                    <details key={`${category.id}-${index}`} open={index === 0}>
+                      <summary>
+                        <span>{item.question}</span>
+                        <span className="faq-reading-toggle" aria-hidden="true" />
+                      </summary>
+                      <p>{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+        <section className="blog-reading-contact">
+          <div className="blog-reading-contact-inner">
+            <h2>{translateText("Get in touch", locale)}</h2>
+            <p>{translateText("Discuss your warehouse automation project with our team.", locale)}</p>
+            <Link href="/contact">{translateText("Speak With An Expert", locale)}</Link>
           </div>
         </section>
       </main>
