@@ -1,5 +1,12 @@
 # HANDOFF
 
+## 2026-12-31 — 导航高度与方案头图对齐
+
+- 状态：代码 0fb5279 已合入 main，生产 Worker 084871b1-8724-41f6-813f-c5072c1aa3bd 承载 100% 流量。
+- 修改：app/globals.css 缩短导航及调整手机菜单高度，components/structured-catalog-pages.js 与 components/solution-asrs.css 让 Material Handling、Picking、Software 共用 ASRS 宽度规则，lib/public-page-cache.mjs 更新缓存版本。
+- 验证：31 项测试通过，OpenNext 构建成功。四语 Solutions 总览、四个方案详情和 Contact 共 24 个 URL 均为 200，1880、1280、390px 下导航高 70px，标题与 Logo 左边缘偏差 0px。另查英文首页、Blog、FAQ 导航高度正常。
+- 风险及后续：刚发布时两条旧 CSS 请求 404，完整复测未复现。后续发布检查旧资源过渡及移动端菜单。历史 Worker 9ed5e0a8 查询返回 404，实测对照为发布前线上版本 20a8fc12。
+
 ## 2026-12-31 — Contact 头图和语言菜单
 
 - 状态：Contact 头图已与 ASRS 风格一致；语言下拉菜单文字恢复可见。Worker `35f0418c-7337-4b13-bbde-0ce618ba1161` 已部署。
