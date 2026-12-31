@@ -5614,7 +5614,7 @@ function SoftwareBody() {
           />{" "}
           <div className="absolute inset-0 software-editorial-hero-overlay" />{" "}
         </div>{" "}
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-8 lg:px-10 py-16 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="relative z-10 max-w-screen-2xl mx-auto px-8 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
           {" "}
           <div className="flex flex-col max-w-[44rem] py-8 lg:py-10">
             {" "}

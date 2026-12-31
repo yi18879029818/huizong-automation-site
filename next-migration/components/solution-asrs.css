@@ -11,6 +11,11 @@
   padding-block: 56px;
 }
 
+.software-editorial-hero {
+  height: 560px;
+  min-height: 560px;
+}
+
 .material-handling-hero-overlay,
 .picking-editorial-hero-overlay,
 .software-editorial-hero-overlay {
@@ -432,6 +437,11 @@
   }
 
   .asrs-editorial-intro {
+    min-height: 620px;
+  }
+
+  .software-editorial-hero {
+    height: 620px;
     min-height: 620px;
   }
 }
