@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-31 — Contact 头图和语言菜单
+
+- 状态：Contact 头图已与 ASRS 风格一致；语言下拉菜单文字恢复可见。Worker `35f0418c-7337-4b13-bbde-0ce618ba1161` 已部署。
+- 修改文件：`components/structured-static-pages.js`、`app/globals.css`、`lib/public-page-cache.mjs`。
+- 验证：`npm test` 31 项和构建通过；正式站四语 Contact 桌面、手机均为 200，头图分别为 560px、620px，橙色按钮文案已翻译；Software 与 Blog 语言菜单四项可读，无 CSS/JS 404 或横向溢出。
+- 未解决问题：无本次改动相关的已知线上问题。
+- 下一步：后续修改公共页首时复查四语及手机宽度，发布时同步更新公共 HTML 缓存版本。
+- 风险区域：Contact 头图复用 ASRS 样式类，两页共用的 CSS 调整需一起验证。
+
 ## 2026-12-31 — 全站深色导航栏
 
 - 状态：公共页和博文页顶部导航已统一为深色参考风格，白色 Coolyne 标志及橙色咨询按钮保持全站一致。Worker `6d05ca3e-d017-4700-a282-bc7b168c4aca` 已部署。
