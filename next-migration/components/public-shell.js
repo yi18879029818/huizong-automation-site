@@ -50,12 +50,6 @@ function getPageKey(page) {
 function DesktopNavigation({ currentSection }) {
   return (
     <Localized><nav aria-label="Main Navigation" className="hsa-top-nav">
-      <NavLink
-        className={`hsa-top-link${currentSection === "home" ? " hsa-top-active" : ""}`}
-        href="/"
-      >
-        Home
-      </NavLink>
       {NAV_SECTIONS.map((section) => (
         <details
           className={`hsa-top-group${currentSection === section.key ? " hsa-top-active" : ""}`}
@@ -135,7 +129,7 @@ function Header({ currentSection }) {
               alt="coolyne logo"
               decoding="async"
               fetchPriority="high"
-              src="/assets/logo/coolyne-logo-transparent.png"
+              src="/assets/logo/coolyne-logo-white.png"
               width="635"
               height="460"
             />

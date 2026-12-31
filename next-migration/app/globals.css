@@ -1,4 +1,4 @@
-@import url("/assets/site-shell.css?v=20261231-brand-social");
+@import url("/assets/site-shell.css?v=20261231-dark-header");
 @import url("/assets/site-icons.css?v=20260608-blog-stability-2");
 
 @tailwind base;
@@ -712,6 +712,10 @@ body.antialiased {
 html[lang="de"] .hsa-top-nav, html[lang="fr"] .hsa-top-nav, html[lang="es"] .hsa-top-nav { gap: 12px; font-size: 12px; letter-spacing: .02em; }
 @media (max-width: 1279px) { html:not([lang="en"]) .hsa-header .hsa-cta { display: none; } }
 @media (max-width: 767px) { .language-switcher { margin-left: auto; } .language-switcher summary { padding: 8px 6px; font-size: 12px; } }
+.hsa-header .language-switcher { color: #f0f5fc; margin-left: 0; }
+.hsa-header .language-switcher summary { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.04); color: #f0f5fc; border-radius: 5px; }
+.hsa-header .language-switcher summary:hover { background: rgba(255,255,255,.1); }
+@media (max-width: 1280px) { .hsa-header .language-switcher { margin-left: auto; } }
 
 html:not([lang="en"]) .forklift-hero-inner > *,
 html:not([lang="en"]) .hsa-ui-grid > * { min-width: 0; }

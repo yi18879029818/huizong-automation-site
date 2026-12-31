@@ -1596,17 +1596,12 @@
       return;
     }
 
-    var summaryRouteMap = {
-      products: "products",
-      solutions: "solutions",
-      "case studies": "case-studies"
-    };
-
     function closeOthers(current) {
       groups.forEach(function (group) {
         if (group !== current) {
           window.clearTimeout(group.__hsaCloseTimer);
           group.removeAttribute("open");
+          group.__hsaClickedOpen = false;
         }
       });
     }
@@ -1620,6 +1615,7 @@
       clearCloseTimer(group);
       group.__hsaCloseTimer = window.setTimeout(function () {
         group.removeAttribute("open");
+        group.__hsaClickedOpen = false;
       }, 220);
     }
 
@@ -1627,15 +1623,13 @@
       groups.forEach(function (group) {
         clearCloseTimer(group);
         group.removeAttribute("open");
+        group.__hsaClickedOpen = false;
       });
     }
 
     groups.forEach(function (group) {
       var summary = group.querySelector("summary");
       var dropdown = group.querySelector(".hsa-dropdown");
-      var summaryText = summary ? normalize(summary.textContent) : "";
-      var routeKey = summaryRouteMap[summaryText];
-
       group.addEventListener("toggle", function () {
         if (group.open) {
           closeOthers(group);
@@ -1658,6 +1652,19 @@
           closeOthers(group);
           group.setAttribute("open", "open");
         });
+
+        summary.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          clearCloseTimer(group);
+          if (group.open && group.__hsaClickedOpen) {
+            group.removeAttribute("open");
+            group.__hsaClickedOpen = false;
+          } else {
+            closeOthers(group);
+            group.setAttribute("open", "open");
+            group.__hsaClickedOpen = true;
+          }
+        });
       }
 
       if (dropdown) {
@@ -1668,13 +1675,6 @@
 
         dropdown.addEventListener("pointerleave", function () {
           scheduleClose(group);
-        });
-      }
-
-      if (summary && routeKey) {
-        summary.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          goto(routeKey);
         });
       }
     });

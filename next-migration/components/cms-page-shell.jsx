@@ -4,6 +4,26 @@ import { Localized } from "@/components/localized";
 import Link from "next/link";
 import { NAV_SECTIONS } from "@/lib/navigation";
 
+function MobileNavigation() {
+  return (
+    <Localized><div className="hsa-mobile-menu" id="hsa-mobile-menu">
+      <Link prefetch={false} href="/">Home</Link>
+      {NAV_SECTIONS.map((section) => (
+        <details key={section.key}>
+          <summary>{section.label}</summary>
+          {section.items.map((item) => (
+            <Link prefetch={false} href={item.href} key={item.href}>{item.label}</Link>
+          ))}
+        </details>
+      ))}
+      <Link prefetch={false} href="/about">About</Link>
+      <Link prefetch={false} href="/blog">Blog</Link>
+      <Link prefetch={false} href="/faq">FAQ</Link>
+      <Link prefetch={false} href="/contact">Contact</Link>
+    </div></Localized>
+  );
+}
+
 function Header({ currentSection }) {
   return (
     <Localized><header className="hsa-header">
@@ -14,19 +34,13 @@ function Header({ currentSection }) {
               alt="coolyne logo"
               decoding="async"
               fetchPriority="high"
-              src="/assets/logo/coolyne-logo-transparent.png"
+              src="/assets/logo/coolyne-logo-white.png"
               width="635"
               height="460"
             />
           </span>
         </Link>
         <nav aria-label="Main Navigation" className="hsa-top-nav">
-          <Link prefetch={false}
-            className={`hsa-top-link${currentSection === "home" ? " hsa-top-active" : ""}`}
-            href="/"
-          >
-            Home
-          </Link>
           {NAV_SECTIONS.map((section) => (
             <details
               className={`hsa-top-group${currentSection === section.key ? " hsa-top-active" : ""}`}
@@ -42,7 +56,7 @@ function Header({ currentSection }) {
               </div>
             </details>
           ))}
-          <Link prefetch={false} className="hsa-top-link" href="/about">
+          <Link prefetch={false} className={`hsa-top-link${currentSection === "about" ? " hsa-top-active" : ""}`} href="/about">
             About
           </Link>
           <Link prefetch={false}
@@ -57,7 +71,7 @@ function Header({ currentSection }) {
           >
             FAQ
           </Link>
-          <Link prefetch={false} className="hsa-top-link" href="/contact">
+          <Link prefetch={false} className={`hsa-top-link${currentSection === "contact" ? " hsa-top-active" : ""}`} href="/contact">
             Contact
           </Link>
         </nav>
@@ -65,7 +79,16 @@ function Header({ currentSection }) {
           Speak With An Expert
         </Link>
         <LanguageSwitcher />
+        <button
+          aria-controls="hsa-mobile-menu"
+          aria-expanded="false"
+          className="hsa-mobile-toggle"
+          type="button"
+        >
+          Menu
+        </button>
       </div>
+      <MobileNavigation />
     </header></Localized>
   );
 }

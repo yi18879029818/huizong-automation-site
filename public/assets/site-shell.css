@@ -1401,3 +1401,115 @@ body[data-page-key="home"] .page-content > section:first-child > .container.mx-a
     width:100%;
   }
 }
+
+/* Dark global navigation, matching the compact reference layout. */
+.hsa-header{
+  background:#061a2f;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  backdrop-filter:none;
+  box-shadow:0 8px 24px rgba(3,17,35,.12);
+}
+
+.hsa-header-inner{
+  gap:24px;
+  min-height:84px;
+}
+
+.hsa-top-nav{
+  gap:2px;
+}
+
+.hsa-top-link,
+.hsa-top-group>summary{
+  min-height:44px;
+  padding:0 11px;
+  border-radius:4px;
+  color:#e9f1fb;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.015em;
+  white-space:nowrap;
+}
+
+.hsa-top-group>summary{
+  gap:8px;
+}
+
+.hsa-top-group>summary::after{
+  width:6px;
+  height:6px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  content:"";
+  transform:translateY(-2px) rotate(45deg);
+}
+
+.hsa-top-link:hover,
+.hsa-top-group>summary:hover,
+.hsa-top-link.hsa-top-active,
+.hsa-top-group.hsa-top-active>summary,
+.hsa-top-group[open]>summary{
+  background:rgba(255,255,255,.1);
+  color:#fff;
+}
+
+.hsa-dropdown{
+  top:calc(100% + 12px);
+  border-radius:8px;
+  box-shadow:0 20px 42px rgba(3,17,35,.28);
+}
+
+.hsa-cta{
+  min-height:44px;
+  border-radius:5px;
+  background:#ff842b;
+  box-shadow:none;
+  font-size:13px;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+
+.hsa-cta:hover{
+  background:#ed701c;
+}
+
+@media (max-width:1280px){
+  .hsa-top-nav,
+  .hsa-header .hsa-cta{
+    display:none;
+  }
+
+  .hsa-mobile-toggle{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:42px;
+    padding:0 16px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:5px;
+    background:transparent;
+    color:#fff;
+    font:600 13px/1 Inter,sans-serif;
+    letter-spacing:.02em;
+    cursor:pointer;
+  }
+
+  .hsa-mobile-menu.open{
+    display:grid;
+    gap:10px;
+    max-height:calc(100vh - 84px);
+    overflow-y:auto;
+    border-top:1px solid rgba(255,255,255,.12);
+    background:#061a2f;
+    padding:0 16px 18px;
+  }
+
+  .hsa-mobile-menu>a,
+  .hsa-mobile-menu summary,
+  .hsa-mobile-menu details a{
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:5px;
+    background:rgba(255,255,255,.05);
+    color:#f0f5fc;
+  }
+}
