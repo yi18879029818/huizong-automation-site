@@ -1793,6 +1793,10 @@
 
       localizeInsertedContent(news);
       inner.appendChild(news);
+      if (introCol) {
+        var social = news.querySelector(".hsa-social");
+        if (social) introCol.appendChild(social);
+      }
     });
   }
 
