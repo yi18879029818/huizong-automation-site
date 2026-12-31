@@ -264,7 +264,7 @@ body[data-page-key="home"] .page-content > section:first-child > .container.mx-a
 .hsa-news-form{
   display:grid;
   gap:10px;
-  margin:4px 0 8px;
+  margin:4px 0 0;
   padding:18px;
   border:1px solid rgba(255,255,255,.08);
   border-radius:22px;
@@ -361,21 +361,18 @@ body[data-page-key="home"] .page-content > section:first-child > .container.mx-a
 }
 
 .hsa-social{
-  display:grid;
-  gap:16px;
-  margin-top:2px;
+  width:100%;
+  margin-top:0;
 }
 
-.hsa-social h4{
-  font-size:1.35rem;
-}
-
-.hsa-footer-signup .hsa-social h4{
-  display:block;
+.hsa-footer-signup .hsa-form-status:empty{
+  display:none;
 }
 
 .hsa-social-links{
   display:flex;
+  width:100%;
+  justify-content:flex-end;
   gap:12px;
   flex-wrap:wrap;
 }
@@ -412,6 +409,10 @@ body[data-page-key="home"] .page-content > section:first-child > .container.mx-a
 }
 
 @media (max-width:1100px){
+  .hsa-social-links{
+    justify-content:flex-start;
+  }
+
   .hsa-footer-inner{
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
     overflow-wrap:anywhere;

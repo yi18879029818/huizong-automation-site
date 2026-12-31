@@ -81,7 +81,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/assets/site-shell.css?v=20261216-mobile-footer" as="style" />
+        <link rel="preload" href="/assets/site-shell.css?v=20261230-social-footer" as="style" />
         <link rel="preload" href="/assets/site-icons.css?v=20260608-blog-stability-2" as="style" />
         <link
           rel="preload"
@@ -109,7 +109,7 @@ export default async function RootLayout({ children }) {
             })(window,document,'script','dataLayer','${GTM_ID}');
           `}
         </Script>
-        <Script src="/assets/site-shell.min.js?v=20261121-i18n" strategy="afterInteractive" />
+        <Script src="/assets/site-shell.min.js?v=20261230-social-footer" strategy="afterInteractive" />
         <Script src="/assets/site-motion.js?v=20261204-localized-blog" strategy="afterInteractive" />
       </head>
       <body className="antialiased" suppressHydrationWarning>

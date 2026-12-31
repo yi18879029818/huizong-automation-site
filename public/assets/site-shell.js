@@ -1766,7 +1766,6 @@
           '<button class="hsa-news-submit" type="submit">Subscription</button>' +
         "</form>" +
         '<div class="hsa-social">' +
-          "<h4>Follow Us</h4>" +
           '<div class="hsa-social-links">' +
             '<a class="hsa-social-link" href="https://www.facebook.com/people/Robotlyne/61585733840584/" aria-label="Facebook" target="_blank" rel="noreferrer">' +
               '<span class="hsa-social-icon" aria-hidden="true">' +

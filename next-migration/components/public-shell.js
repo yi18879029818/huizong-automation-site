@@ -265,7 +265,6 @@ function Footer() {
             <button className="hsa-news-submit" type="submit">Subscription</button>
           </form>
           <div className="hsa-social">
-            <h4>Follow Us</h4>
             <div className="hsa-social-links">
               <NavLink
                 className="hsa-social-link"
