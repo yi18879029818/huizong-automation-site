@@ -4690,7 +4690,7 @@ function MaterialHandlingBody() {
           />{" "}
           <div className="absolute inset-0 material-handling-hero-overlay" />{" "}
         </div>{" "}
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-8 w-full">
+        <div className="solution-hero-inner relative z-10">
           {" "}
           <span className="label-md tracking-[0.2em] text-secondary font-bold mb-4 block">
             {" "}
@@ -5200,7 +5200,7 @@ function PickingBody() {
           />{" "}
           <div className="absolute inset-0 picking-editorial-hero-overlay" />{" "}
         </div>{" "}
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="solution-hero-inner relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {" "}
           <div className="lg:col-span-7">
             {" "}
@@ -5614,7 +5614,7 @@ function SoftwareBody() {
           />{" "}
           <div className="absolute inset-0 software-editorial-hero-overlay" />{" "}
         </div>{" "}
-        <div className="relative z-10 max-w-screen-2xl mx-auto px-8 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="solution-hero-inner relative z-10 grid lg:grid-cols-2 gap-12 items-center">
           {" "}
           <div className="flex flex-col max-w-[44rem] py-8 lg:py-10">
             {" "}

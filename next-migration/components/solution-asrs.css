@@ -47,6 +47,7 @@
   background: #ed701c;
 }
 
+.solution-hero-inner,
 .asrs-editorial-breadcrumb,
 .asrs-editorial-intro,
 .asrs-editorial-overview,
@@ -447,6 +448,7 @@
 }
 
 @media (max-width: 760px) {
+  .solution-hero-inner,
   .asrs-editorial-breadcrumb,
   .asrs-editorial-intro-copy,
   .asrs-editorial-overview,

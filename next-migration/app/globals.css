@@ -741,6 +741,9 @@ html:not([lang="en"]) .hsa-home-hero-copy .hsa-ui-hero-title {
   hyphens: auto;
 }
 
+.hsa-header .hsa-header-inner { min-height: 69px; }
+.hsa-header .hsa-mobile-menu.open { max-height: calc(100dvh - 70px); }
+
 .hsa-brand--full .hsa-brand-mark {
   width: 72px;
   flex-basis: 72px;
