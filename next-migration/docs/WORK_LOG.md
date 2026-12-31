@@ -1,5 +1,15 @@
 # Work Log
 
+## 2026-12-31 — 页脚社交图标移至订阅区下方
+
+- 在公共页脚与博文页脚中移除 Follow Us 标题，三个社交图标紧接订阅表单。桌面图标靠订阅区右边界，手机按订阅区左边界排列。公共资源目录的 `site-shell.css` 和 `site-shell.js` 是构建时同步的源文件，已一并修改并更新资源版本号。代码 `2376075` 先进入 main，Worker `6b3d1b6c-46ba-42e4-bdaa-174807349abe` 已部署。
+- 正式站 Solutions 与 Blog 页脚的普通和刷新网址均返回 200。桌面与手机各有三个图标，无 Follow Us，图标与表单间距 12px，页面无横向溢出。
+
+## 2026-12-30 — Software 页首统一
+
+- Software 页首沿用方案详情页的白底面包屑、全宽图片、深蓝遮罩、常规字重标题和 Coolyne 橙色按钮。标题中的 Software 改为白色以保证对比。代码 `12c0fb2` 进入 main 后，Worker `6d57a94f-0c51-4bad-8c65-dfe55ad602b3` 已部署。
+- 本地桌面预览与手机宽度检查通过；正式站英、法、德、西四语普通网址均返回 200，遮罩、面包屑和橙色按钮生效，手机无横向溢出。`lib/public-page-cache.mjs` 为此路由使用新缓存标识，普通网址直接获取新版。
+
 ## 2026-12-30 — Material Handling 与 Picking 页首排版
 
 - 将页首标题调整为与 ASRS 接近的字号并取消加粗，按钮改为 Coolyne 橙色，加入 Home / Solutions / Material Handling 白底面包屑。代码 `4785138` 和 `f11b80e` 已合入 main，Worker `c1454d37-19a2-4cb4-9f03-248d260618fb` 已部署。

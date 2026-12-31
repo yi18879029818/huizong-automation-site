@@ -1,5 +1,23 @@
 # HANDOFF
 
+## 2026-12-31 — 页脚社交入口
+
+- 状态：公共页和博文页脚的三个社交图标已置于右侧订阅区下方，Follow Us 已移除。Worker `6b3d1b6c-46ba-42e4-bdaa-174807349abe` 已部署。
+- 修改文件：`components/public-shell.js`、`components/cms-page-shell.jsx`、`public/assets/site-shell.css`、`public/assets/site-shell.js`、`app/globals.css`、`app/layout.js`。
+- 验证：Solutions 和 Blog 普通及刷新网址为 200，桌面与手机各显示三个图标，表单下方间距为 12px，无横向溢出。
+- 未解决问题：无本次页脚改动相关问题。
+- 下一步：保持各页脚入口链接与订阅表单一致。
+- 风险区域：构建前同步脚本会从上级 `public/assets` 覆盖工作目录的同名资源，后续页脚修改应编辑上级源文件。
+
+## 2026-12-30 — Software 页首
+
+- 状态：Software 与 ASRS、Material Handling、Picking 的页首样式已统一，Worker `6d57a94f-0c51-4bad-8c65-dfe55ad602b3` 已部署。
+- 修改文件：`components/structured-catalog-pages.js`、`components/solution-asrs.css`、`lib/public-page-cache.mjs`。
+- 验证：正式四语普通网址均为 200，白底面包屑、深蓝遮罩、常规字重标题和橙色按钮生效，手机无横向溢出。
+- 未解决问题：无本次页面改动相关问题。
+- 下一步：按用户反馈继续调整方案页。
+- 风险区域：页首样式在共享 CSS，改动时复查四个方案详情页。
+
 ## 2026-12-30 — Material Handling 与 Picking 页首
 
 - 状态：两页已统一常规字重标题、橙色按钮、白底面包屑与深蓝图上遮罩。Worker `6a48e7f7-20ca-4694-a914-60af64939270` 已部署。
