@@ -2,7 +2,7 @@ import manifest from "./i18n/routes.json" with { type: "json" };
 import { getAgentProfile } from "./agent-view.js";
 
 const publicRoutes = new Set(manifest.pages.filter(route => route !== "/thanks"));
-const cacheVersion = "20261225-health-4";
+const cacheVersion = "20261231-assets-1";
 const retentionSeconds = 1800;
 const cachedAtHeader = "X-Coolyne-Cached-At";
 const refreshing = new Set();
@@ -21,10 +21,7 @@ export function publicCacheKey(request) {
   const accept = request.headers.get("accept") || "*/*";
   if (path !== "/sitemap.xml" && !/text\/html|\*\/\*/i.test(accept)) return null;
   url.search = "";
-  const version = path === "/solutions/material-handling" || path === "/solutions/picking" || path === "/solutions/software"
-    ? "20261230-solutions-hero"
-    : cacheVersion;
-  url.searchParams.set("__coolyne_cache", version);
+  url.searchParams.set("__coolyne_cache", cacheVersion);
   return new Request(url.toString());
 }
 
