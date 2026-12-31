@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-31 — 全站深色导航栏
+
+- 状态：公共页和博文页顶部导航已统一为深色参考风格，白色 Coolyne 标志及橙色咨询按钮保持全站一致。Worker `6d05ca3e-d017-4700-a282-bc7b168c4aca` 已部署。
+- 修改文件：`components/public-shell.js`、`components/cms-page-shell.jsx`、`public/assets/site-shell.css`、`public/assets/site-shell.js`、`public/assets/site-shell.min.js`、`app/globals.css`、`app/layout.js`、`lib/public-page-cache.mjs`。
+- 验证：`npm test` 31 项通过，构建通过；本地四语桌面导航无重叠，公共页和博文页手机菜单可展开；正式站首页、Solutions、Blog、Contact 与法德西 Solutions 普通网址均为 200，白色 logo 加载成功，按钮为 `#ff842b`，CSS/JS 无 404，无横向溢出。
+- 未解决问题：无本次导航改动相关的已知线上问题。
+- 下一步：后续全站发布继续更新公共页面缓存版本，确认旧 HTML 不引用已删除的 Next 哈希资源。
+- 风险区域：共享导航资源位于上级 `public/assets`，构建会同步覆盖工作目录副本；CSS 断点 1280px，修改菜单时需复查四语和博文页。
+
 ## 2026-12-31 — 页脚、Software 头图与 Contact 缓存
 
 - 状态：页脚三个社交图标已移到左侧联系方式下方；Software 头图与 ASRS 同高；Contact 的旧缓存样式失效问题已修复。最终 Worker `3fb557e7-78f9-4cd7-8720-2716aa432cc3` 已部署。
