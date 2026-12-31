@@ -9,6 +9,7 @@ import { Fragment } from "react";
 import { PublicPageChrome } from "@/components/public-shell";
 import HeroRobot from "@/components/HeroRobot";
 import "./home-studio.css";
+import "./solution-asrs.css";
 
 import AboutMilestonesTimeline from "@/components/AboutMilestonesTimeline";
 import CountUpValue from "@/components/CountUpValue";
@@ -2255,33 +2256,22 @@ function ContactBody({ page }) {
         {" "}
         <main>
           {" "}
-          <section className="relative min-h-[480px] flex items-center overflow-hidden">
-            {" "}
-            <div className="absolute inset-0 z-0">
-              {" "}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-transparent z-10" />{" "}
-              <img
-                alt={vm.heroBackgroundAlt}
-                className="w-full h-full object-cover"
-                src={vm.heroBackgroundSrc}
-              />{" "}
-            </div>{" "}
-            <div className="relative z-20 max-w-7xl mx-auto px-8 py-20 w-full">
-              {" "}
-              <div className="max-w-3xl">
-                {" "}
-                <span className="inline-block px-3 py-1 bg-secondary text-white text-[10px] font-black tracking-[0.25em] mb-6">
-                  {vm.heroKicker}
-                </span>{" "}
-                <h1 className="mb-8 whitespace-pre-line font-headline text-5xl font-black leading-[0.95] tracking-tighter text-white md:text-8xl">
-                  {vm.heroTitle}
-                </h1>{" "}
-                <p className="text-[#d7e5f8] text-xl md:text-2xl font-light leading-relaxed max-w-xl border-l-2 border-secondary pl-6 drop-shadow-[0_10px_24px_rgba(0,15,40,0.28)]">
-                  {vm.heroSummary}
-                </p>{" "}
-              </div>{" "}
-            </div>{" "}
-          </section>{" "}
+          <nav className="asrs-editorial-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Contact</span>
+          </nav>
+          <section className="asrs-editorial-intro" aria-labelledby="contact-editorial-title">
+            <div className="asrs-editorial-intro-copy">
+              <h1 id="contact-editorial-title" className="whitespace-pre-line">{vm.heroTitle}</h1>
+              <p>{vm.heroSummary}</p>
+              <div className="asrs-editorial-intro-actions">
+                <a href="#project-review">Consult an Expert <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div className="asrs-editorial-intro-media">
+              <img alt={vm.heroBackgroundAlt} src={vm.heroBackgroundSrc} fetchPriority="high" />
+            </div>
+          </section>
           <section className="max-w-[1440px] mx-auto px-8 py-24">
             {" "}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-20">
@@ -2338,7 +2328,7 @@ function ContactBody({ page }) {
               </div>{" "}
               <div className="lg:col-span-7">
                 {" "}
-                <div className="bg-white p-10 md:p-14 border border-outline-variant/40 shadow-2xl shadow-primary/5">
+                <div id="project-review" className="bg-white p-10 md:p-14 border border-outline-variant/40 shadow-2xl shadow-primary/5">
                   {" "}
                   <div className="mb-12">
                     {" "}

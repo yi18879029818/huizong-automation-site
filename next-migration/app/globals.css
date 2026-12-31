@@ -715,6 +715,10 @@ html[lang="de"] .hsa-top-nav, html[lang="fr"] .hsa-top-nav, html[lang="es"] .hsa
 .hsa-header .language-switcher { color: #f0f5fc; margin-left: 0; }
 .hsa-header .language-switcher summary { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.04); color: #f0f5fc; border-radius: 5px; }
 .hsa-header .language-switcher summary:hover { background: rgba(255,255,255,.1); }
+.hsa-header .language-switcher nav { color: #102a56; }
+.hsa-header .language-switcher nav a { color: #102a56; }
+.hsa-header .language-switcher nav a:hover,
+.hsa-header .language-switcher nav a[aria-current="true"] { background: #eef2f7; color: #102a56; }
 @media (max-width: 1280px) { .hsa-header .language-switcher { margin-left: auto; } }
 
 html:not([lang="en"]) .forklift-hero-inner > *,

@@ -2,7 +2,7 @@ import manifest from "./i18n/routes.json" with { type: "json" };
 import { getAgentProfile } from "./agent-view.js";
 
 const publicRoutes = new Set(manifest.pages.filter(route => route !== "/thanks"));
-const cacheVersion = "20261231-dark-header";
+const cacheVersion = "20261231-contact-hero-lang";
 const retentionSeconds = 1800;
 const cachedAtHeader = "X-Coolyne-Cached-At";
 const refreshing = new Set();
