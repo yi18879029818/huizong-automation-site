@@ -1,5 +1,12 @@
 # Work Log
 
+## 2026-12-31 — 页脚位置纠正、Software 头图高度和 Contact 样式恢复
+
+- 按截图把 Facebook、LinkedIn、YouTube 三个图标从右侧订阅区移到左侧品牌栏四个联系方式按钮下方；未显示 Follow Us。公共页、博文页和旧版动态页脚均已同步，代码 `9cceb87` 先进入 main，再部署 Worker `62bea0a0-0f9f-4492-a651-0fb0e1b73863`。
+- Software 头图高度与 ASRS 统一：桌面 560px、手机 620px。代码 `7cc512c` 已进入 main 并部署 Worker `9349a8fa-315c-46af-8a55-4d93ece22270`。
+- Contact 页面因旧 HTML 缓存引用已失效的 CSS 文件而出现排版散乱。将公共页面缓存统一切换到新版本 `20261231-assets-1`，代码 `24bb52e` 进入 main，Worker `3fb557e7-78f9-4cd7-8720-2716aa432cc3` 已部署。正式站 Contact、Solutions、ASRS、Software、Blog 在 1440px 与 390px 下均为 200，CSS/JS 无 404，页脚图标位于左侧且无横向溢出；Software 与 ASRS 的头图高度分别一致为 560px、620px。Contact 桌面截图确认导航和头图排版恢复。
+- 风险：后续部署如更换 Next 的哈希样式资源，需同步更新公共页面缓存版本，否则旧 HTML 可能引用已删除的资源。
+
 ## 2026-12-31 — 页脚社交图标移至订阅区下方
 
 - 在公共页脚与博文页脚中移除 Follow Us 标题，三个社交图标紧接订阅表单。桌面图标靠订阅区右边界，手机按订阅区左边界排列。公共资源目录的 `site-shell.css` 和 `site-shell.js` 是构建时同步的源文件，已一并修改并更新资源版本号。代码 `2376075` 先进入 main，Worker `6b3d1b6c-46ba-42e4-bdaa-174807349abe` 已部署。

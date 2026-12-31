@@ -1,5 +1,14 @@
 # HANDOFF
 
+## 2026-12-31 — 页脚、Software 头图与 Contact 缓存
+
+- 状态：页脚三个社交图标已移到左侧联系方式下方；Software 头图与 ASRS 同高；Contact 的旧缓存样式失效问题已修复。最终 Worker `3fb557e7-78f9-4cd7-8720-2716aa432cc3` 已部署。
+- 修改文件：`components/public-shell.js`、`components/cms-page-shell.jsx`、`components/structured-catalog-pages.js`、`components/solution-asrs.css`、`public/assets/site-shell.css`、`public/assets/site-shell.js`、`public/assets/site-shell.min.js`、`app/globals.css`、`app/layout.js`、`lib/public-page-cache.mjs`。
+- 验证：`npm test` 31 项通过，构建通过；正式站 Contact、Solutions、ASRS、Software、Blog 在桌面和手机宽度均为 200，CSS/JS 无 404，无横向溢出。ASRS 与 Software 头图桌面 560px、手机 620px；页脚三个社交图标仅在左侧品牌栏显示。
+- 未解决问题：无本次修复相关的已知线上问题。
+- 下一步：后续发布涉及哈希静态资源时，同步更新 `lib/public-page-cache.mjs` 的缓存版本并检查普通网址的 CSS/JS 响应。
+- 风险区域：旧 HTML 边缘缓存可能在新部署后引用已删除的 Next 哈希资源；页脚公共资源需编辑上级 `public/assets` 源文件。
+
 ## 2026-12-31 — 页脚社交入口
 
 - 状态：公共页和博文页脚的三个社交图标已置于右侧订阅区下方，Follow Us 已移除。Worker `6b3d1b6c-46ba-42e4-bdaa-174807349abe` 已部署。
